@@ -6,6 +6,7 @@ import { Building2, Mail, Phone, UserRound } from "lucide-react";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { ArchitecturalButton } from "@/components/ui/ArchitecturalButton";
 import { TevvitSymbol } from "@/components/brand/TevvitSymbol";
+import { CustomSelect } from "@/components/ui/CustomSelect";
 import { setDemoConfig, type DemoIndustry } from "@/lib/demoSession";
 
 const INDUSTRIES: DemoIndustry[] = [
@@ -160,7 +161,23 @@ export function DemoRegistrationForm() {
               <Field icon={Mail} label="Email address" type="email" value={form.email} required onChange={(value) => update("email", value)} />
               <Field icon={Phone} label="Phone number (optional)" value={form.phone} onChange={(value) => update("phone", value)} placeholder="Include country code" />
               <Field icon={Building2} label="Business name" value={form.business} required onChange={(value) => update("business", value)} />
-              <label className="block text-[13px] font-semibold">Business industry<span className="text-[#4F46E5]"> *</span><select value={form.industry} onChange={(event) => update("industry", event.target.value)} className="mt-2 block w-full border border-[#CBD5E1] bg-white px-4 py-3 text-[14px] font-normal outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/15">{INDUSTRIES.map((industry) => <option key={industry}>{industry}</option>)}</select></label>
+              <div>
+                <span className="block text-[13px] font-semibold">
+                  Business industry<span className="text-[#4F46E5]"> *</span>
+                </span>
+                <CustomSelect
+                  ariaLabel="Business industry"
+                  variant="website"
+                  surface="white"
+                  value={form.industry}
+                  options={INDUSTRIES.map((industry) => ({
+                    value: industry,
+                    label: industry,
+                  }))}
+                  onChange={(val) => update("industry", val)}
+                  className="mt-2"
+                />
+              </div>
             </div>
             {error && <p role="alert" className="mt-5 border border-red-200 bg-red-50 px-4 py-3 text-[13px] leading-[1.5] text-red-700">{error}</p>}
             <div className="mt-7 flex flex-col gap-3">

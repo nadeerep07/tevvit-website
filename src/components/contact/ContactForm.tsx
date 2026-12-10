@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { TEVVIT_BRAND } from "@/lib/tokens";
 import { getDemoConfig } from "@/lib/demoSession";
 import { ArchitecturalButton } from "@/components/ui/ArchitecturalButton";
+import { CustomSelect } from "@/components/ui/CustomSelect";
 import { CheckCircle2, Mail } from "lucide-react";
 
 const ENQUIRY_TYPES = [
@@ -275,19 +276,16 @@ export function ContactForm() {
           >
             Enquiry type <span className="text-[#4F46E5]">*</span>
           </label>
-          <select
+          <CustomSelect
             id="contact-enquiry"
-            name="enquiryType"
+            ariaLabel="Enquiry type"
+            variant="website"
+            surface="offwhite"
             value={enquiryType}
-            onChange={(e) => setEnquiryType(e.target.value)}
-            className="mt-2.5 w-full border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-3 text-[15px] text-[#101828] focus:border-[#4F46E5] focus:bg-white focus:outline-none"
-          >
-            {ENQUIRY_TYPES.map((type) => (
-              <option key={type.value} value={type.value}>
-                {type.label}
-              </option>
-            ))}
-          </select>
+            options={ENQUIRY_TYPES}
+            onChange={setEnquiryType}
+            className="mt-2.5"
+          />
         </div>
 
         <div className="sm:col-span-2">

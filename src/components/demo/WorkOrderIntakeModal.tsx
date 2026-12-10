@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import type { IndustryTemplate } from "@/lib/demoTemplates";
+import { CustomSelect } from "@/components/ui/CustomSelect";
 
 export type IntakeDraft = {
   customer: string;
@@ -147,22 +148,22 @@ export function WorkOrderIntakeModal({
               <span>2. Service Item &amp; Reported Issue</span>
             </p>
             <div className="grid gap-3.5 sm:grid-cols-3">
-              <label className="block text-[12px] font-semibold text-[#101828]">
-                Service category
-                <select
+              <div className="block text-[12px] font-semibold text-[#101828]">
+                <span>Service category</span>
+                <CustomSelect
+                  ariaLabel="Service category"
+                  variant="demo"
                   value={draft.category}
-                  onChange={(e) =>
-                    setDraft((prev) => ({ ...prev, category: e.target.value }))
+                  options={template.categories.map((cat) => ({
+                    value: cat,
+                    label: cat,
+                  }))}
+                  onChange={(val) =>
+                    setDraft((prev) => ({ ...prev, category: val }))
                   }
-                  className="mt-1.5 block w-full rounded-[8px] border border-[#CBD5E1] bg-white px-3 py-2 text-[13px] font-normal outline-none focus:border-[#4F46E5]"
-                >
-                  {template.categories.map((cat) => (
-                    <option key={cat} value={cat}>
-                      {cat}
-                    </option>
-                  ))}
-                </select>
-              </label>
+                  className="mt-1.5"
+                />
+              </div>
 
               <label className="block text-[12px] font-semibold text-[#101828]">
                 Brand
@@ -204,22 +205,24 @@ export function WorkOrderIntakeModal({
 
           {/* Section 3: Assignment & Communication Preference */}
           <div className="grid gap-3.5 rounded-[12px] border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 sm:grid-cols-2">
-            <label className="block text-[12px] font-semibold text-[#101828]">
-              Assigned technician
-              <select
+            <div className="block text-[12px] font-semibold text-[#101828]">
+              <span>Assigned technician</span>
+              <CustomSelect
+                ariaLabel="Assigned technician"
+                variant="demo"
+                menuPlacement="top"
                 value={draft.technician}
-                onChange={(e) =>
-                  setDraft((prev) => ({ ...prev, technician: e.target.value }))
+                options={template.technicians.map((tech) => ({
+                  value: tech.name,
+                  label: tech.name,
+                  description: tech.role,
+                }))}
+                onChange={(val) =>
+                  setDraft((prev) => ({ ...prev, technician: val }))
                 }
-                className="mt-1.5 block w-full rounded-[8px] border border-[#CBD5E1] bg-white px-3 py-2 text-[12.5px] font-normal outline-none focus:border-[#4F46E5]"
-              >
-                {template.technicians.map((tech) => (
-                  <option key={tech.name} value={tech.name}>
-                    {tech.name} — {tech.role}
-                  </option>
-                ))}
-              </select>
-            </label>
+                className="mt-1.5"
+              />
+            </div>
 
             <div className="flex flex-col justify-center">
               <p className="text-[12px] font-semibold text-[#101828]">
