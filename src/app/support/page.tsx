@@ -13,6 +13,7 @@ import {
   FileCode2,
   ArrowUpRight,
   Mail,
+  Phone,
 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -140,13 +141,31 @@ export default function SupportPage() {
                 Write to us directly with your question, context, or request and
                 our team will respond via email.
               </p>
-              <a
-                href={`mailto:${TEVVIT_BRAND.email}`}
-                className="mt-5 inline-flex items-center gap-2.5 font-mono text-[15px] text-[#818CF8] hover:text-white"
-              >
-                <Mail className="h-4 w-4" />
-                <span>{TEVVIT_BRAND.email}</span>
-              </a>
+              <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2.5">
+                <a
+                  href={`mailto:${TEVVIT_BRAND.email}`}
+                  className="inline-flex items-center gap-2.5 font-mono text-[15px] text-[#818CF8] hover:text-white"
+                >
+                  <Mail className="h-4 w-4" />
+                  <span>{TEVVIT_BRAND.email}</span>
+                </a>
+                <a
+                  href={TEVVIT_BRAND.phoneHref}
+                  className="inline-flex items-center gap-2 font-mono text-[15px] text-white/85 hover:text-[#818CF8]"
+                >
+                  <Phone className="h-4 w-4 text-[#818CF8]" />
+                  <span>{TEVVIT_BRAND.phone}</span>
+                </a>
+                <a
+                  href={TEVVIT_BRAND.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#818CF8] hover:text-white"
+                >
+                  <span>WhatsApp</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
             </div>
 
             <div className="shrink-0">

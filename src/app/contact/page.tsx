@@ -4,7 +4,8 @@ import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { Reveal } from "@/components/ui/MotionPrimitives";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { TEVVIT_BRAND } from "@/lib/tokens";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { SocialLinksRow } from "@/components/ui/SocialIcons";
+import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -34,7 +35,7 @@ export default function ContactPage() {
               </p>
             </Reveal>
 
-            <Reveal immediate delay={0.12} className="mt-10 space-y-6">
+            <Reveal immediate delay={0.12} className="mt-10 space-y-5">
               <div className="border border-[#E2E8F0] bg-white p-6">
                 <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#4F46E5]">
                   Direct Email
@@ -54,19 +55,50 @@ export default function ContactPage() {
               </div>
 
               <div className="border border-[#E2E8F0] bg-white p-6">
-                <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#667085]">
-                  Need Help?
+                <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#4F46E5]">
+                  Phone &amp; WhatsApp
                 </p>
-                <p className="mt-2 text-[15px] font-medium text-[#101828]">
-                  Visit the Tevvit Support Centre
-                </p>
-                <Link
-                  href="/support"
-                  className="mt-3 inline-flex items-center gap-1.5 text-[14px] font-medium text-[#4F46E5] hover:underline"
+                <a
+                  href={TEVVIT_BRAND.phoneHref}
+                  className="group mt-3 inline-flex items-center gap-2.5 font-mono text-[17px] font-semibold text-[#101828] transition-colors hover:text-[#4F46E5]"
                 >
-                  <span>Go to Support Centre</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </Link>
+                  <Phone className="h-4 w-4 text-[#4F46E5]" />
+                  <span>{TEVVIT_BRAND.phone}</span>
+                </a>
+                <div className="mt-3">
+                  <a
+                    href={TEVVIT_BRAND.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#4F46E5] hover:underline"
+                  >
+                    <span>Message on WhatsApp</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="border border-[#E2E8F0] bg-white p-6">
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#667085]">
+                      Connect
+                    </p>
+                    <p className="mt-1.5 text-[14px] font-medium text-[#101828]">
+                      Follow Tevvit channels
+                    </p>
+                  </div>
+                  <SocialLinksRow theme="light" />
+                </div>
+                <div className="mt-4 border-t border-[#E2E8F0] pt-4">
+                  <Link
+                    href="/support"
+                    className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#4F46E5] hover:underline"
+                  >
+                    <span>Visit the Tevvit Support Centre</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
               </div>
             </Reveal>
           </div>

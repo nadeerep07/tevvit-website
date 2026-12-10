@@ -3,6 +3,9 @@ export const TEVVIT_BRAND = {
   domain: "tevvit.com",
   tagline: "Make better happen.",
   email: "info.tevvit@gmail.com",
+  phone: "+971 563088846",
+  phoneHref: "tel:+971563088846",
+  whatsappHref: "https://wa.me/971563088846",
   colors: {
     indigo: "#4F46E5",
     periwinkle: "#818CF8",
@@ -10,6 +13,35 @@ export const TEVVIT_BRAND = {
     offwhite: "#F8FAFC",
   },
 } as const;
+
+export interface SocialLinkItem {
+  id: "instagram" | "whatsapp" | "linkedin" | "facebook";
+  label: string;
+  href: string | null;
+}
+
+export const SOCIAL_LINKS: SocialLinkItem[] = [
+  {
+    id: "instagram",
+    label: "Instagram",
+    href: "https://www.instagram.com/tevvitcom?bqrl=MXR2bHppbTh5ZnhwdQ==",
+  },
+  {
+    id: "whatsapp",
+    label: "WhatsApp",
+    href: "https://wa.me/971563088846",
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    href: null,
+  },
+  {
+    id: "facebook",
+    label: "Facebook",
+    href: null,
+  },
+];
 
 export const NAV_LINKS = [
   { label: "Products", href: "/products" },

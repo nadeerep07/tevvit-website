@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { TevvitLogo } from "@/components/brand/TevvitLogo";
+import { SocialLinksRow } from "@/components/ui/SocialIcons";
 import {
   FOOTER_COMPANY_LINKS,
   FOOTER_RESOURCE_LINKS,
@@ -43,12 +44,16 @@ export function SiteFooter() {
               SaaS platforms and meaningful digital experiences.
             </p>
 
-            <div className="mt-8 inline-flex items-center gap-3 border border-white/10 bg-white/[0.03] px-4 py-2 font-mono text-[12px] text-white/75">
-              <span
-                aria-hidden="true"
-                className="h-2 w-2 rounded-full bg-[#818CF8]"
-              />
-              <span>{TEVVIT_BRAND.domain}</span>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="inline-flex items-center gap-3 border border-white/10 bg-white/[0.03] px-4 py-2 font-mono text-[12px] text-white/75">
+                <span
+                  aria-hidden="true"
+                  className="h-2 w-2 rounded-full bg-[#818CF8]"
+                />
+                <span>{TEVVIT_BRAND.domain}</span>
+              </div>
+
+              <SocialLinksRow theme="dark" />
             </div>
           </div>
 
@@ -94,7 +99,7 @@ export function SiteFooter() {
               <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-[#818CF8]">
                 Contact
               </h2>
-              <div className="mt-5 space-y-4">
+              <div className="mt-5 space-y-3.5">
                 <a
                   href={`mailto:${TEVVIT_BRAND.email}`}
                   className="group inline-flex items-center gap-1.5 break-all text-[14px] font-medium text-white transition-colors hover:text-[#818CF8] focus-visible:outline-none focus-visible:underline"
@@ -105,6 +110,23 @@ export function SiteFooter() {
                     className="h-3.5 w-3.5 shrink-0 text-white/50 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#818CF8]"
                   />
                 </a>
+                <div>
+                  <a
+                    href={TEVVIT_BRAND.phoneHref}
+                    className="block font-mono text-[13.5px] text-white/85 transition-colors hover:text-[#818CF8]"
+                  >
+                    {TEVVIT_BRAND.phone}
+                  </a>
+                  <a
+                    href={TEVVIT_BRAND.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 inline-flex items-center gap-1 text-[13px] text-[#818CF8] hover:underline"
+                  >
+                    <span>WhatsApp</span>
+                    <ArrowUpRight className="h-3 w-3" />
+                  </a>
+                </div>
                 <p className="text-[13px] leading-relaxed text-white/50">
                   Direct enquiries for products, partnerships and general
                   support.

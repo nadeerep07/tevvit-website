@@ -213,12 +213,20 @@ export function SiteHeader() {
             </nav>
 
             <div className="relative z-10 mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-[13px] text-white/60">
-              <a
-                href={`mailto:${TEVVIT_BRAND.email}`}
-                className="font-mono text-white/90 hover:text-[#818CF8]"
-              >
-                {TEVVIT_BRAND.email}
-              </a>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <a
+                  href={`mailto:${TEVVIT_BRAND.email}`}
+                  className="font-mono text-white/90 hover:text-[#818CF8]"
+                >
+                  {TEVVIT_BRAND.email}
+                </a>
+                <a
+                  href={TEVVIT_BRAND.phoneHref}
+                  className="font-mono text-white/85 hover:text-[#818CF8]"
+                >
+                  {TEVVIT_BRAND.phone}
+                </a>
+              </div>
               <div className="flex items-center justify-between text-[12px] text-white/45">
                 <span>{TEVVIT_BRAND.domain}</span>
                 <span>{TEVVIT_BRAND.tagline}</span>
