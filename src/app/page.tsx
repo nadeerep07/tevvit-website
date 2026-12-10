@@ -19,6 +19,9 @@ export const metadata: Metadata = {
     description:
       "Manage work orders, automate customer WhatsApp approvals, and track live business operations in one platform.",
     url: `${SITE_URL}/`,
+    siteName: "Tevvit",
+    type: "website",
+    locale: "en_US",
     images: [
       {
         url: DEFAULT_OG_IMAGE,
