@@ -14,11 +14,14 @@ import {
   MessageSquare,
   BarChart3,
   Settings,
+  Palette,
+  Award,
+  Layers,
   Home,
   Menu,
   CheckCircle2,
   Clock,
-  AlertCircle,
+  AlertTriangle,
   Lock,
   Mail,
   ArrowRight,
@@ -26,6 +29,12 @@ import {
   Smartphone,
   Eye,
   Check,
+  Tv,
+  Wind,
+  Disc,
+  Wrench,
+  Wallet,
+  PanelLeftClose,
 } from "lucide-react";
 import { TevvitSymbol } from "@/components/brand/TevvitSymbol";
 import { TevvitLogo } from "@/components/brand/TevvitLogo";
@@ -44,33 +53,33 @@ interface ProductHardwareShowcaseProps {
 }
 
 const WEEKLY_BARS = [
-  { day: "Sat", height: "42%", active: false },
-  { day: "Sun", height: "64%", active: false },
+  { day: "Sat", height: "52%", active: false },
+  { day: "Sun", height: "68%", active: false },
   { day: "Mon", height: "84%", active: true },
-  { day: "Tue", height: "54%", active: false },
-  { day: "Wed", height: "86%", active: true },
-  { day: "Thu", height: "76%", active: true },
-  { day: "Fri", height: "28%", active: false },
+  { day: "Tue", height: "61%", active: false },
+  { day: "Wed", height: "94%", active: true },
+  { day: "Thu", height: "78%", active: true },
+  { day: "Fri", height: "30%", active: false, dim: true },
 ];
 
-const LAPTOP_VIRTUAL_W = 960;
-const LAPTOP_VIRTUAL_H = 600; // True 16:10 MacBook aspect ratio
+const LAPTOP_VIRTUAL_W = 1200;
+const LAPTOP_VIRTUAL_H = 750; // Exact 16:10 MacBook aspect ratio
 
-const PHONE_VIRTUAL_W = 276;
-const PHONE_VIRTUAL_H = 576;
+const PHONE_VIRTUAL_W = 360;
+const PHONE_VIRTUAL_H = 740; // Exact iPhone aspect ratio
 
 export function ProductHardwareShowcase({
   highlight = "connected-ops",
   showScreenToggle = true,
 }: ProductHardwareShowcaseProps) {
-  const [laptopScreen, setLaptopScreen] = useState<"dashboard" | "signin">(
+  const [activeScreen, setActiveScreen] = useState<"dashboard" | "signin">(
     "dashboard"
   );
 
   const laptopScreenRef = useRef<HTMLDivElement>(null);
   const phoneScreenRef = useRef<HTMLDivElement>(null);
-  const [laptopScale, setLaptopScale] = useState(0.62);
-  const [phoneScale, setPhoneScale] = useState(0.76);
+  const [laptopScale, setLaptopScale] = useState(0.54);
+  const [phoneScale, setPhoneScale] = useState(0.6);
 
   useEffect(() => {
     const updateScales = () => {
@@ -112,14 +121,14 @@ export function ProductHardwareShowcase({
           {showScreenToggle && (
             <div
               role="group"
-              aria-label="Laptop screen preview"
+              aria-label="Product screen preview"
               className="inline-flex rounded-full border border-white/15 bg-[#101828]/90 p-0.5 text-[11px]"
             >
               <button
                 type="button"
-                onClick={() => setLaptopScreen("dashboard")}
+                onClick={() => setActiveScreen("dashboard")}
                 className={`rounded-full px-3 py-1 font-medium transition-colors cursor-pointer ${
-                  laptopScreen === "dashboard"
+                  activeScreen === "dashboard"
                     ? "bg-[#4F46E5] text-white"
                     : "text-white/65 hover:text-white"
                 }`}
@@ -128,9 +137,9 @@ export function ProductHardwareShowcase({
               </button>
               <button
                 type="button"
-                onClick={() => setLaptopScreen("signin")}
+                onClick={() => setActiveScreen("signin")}
                 className={`rounded-full px-3 py-1 font-medium transition-colors cursor-pointer ${
-                  laptopScreen === "signin"
+                  activeScreen === "signin"
                     ? "bg-[#4F46E5] text-white"
                     : "text-white/65 hover:text-white"
                 }`}
@@ -146,11 +155,10 @@ export function ProductHardwareShowcase({
         </div>
       </div>
 
-      {/* Hardware Composition Stage: Laptop (left ~75%) + Phone (right ~22%, ZERO dashboard obstruction) */}
+      {/* Hardware Composition Stage: 16:10 MacBook (75%) + Phone (22%) */}
       <div className="relative z-10 flex flex-col items-center gap-7 lg:flex-row lg:items-end lg:justify-between lg:gap-4">
         {/* ================= MACBOOK PRO 16:10 LAPTOP ================= */}
         <div className="w-full px-3 sm:px-5 lg:w-[75%] lg:px-4">
-          {/* Laptop Lid & Screen Bezel */}
           <div className="relative mx-auto rounded-t-[12px] border-[2px] border-[#374151] bg-[#070A12] p-[1.4%] shadow-[0_30px_70px_-18px_rgba(0,0,0,0.9)] sm:rounded-t-[16px]">
             {/* MacBook Camera Notch */}
             <div
@@ -160,10 +168,10 @@ export function ProductHardwareShowcase({
               <span className="h-[4px] w-[4px] rounded-full bg-[#1E293B] ring-1 ring-white/15" />
             </div>
 
-            {/* 16:10 True Widescreen Viewport */}
+            {/* True 16:10 Screen Frame */}
             <div
               ref={laptopScreenRef}
-              className="relative w-full overflow-hidden rounded-[6px] bg-[#F8FAFC]"
+              className="relative w-full overflow-hidden rounded-[6px] bg-[#4F46E5]"
               style={{ aspectRatio: "16 / 10" }}
             >
               <div
@@ -174,266 +182,413 @@ export function ProductHardwareShowcase({
                   transform: `scale(${laptopScale})`,
                 }}
               >
-                {laptopScreen === "dashboard" ? (
-                  <div className="grid h-full w-full grid-cols-12 bg-[#F8FAFC] text-[#101828]">
-                    {/* Left Electric Indigo Sidebar */}
-                    <aside className="col-span-3 flex h-full flex-col justify-between bg-gradient-to-b from-[#4F46E5] to-[#3B33C9] p-4 text-white">
+                {activeScreen === "dashboard" ? (
+                  /* Stitch Operational Dashboard (Desktop) — Full 1200x750 Fill */
+                  <div className="flex h-full w-full bg-[#4F46E5] p-3 pl-0 text-[#101828]">
+                    {/* Full-Height Curved Electric Indigo Sidebar */}
+                    <aside className="flex w-[236px] shrink-0 flex-col justify-between pb-2 pt-3 text-white">
                       <div>
-                        <div className="flex items-center gap-2.5 rounded-xl bg-white/10 p-2.5">
-                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-[11px] font-bold text-[#4F46E5]">
-                            AM
+                        {/* Tenant Header */}
+                        <div className="flex items-center justify-between gap-2 px-4 pb-5">
+                          <div className="flex min-w-0 items-center gap-2.5">
+                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-white text-[14px] font-bold text-[#4F46E5] shadow-sm">
+                              AM
+                            </div>
+                            <div className="min-w-0">
+                              <p className="truncate text-[13.5px] font-semibold leading-tight text-white">
+                                Al Madina
+                              </p>
+                              <p className="truncate text-[10.5px] text-[#E2DFFF]">
+                                Electronics &amp; Care
+                              </p>
+                            </div>
+                          </div>
+                          <span className="flex h-7 w-7 items-center justify-center rounded text-[#E2DFFF]">
+                            <PanelLeftClose className="h-4 w-4" />
                           </span>
-                          <div className="min-w-0">
-                            <p className="truncate text-[12px] font-semibold leading-tight">
-                              Al Madina
-                            </p>
-                            <p className="truncate text-[9.5px] text-white/75">
-                              Electronics &amp; Care
-                            </p>
+                        </div>
+
+                        {/* Operations Nav */}
+                        <div className="flex flex-col gap-0.5 pl-3">
+                          <p className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[#E2DFFF]">
+                            Operations
+                          </p>
+                          {/* Inverted Curve Active Tab */}
+                          <div className="relative flex items-center gap-2.5 rounded-l-[14px] bg-white px-3.5 py-2 text-[13px] font-semibold text-[#4F46E5]">
+                            <span
+                              aria-hidden="true"
+                              className="pointer-events-none absolute -top-[14px] right-0 h-[14px] w-[14px]"
+                              style={{
+                                background:
+                                  "radial-gradient(circle at 0 0, transparent 14px, #FFFFFF 14.5px)",
+                              }}
+                            />
+                            <span
+                              aria-hidden="true"
+                              className="pointer-events-none absolute -bottom-[14px] right-0 h-[14px] w-[14px]"
+                              style={{
+                                background:
+                                  "radial-gradient(circle at 0 100%, transparent 14px, #FFFFFF 14.5px)",
+                              }}
+                            />
+                            <LayoutGrid className="h-4 w-4 shrink-0" />
+                            <span>Overview</span>
+                          </div>
+
+                          <div className="mr-3 flex items-center justify-between rounded px-3.5 py-2 text-[13px] font-medium text-white">
+                            <span className="flex items-center gap-2.5">
+                              <ClipboardList className="h-4 w-4 shrink-0" />
+                              <span>Work Orders</span>
+                            </span>
+                            <span className="rounded bg-[#4953BC] px-1.5 py-0.5 text-[10.5px] font-semibold tabular-nums">
+                              48
+                            </span>
+                          </div>
+                          <div
+                            className={`mr-3 flex items-center gap-2.5 rounded px-3.5 py-2 text-[13px] font-medium ${
+                              highlight === "customers"
+                                ? "bg-white/20 text-white"
+                                : "text-white/95"
+                            }`}
+                          >
+                            <Users className="h-4 w-4 shrink-0" />
+                            <span>Customers</span>
+                          </div>
+                          <div className="mr-3 flex items-center gap-2.5 rounded px-3.5 py-2 text-[13px] font-medium text-white/95">
+                            <FileText className="h-4 w-4 shrink-0" />
+                            <span>Quotations</span>
+                          </div>
+                          <div className="mr-3 flex items-center gap-2.5 rounded px-3.5 py-2 text-[13px] font-medium text-white/95">
+                            <Inbox className="h-4 w-4 shrink-0" />
+                            <span>Collections</span>
+                          </div>
+                          <div className="mr-3 flex items-center gap-2.5 rounded px-3.5 py-2 text-[13px] font-medium text-white/95">
+                            <CreditCard className="h-4 w-4 shrink-0" />
+                            <span>Payments</span>
+                          </div>
+                          <div className="mr-3 flex items-center gap-2.5 rounded px-3.5 py-2 text-[13px] font-medium text-white/95">
+                            <MessageSquare className="h-4 w-4 shrink-0" />
+                            <span>Notifications</span>
                           </div>
                         </div>
 
-                        <p className="mt-4 px-2 font-mono text-[9px] uppercase tracking-[0.16em] text-white/60">
-                          Operations
-                        </p>
-                        <ul className="mt-1.5 space-y-1 text-[11.5px]">
-                          <li className="flex items-center gap-2 rounded-lg bg-white px-2.5 py-1.5 font-semibold text-[#4F46E5] shadow-sm">
-                            <LayoutGrid className="h-3.5 w-3.5 shrink-0" />
-                            <span>Overview</span>
-                          </li>
-                          <li className="flex items-center justify-between rounded-lg px-2.5 py-1.5 text-white/85">
-                            <span className="flex items-center gap-2">
-                              <ClipboardList className="h-3.5 w-3.5 shrink-0" />
-                              <span>Work Orders</span>
-                            </span>
-                            <span className="rounded bg-white/20 px-1.5 py-0.5 text-[9.5px]">
-                              48
-                            </span>
-                          </li>
-                          <li
-                            className={`flex items-center gap-2 rounded-lg px-2.5 py-1.5 ${
-                              highlight === "customers"
-                                ? "bg-white/20 font-semibold text-white"
-                                : "text-white/80"
-                            }`}
-                          >
-                            <Users className="h-3.5 w-3.5 shrink-0" />
-                            <span>Customers</span>
-                          </li>
-                          <li className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-white/80">
-                            <FileText className="h-3.5 w-3.5 shrink-0" />
-                            <span>Quotations</span>
-                          </li>
-                          <li className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-white/80">
-                            <Inbox className="h-3.5 w-3.5 shrink-0" />
-                            <span>Collections</span>
-                          </li>
-                          <li className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-white/80">
-                            <CreditCard className="h-3.5 w-3.5 shrink-0" />
-                            <span>Payments</span>
-                          </li>
-                          <li className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-white/80">
-                            <MessageSquare className="h-3.5 w-3.5 shrink-0" />
-                            <span>Notifications</span>
-                          </li>
-                        </ul>
-
-                        <p className="mt-4 px-2 font-mono text-[9px] uppercase tracking-[0.16em] text-white/60">
-                          Owner Admin
-                        </p>
-                        <ul className="mt-1.5 space-y-1 text-[11.5px]">
-                          <li
-                            className={`flex items-center gap-2 rounded-lg px-2.5 py-1.5 ${
+                        {/* Owner Admin Nav */}
+                        <div className="mt-4 flex flex-col gap-0.5 pl-3">
+                          <p className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[#E2DFFF]">
+                            Owner Admin
+                          </p>
+                          <div
+                            className={`mr-3 flex items-center gap-2.5 rounded px-3.5 py-1.5 text-[12px] font-medium ${
                               highlight === "collaboration"
-                                ? "bg-white/20 font-semibold text-white"
-                                : "text-white/80"
+                                ? "bg-white/20 text-white"
+                                : "text-[#E2DFFF]"
                             }`}
                           >
                             <Users className="h-3.5 w-3.5 shrink-0" />
                             <span>Team Management</span>
-                          </li>
-                          <li className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-white/80">
+                          </div>
+                          <div className="mr-3 flex items-center gap-2.5 rounded px-3.5 py-1.5 text-[12px] font-medium text-[#E2DFFF]">
                             <BarChart3 className="h-3.5 w-3.5 shrink-0" />
                             <span>Reports &amp; Analytics</span>
-                          </li>
-                          <li className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-white/80">
+                          </div>
+                          <div className="mr-3 flex items-center gap-2.5 rounded px-3.5 py-1.5 text-[12px] font-medium text-[#E2DFFF]">
+                            <Layers className="h-3.5 w-3.5 shrink-0" />
+                            <span>Product Categories</span>
+                          </div>
+                          <div className="mr-3 flex items-center gap-2.5 rounded px-3.5 py-1.5 text-[12px] font-medium text-[#E2DFFF]">
                             <Settings className="h-3.5 w-3.5 shrink-0" />
                             <span>Business Settings</span>
-                          </li>
-                        </ul>
+                          </div>
+                          <div className="mr-3 flex items-center gap-2.5 rounded px-3.5 py-1.5 text-[12px] font-medium text-[#E2DFFF]">
+                            <Palette className="h-3.5 w-3.5 shrink-0" />
+                            <span>Branding</span>
+                          </div>
+                          <div className="mr-3 flex items-center gap-2.5 rounded px-3.5 py-1.5 text-[12px] font-medium text-[#E2DFFF]">
+                            <Award className="h-3.5 w-3.5 shrink-0" />
+                            <span>Subscription</span>
+                          </div>
+                        </div>
                       </div>
 
-                      <div className="flex items-center gap-2 border-t border-white/15 pt-3 text-[10.5px] text-white/85">
+                      <div className="flex items-center gap-2 border-t border-[#4953BC] px-4 pt-3 text-[11.5px] text-white/95">
                         <TevvitSymbol variant="white" size={14} />
                         <span>Powered by tevvit</span>
                       </div>
                     </aside>
 
-                    {/* Main White Operations Workspace */}
-                    <div className="col-span-9 flex h-full flex-col justify-between p-5">
-                      {/* Top Header */}
-                      <div className="flex items-center justify-between gap-3">
+                    {/* Main Rounded White Workspace */}
+                    <main className="flex min-w-0 flex-1 flex-col justify-between rounded-[16px] bg-white p-6 shadow-sm">
+                      {/* Header Bar */}
+                      <header className="flex items-center justify-between gap-4 border-b border-[#E2E8F0] pb-4">
                         <div>
-                          <p className="text-[10px] text-[#667085]">
-                            Thursday, 10 Dec 2026 · Dubai Service Center
+                          <p className="text-[11.5px] text-[#464555]">
+                            Thursday, 10 Dec 2026 • Dubai Service Center
                           </p>
-                          <p className="text-[20px] font-bold tracking-[-0.02em] text-[#101828]">
+                          <h3 className="text-[24px] font-semibold leading-tight tracking-[-0.02em] text-[#101828]">
                             Good morning, Rashid
-                          </p>
+                          </h3>
                         </div>
 
-                        <div className="flex items-center gap-2.5">
-                          <div className="flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-[10.5px] text-[#667085]">
-                            <Search className="h-3.5 w-3.5" />
-                            <span>Search WO ID, customer, serial...</span>
+                        <div className="flex items-center gap-3">
+                          <div className="flex w-56 items-center gap-2 rounded-[8px] border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-[11.5px] text-[#777587]">
+                            <Search className="h-3.5 w-3.5 shrink-0" />
+                            <span className="truncate">
+                              Search WO ID, customer, serial...
+                            </span>
                           </div>
-                          <span className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#475467]">
-                            <Bell className="h-3.5 w-3.5" />
-                            <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#4F46E5] text-[8.5px] font-bold text-white">
+
+                          <span className="relative flex h-9 w-9 items-center justify-center rounded-[8px] border border-[#E2E8F0] bg-[#F8FAFC] text-[#464555]">
+                            <Bell className="h-4 w-4" />
+                            <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#BF0715] text-[9.5px] font-semibold text-white">
                               5
                             </span>
                           </span>
-                          <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#4F46E5] px-3 py-1.5 text-[11px] font-semibold text-white">
-                            <Plus className="h-3.5 w-3.5" />
+
+                          <span className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#4F46E5] px-3.5 py-2 text-[12px] font-medium text-white shadow-sm">
+                            <Plus className="h-4 w-4" />
                             <span>New Work Order</span>
                           </span>
-                        </div>
-                      </div>
 
-                      {/* 6 KPI Metric Cards */}
-                      <div
-                        className={`grid grid-cols-6 gap-2.5 rounded-xl p-0.5 transition-all ${
+                          <div className="flex items-center gap-2 border-l border-[#E2E8F0] pl-3">
+                            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#101828] text-[10.5px] font-semibold text-white">
+                              RA
+                            </span>
+                            <div>
+                              <p className="text-[12px] font-semibold leading-tight text-[#101828]">
+                                Rashid Al Falasi
+                              </p>
+                              <p className="text-[10.5px] text-[#464555]">
+                                Shop Owner
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </header>
+
+                      {/* 6 Operational KPI Cards */}
+                      <section
+                        className={`grid grid-cols-6 gap-3 rounded-xl p-0.5 transition-all ${
                           highlight === "connected-ops" ? highlightRing : ""
                         }`}
                       >
-                        {[
-                          { val: "48", label: "Active Work Orders", badge: "+6 today", tone: "text-[#101828]" },
-                          { val: "6", label: "Newly Received", badge: null, tone: "text-[#101828]" },
-                          { val: "11", label: "Under Inspection", badge: null, tone: "text-[#101828]" },
-                          { val: "8", label: "Awaiting Approval", badge: null, tone: "text-[#101828]" },
-                          { val: "7", label: "Ready Collection", badge: null, tone: "text-[#101828]" },
-                          { val: "AED 9,420", label: "Outstanding", badge: null, tone: "text-[#4F46E5]" },
-                        ].map((kpi) => (
-                          <div
-                            key={kpi.label}
-                            className="rounded-lg border border-[#E2E8F0] bg-white p-2.5"
-                          >
-                            <div className="flex items-center justify-between gap-1">
-                              <span className={`text-[15px] font-bold tracking-[-0.02em] ${kpi.tone}`}>
-                                {kpi.val}
-                              </span>
-                              {kpi.badge && (
-                                <span className="rounded bg-[#EEF2FF] px-1.5 py-0.5 text-[8.5px] font-semibold text-[#4F46E5]">
-                                  {kpi.badge}
-                                </span>
-                              )}
-                            </div>
-                            <p className="mt-1 truncate text-[9px] text-[#667085]">
-                              {kpi.label}
-                            </p>
+                        <article className="flex flex-col gap-1.5 rounded-[12px] border border-[#E2E8F0] bg-white p-3.5">
+                          <div className="flex items-center justify-between">
+                            <span className="flex h-7 w-7 items-center justify-center rounded-[6px] bg-[#E2DFFF] text-[#4F46E5]">
+                              <ClipboardList className="h-3.5 w-3.5" />
+                            </span>
+                            <span className="text-[10px] font-semibold text-[#006C4A]">
+                              +6 today
+                            </span>
                           </div>
-                        ))}
-                      </div>
+                          <p className="text-[20px] font-semibold leading-tight text-[#101828] tabular-nums">
+                            48
+                          </p>
+                          <p className="text-[11px] text-[#464555]">
+                            Active Work Orders
+                          </p>
+                        </article>
 
-                      {/* Middle Row: Weekly Bar Chart + WhatsApp & Pending Actions */}
-                      <div className="grid grid-cols-12 gap-3">
-                        <div
-                          className={`col-span-7 rounded-xl border border-[#E2E8F0] bg-white p-3.5 transition-all ${
+                        <article className="flex flex-col gap-1.5 rounded-[12px] border border-[#E2E8F0] bg-white p-3.5">
+                          <span className="flex h-7 w-7 items-center justify-center rounded-[6px] bg-[#F1F3FF] text-[#4F46E5]">
+                            <Inbox className="h-3.5 w-3.5" />
+                          </span>
+                          <p className="text-[20px] font-semibold leading-tight text-[#101828] tabular-nums">
+                            6
+                          </p>
+                          <p className="text-[11px] text-[#464555]">
+                            Newly Received
+                          </p>
+                        </article>
+
+                        <article className="flex flex-col gap-1.5 rounded-[12px] border border-[#E2E8F0] bg-white p-3.5">
+                          <span className="flex h-7 w-7 items-center justify-center rounded-[6px] bg-[#E0F2FE] text-[#006398]">
+                            <Wrench className="h-3.5 w-3.5" />
+                          </span>
+                          <p className="text-[20px] font-semibold leading-tight text-[#101828] tabular-nums">
+                            11
+                          </p>
+                          <p className="text-[11px] text-[#464555]">
+                            Under Inspection
+                          </p>
+                        </article>
+
+                        <article className="flex flex-col gap-1.5 rounded-[12px] border border-[#E2E8F0] bg-white p-3.5">
+                          <span className="flex h-7 w-7 items-center justify-center rounded-[6px] bg-[#FEF3C7] text-[#904D00]">
+                            <Clock className="h-3.5 w-3.5" />
+                          </span>
+                          <p className="text-[20px] font-semibold leading-tight text-[#101828] tabular-nums">
+                            8
+                          </p>
+                          <p className="text-[11px] text-[#464555]">
+                            Awaiting Approval
+                          </p>
+                        </article>
+
+                        <article className="flex flex-col gap-1.5 rounded-[12px] border border-[#E2E8F0] bg-white p-3.5">
+                          <span className="flex h-7 w-7 items-center justify-center rounded-[6px] bg-[#D1FAE5] text-[#006C4A]">
+                            <CheckCircle2 className="h-3.5 w-3.5" />
+                          </span>
+                          <p className="text-[20px] font-semibold leading-tight text-[#101828] tabular-nums">
+                            7
+                          </p>
+                          <p className="text-[11px] text-[#464555]">
+                            Ready for Collection
+                          </p>
+                        </article>
+
+                        <article className="flex flex-col gap-1.5 rounded-[12px] border border-[#E2E8F0] bg-white p-3.5">
+                          <span className="flex h-7 w-7 items-center justify-center rounded-[6px] bg-[#FFDAD6] text-[#BF0715]">
+                            <Wallet className="h-3.5 w-3.5" />
+                          </span>
+                          <p className="text-[17px] font-semibold leading-tight text-[#101828] tabular-nums">
+                            AED 9,420
+                          </p>
+                          <p className="text-[11px] text-[#464555]">
+                            Outstanding Payments
+                          </p>
+                        </article>
+                      </section>
+
+                      {/* Middle Row: Weekly Chart + WhatsApp & Pending Actions */}
+                      <section className="grid grid-cols-12 gap-4">
+                        <article
+                          className={`col-span-7 flex flex-col justify-between rounded-[12px] border border-[#E2E8F0] bg-white p-4 transition-all ${
                             highlight === "insights" ? highlightRing : ""
                           }`}
                         >
-                          <div className="flex items-start justify-between">
+                          <div className="flex items-center justify-between gap-2">
                             <div>
-                              <p className="text-[12px] font-semibold text-[#101828]">
+                              <h4 className="text-[14px] font-semibold text-[#101828]">
                                 Weekly Revenue &amp; Completed Repairs
-                              </p>
-                              <p className="text-[9.5px] text-[#667085]">
+                              </h4>
+                              <p className="text-[11.5px] text-[#464555]">
                                 Total collected this week:{" "}
-                                <strong className="text-[#101828]">AED 28,640.00</strong> (34 repairs)
+                                <strong className="text-[#101828] tabular-nums">
+                                  AED 28,640.00
+                                </strong>{" "}
+                                (34 repairs)
                               </p>
                             </div>
-                            <span className="rounded-md bg-[#EEF2FF] px-2 py-0.5 font-mono text-[9px] font-semibold text-[#4F46E5]">
+                            <span className="rounded bg-[#D1FAE5] px-2.5 py-1 text-[11px] font-medium text-[#002114]">
                               +14.2% vs last week
                             </span>
                           </div>
 
-                          <div className="mt-4 flex h-24 items-end justify-between gap-3 px-2">
+                          <div className="mt-3 grid h-28 grid-cols-7 items-end gap-3 pt-2">
                             {WEEKLY_BARS.map((bar) => (
                               <div
                                 key={bar.day}
-                                className="flex h-full flex-1 flex-col items-center justify-end gap-1.5"
+                                className="flex h-full flex-col items-center justify-end gap-1.5"
                               >
                                 <div
-                                  className={`w-full max-w-[26px] rounded-t ${
+                                  className={`w-full max-w-[32px] rounded-t ${
                                     bar.active
                                       ? "bg-[#4F46E5]"
-                                      : "bg-[#818CF8]/35"
+                                      : bar.dim
+                                      ? "bg-[#E9EDFF]"
+                                      : "bg-[#E2DFFF]"
                                   }`}
                                   style={{ height: bar.height }}
                                 />
-                                <span className="shrink-0 text-[9.5px] text-[#667085]">
+                                <span className="shrink-0 text-[10.5px] font-medium text-[#464555]">
                                   {bar.day}
                                 </span>
                               </div>
                             ))}
                           </div>
-                        </div>
+                        </article>
 
-                        <div
-                          className={`col-span-5 rounded-xl border border-[#E2E8F0] bg-white p-3.5 transition-all ${
+                        <article
+                          className={`col-span-5 flex flex-col justify-between rounded-[12px] border border-[#E2E8F0] bg-white p-4 transition-all ${
                             highlight === "communication" ? highlightRing : ""
                           }`}
                         >
                           <div className="flex items-center justify-between">
-                            <p className="text-[12px] font-semibold text-[#101828]">
+                            <h4 className="text-[14px] font-semibold text-[#101828]">
                               WhatsApp &amp; Pending Actions
-                            </p>
-                            <span className="text-[10px] font-medium text-[#4F46E5]">
+                            </h4>
+                            <span className="text-[11.5px] font-medium text-[#4F46E5]">
                               View log
                             </span>
                           </div>
 
-                          <div className="mt-2.5 grid grid-cols-3 gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-2 text-center">
+                          <div className="my-2 grid grid-cols-3 gap-2 rounded-[8px] border border-[#E2E8F0] bg-[#F8FAFC] p-2.5">
                             <div>
-                              <p className="text-[13px] font-bold text-[#101828]">142</p>
-                              <p className="text-[8.5px] text-[#667085]">Delivered</p>
+                              <p className="text-[14px] font-semibold text-[#006C4A] tabular-nums">
+                                142
+                              </p>
+                              <p className="text-[10.5px] text-[#464555]">
+                                Delivered
+                              </p>
                             </div>
                             <div>
-                              <p className="text-[13px] font-bold text-[#4F46E5]">4</p>
-                              <p className="text-[8.5px] text-[#667085]">Pending</p>
+                              <p className="text-[14px] font-semibold text-[#904D00] tabular-nums">
+                                4
+                              </p>
+                              <p className="text-[10.5px] text-[#464555]">
+                                Pending
+                              </p>
                             </div>
                             <div>
-                              <p className="text-[13px] font-bold text-[#101828]">1</p>
-                              <p className="text-[8.5px] text-[#667085]">Failed (Retry)</p>
+                              <p className="text-[14px] font-semibold text-[#BF0715] tabular-nums">
+                                1
+                              </p>
+                              <p className="text-[10.5px] text-[#464555]">
+                                Failed (Retry)
+                              </p>
                             </div>
                           </div>
 
-                          <div className="mt-2.5 space-y-1.5 text-[9.5px]">
-                            <div className="flex items-center justify-between">
-                              <span className="truncate text-[#475467]">
-                                <span className="font-mono text-[#4F46E5]">WO-2026-0842</span> quote awaiting
+                          <ul className="flex flex-col gap-2 text-[11px]">
+                            <li className="flex items-center justify-between gap-2">
+                              <span className="flex min-w-0 items-center gap-2">
+                                <span className="h-2 w-2 shrink-0 rounded-full bg-[#904D00]" />
+                                <span className="truncate text-[#101828]">
+                                  <strong className="font-mono">
+                                    WO-2026-0842
+                                  </strong>{" "}
+                                  quote awaiting reply (2d)
+                                </span>
                               </span>
-                              <span className="font-semibold text-[#4F46E5]">Resend</span>
-                            </div>
-                            <div className="flex items-center justify-between">
-                              <span className="truncate text-[#475467]">
-                                <span className="font-mono text-[#4F46E5]">WO-2026-0839</span> delivery failed
+                              <span className="shrink-0 font-medium text-[#4F46E5]">
+                                Resend
                               </span>
-                              <span className="font-semibold text-[#101828]">Retry</span>
-                            </div>
-                            <div className="flex items-center justify-between">
-                              <span className="truncate text-[#475467]">
-                                <span className="font-mono text-[#4F46E5]">WO-2026-0831</span> ready for pickup
+                            </li>
+                            <li className="flex items-center justify-between gap-2">
+                              <span className="flex min-w-0 items-center gap-2">
+                                <span className="h-2 w-2 shrink-0 rounded-full bg-[#BF0715]" />
+                                <span className="truncate text-[#101828]">
+                                  <strong className="font-mono">
+                                    WO-2026-0839
+                                  </strong>{" "}
+                                  WhatsApp delivery failed
+                                </span>
                               </span>
-                              <span className="font-semibold text-[#4F46E5]">Collect</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
+                              <span className="shrink-0 font-medium text-[#BF0715]">
+                                Retry
+                              </span>
+                            </li>
+                            <li className="flex items-center justify-between gap-2">
+                              <span className="flex min-w-0 items-center gap-2">
+                                <span className="h-2 w-2 shrink-0 rounded-full bg-[#006C4A]" />
+                                <span className="truncate text-[#101828]">
+                                  <strong className="font-mono">
+                                    WO-2026-0831
+                                  </strong>{" "}
+                                  ready • AED 850.00 due
+                                </span>
+                              </span>
+                              <span className="shrink-0 font-medium text-[#4F46E5]">
+                                Collect
+                              </span>
+                            </li>
+                          </ul>
+                        </article>
+                      </section>
 
-                      {/* Recent Work Orders Table */}
-                      <div
-                        className={`rounded-xl border border-[#E2E8F0] bg-white p-3.5 transition-all ${
+                      {/* Bottom Table: Recent Work Orders */}
+                      <section
+                        className={`flex flex-col gap-2 rounded-[12px] transition-all ${
                           highlight === "workflow" ||
                           highlight === "customers" ||
                           highlight === "collaboration"
@@ -441,132 +596,213 @@ export function ProductHardwareShowcase({
                             : ""
                         }`}
                       >
-                        <div className="flex items-center justify-between pb-2">
-                          <p className="text-[12px] font-semibold text-[#101828]">
+                        <div className="flex items-center justify-between">
+                          <h4 className="text-[14px] font-semibold text-[#101828]">
                             Recent Work Orders
-                          </p>
-                          <span className="text-[10px] font-medium text-[#4F46E5]">
+                          </h4>
+                          <span className="text-[11.5px] font-medium text-[#4F46E5]">
                             View all 48 orders →
                           </span>
                         </div>
 
-                        <div className="divide-y divide-[#E2E8F0] text-[10.5px]">
-                          {[
-                            {
-                              id: "WO-2026-0842",
-                              product: 'Samsung 65" QLED Q80C',
-                              customer: "Tariq Al Mansoori",
-                              tech: "Bilal Ahmed",
-                              status: "Awaiting Approval",
-                              pill: "bg-[#EEF2FF] text-[#4F46E5]",
-                              amount: "AED 1,240.00",
-                            },
-                            {
-                              id: "WO-2026-0841",
-                              product: "LG Dual Inverter Split AC",
-                              customer: "Nadia Al Hashimi",
-                              tech: "Sana Kapoor",
-                              status: "Under Inspection",
-                              pill: "bg-[#F1F5F9] text-[#101828]",
-                              amount: "AED 680.00",
-                            },
-                            {
-                              id: "WO-2026-0831",
-                              product: "Bosch Serie 6 Front Load",
-                              customer: "Omar Al Suwaidi",
-                              tech: "Bilal Ahmed",
-                              status: "Ready for Collection",
-                              pill: "bg-[#4F46E5] text-white",
-                              amount: "AED 850.00",
-                            },
-                          ].map((row) => (
-                            <div
-                              key={row.id}
-                              className="grid grid-cols-12 items-center gap-2 py-2"
-                            >
-                              <span className="col-span-2 font-mono text-[9.5px] text-[#4F46E5]">
-                                {row.id}
-                              </span>
-                              <span className="col-span-3 truncate font-medium text-[#101828]">
-                                {row.product}
-                              </span>
-                              <span className="col-span-2 truncate text-[#475467]">
-                                {row.customer}
-                              </span>
-                              <span className="col-span-2 truncate text-[#667085]">
-                                {row.tech}
-                              </span>
-                              <span className="col-span-2">
-                                <span
-                                  className={`inline-block rounded-full px-2 py-0.5 text-[9px] font-medium ${row.pill}`}
-                                >
-                                  {row.status}
-                                </span>
-                              </span>
-                              <span className="col-span-1 text-right font-semibold text-[#101828]">
-                                {row.amount.replace(".00", "")}
-                              </span>
-                            </div>
-                          ))}
+                        <div className="overflow-hidden rounded-[10px] border border-[#E2E8F0] bg-white">
+                          <table className="w-full border-collapse text-left">
+                            <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC]">
+                              <tr className="text-[11px] font-medium text-[#464555]">
+                                <th className="px-3.5 py-2.5">Order ID</th>
+                                <th className="px-3.5 py-2.5">Product</th>
+                                <th className="px-3.5 py-2.5">Customer</th>
+                                <th className="px-3.5 py-2.5">Technician</th>
+                                <th className="px-3.5 py-2.5">Repair Status</th>
+                                <th className="px-3.5 py-2.5">Payment</th>
+                                <th className="px-3.5 py-2.5 text-right">
+                                  Estimate
+                                </th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-[#E2E8F0] text-[12px]">
+                              {[
+                                {
+                                  id: "WO-2026-0842",
+                                  Icon: Tv,
+                                  product: 'Samsung 65" QLED Q80C',
+                                  customer: "Tariq Al Mansoori",
+                                  tech: "Bilal Ahmed",
+                                  status: "Awaiting Approval",
+                                  statusStyle: "bg-[#FEF3C7] text-[#2F1500]",
+                                  payment: "Unpaid",
+                                  paymentStyle: "bg-[#F1F3FF] text-[#464555]",
+                                  estimate: "AED 1,240.00",
+                                },
+                                {
+                                  id: "WO-2026-0841",
+                                  Icon: Wind,
+                                  product: "LG Dual Inverter Split AC",
+                                  customer: "Nadia Al Hashimi",
+                                  tech: "Sana Kapoor",
+                                  status: "Under Inspection",
+                                  statusStyle: "bg-[#E0F2FE] text-[#001D31]",
+                                  payment: "Pending Quote",
+                                  paymentStyle: "bg-[#F1F3FF] text-[#464555]",
+                                  estimate: "AED 680.00",
+                                },
+                                {
+                                  id: "WO-2026-0831",
+                                  Icon: Disc,
+                                  product: "Bosch Serie 6 Front Load",
+                                  customer: "Omar Al Suwaidi",
+                                  tech: "Bilal Ahmed",
+                                  status: "Ready for Collection",
+                                  statusStyle: "bg-[#D1FAE5] text-[#002114]",
+                                  payment: "Balance Due",
+                                  paymentStyle: "bg-[#FEF3C7] text-[#2F1500]",
+                                  estimate: "AED 850.00",
+                                },
+                              ].map((row) => {
+                                const ItemIcon = row.Icon;
+                                return (
+                                  <tr key={row.id}>
+                                    <td className="px-3.5 py-2.5 font-mono text-[11px] font-medium text-[#4F46E5]">
+                                      {row.id}
+                                    </td>
+                                    <td className="px-3.5 py-2.5">
+                                      <div className="flex items-center gap-2">
+                                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded border border-[#E2E8F0] bg-[#F8FAFC] text-[#4F46E5]">
+                                          <ItemIcon className="h-3.5 w-3.5" />
+                                        </span>
+                                        <span className="font-medium text-[#101828]">
+                                          {row.product}
+                                        </span>
+                                      </div>
+                                    </td>
+                                    <td className="px-3.5 py-2.5 text-[#101828]">
+                                      {row.customer}
+                                    </td>
+                                    <td className="px-3.5 py-2.5 text-[#464555]">
+                                      {row.tech}
+                                    </td>
+                                    <td className="px-3.5 py-2.5">
+                                      <span
+                                        className={`inline-flex rounded-[6px] px-2 py-0.5 text-[10.5px] font-semibold ${row.statusStyle}`}
+                                      >
+                                        {row.status}
+                                      </span>
+                                    </td>
+                                    <td className="px-3.5 py-2.5">
+                                      <span
+                                        className={`inline-flex rounded-[6px] px-2 py-0.5 text-[10.5px] font-semibold ${row.paymentStyle}`}
+                                      >
+                                        {row.payment}
+                                      </span>
+                                    </td>
+                                    <td className="px-3.5 py-2.5 text-right font-medium text-[#101828] tabular-nums">
+                                      {row.estimate}
+                                    </td>
+                                  </tr>
+                                );
+                              })}
+                            </tbody>
+                          </table>
                         </div>
-                      </div>
-                    </div>
+                      </section>
+                    </main>
                   </div>
                 ) : (
-                  /* Laptop Screen B — Workspace Sign In */
+                  /* Stitch Desktop Sign In — Full 1200x750 Fill */
                   <div className="grid h-full w-full grid-cols-12 bg-white text-[#101828]">
-                    <div className="relative col-span-6 flex flex-col justify-between overflow-hidden bg-[#F8FAFC] p-10">
+                    <div className="relative col-span-7 flex flex-col justify-between overflow-hidden border-r border-[#E2E8F0] bg-gradient-to-br from-[#E9EDFF] via-[#F1F3FF] to-[#F8FAFC] p-12">
                       <svg
                         aria-hidden="true"
-                        viewBox="0 0 420 260"
-                        className="pointer-events-none absolute inset-x-0 bottom-0 h-60 w-full opacity-45"
+                        viewBox="0 0 840 900"
+                        className="pointer-events-none absolute inset-0 h-full w-full"
+                        preserveAspectRatio="xMidYMid slice"
                       >
-                        <polygon points="20,260 85,115 160,115 95,260" fill="#818CF8" fillOpacity="0.45" />
-                        <polygon points="115,260 180,70 280,70 215,260" fill="#4F46E5" fillOpacity="0.28" />
-                        <polygon points="240,260 305,110 385,110 320,260" fill="#818CF8" fillOpacity="0.38" />
+                        <path
+                          d="M110 260 L470 260 L330 500 L110 500 Z"
+                          fill="#4F46E5"
+                          fillOpacity="0.12"
+                        />
+                        <path
+                          d="M360 160 L760 160 L540 540 L260 540 Z"
+                          fill="#818CF8"
+                          fillOpacity="0.18"
+                        />
+                        <path
+                          d="M230 430 L520 430 L380 680 L190 680 Z"
+                          fill="#FFFFFF"
+                          fillOpacity="0.5"
+                        />
+                        <path
+                          d="M90 310 H240 M510 355 H750 M420 580 H690"
+                          stroke="#818CF8"
+                          strokeOpacity="0.45"
+                          strokeWidth="1.5"
+                          strokeDasharray="4 6"
+                        />
+                        <circle
+                          cx="240"
+                          cy="310"
+                          r="7"
+                          fill="#FFFFFF"
+                          stroke="#4F46E5"
+                          strokeWidth="2.5"
+                        />
+                        <circle
+                          cx="510"
+                          cy="355"
+                          r="8"
+                          fill="#FFFFFF"
+                          stroke="#4F46E5"
+                          strokeWidth="2.5"
+                        />
                       </svg>
 
-                      <div className="relative z-10">
-                        <TevvitLogo theme="light" height={28} />
+                      <div className="relative z-10 flex items-center justify-between">
+                        <TevvitLogo theme="light" height={32} />
+                        <span className="rounded-[6px] border border-[#E2E8F0] bg-white px-3 py-1 text-[12px] font-medium text-[#4F46E5]">
+                          Operations Platform
+                        </span>
                       </div>
 
-                      <div className="relative z-10">
-                        <h3 className="text-[32px] font-bold leading-[1.08] tracking-[-0.03em] text-[#101828]">
-                          Your business.
-                          <br />
-                          Better connected.
+                      <div className="relative z-10 max-w-lg">
+                        <h3 className="text-[40px] font-bold leading-[1.1] tracking-[-0.03em] text-[#101828]">
+                          Intelligent operations for modern businesses.
                         </h3>
-                        <p className="mt-3 max-w-[300px] text-[14px] leading-[1.6] text-[#475467]">
-                          Bring your people, processes and customers together in
-                          one intelligent workspace.
+                        <p className="mt-4 text-[16px] leading-[1.6] text-[#464555]">
+                          Connect your people, workflows and customers in one
+                          powerful workspace.
                         </p>
                       </div>
 
-                      <p className="relative z-10 font-mono text-[11px] text-[#667085]">
-                        Make better happen.
-                      </p>
+                      <div className="relative z-10 flex items-center gap-6 text-[12.5px] font-medium text-[#464555]">
+                        <span>Connected Workflows</span>
+                        <span>•</span>
+                        <span>Real-Time Visibility</span>
+                        <span>•</span>
+                        <span>Make better happen.</span>
+                      </div>
                     </div>
 
-                    <div className="col-span-6 flex flex-col justify-between p-10">
-                      <div className="text-right font-mono text-[11px] text-[#667085]">
+                    <div className="col-span-5 flex flex-col justify-between bg-white p-12">
+                      <div className="text-right font-mono text-[12px] text-[#777587]">
                         Workspace Sign In
                       </div>
 
-                      <div className="mx-auto w-full max-w-[320px]">
-                        <h4 className="text-[24px] font-bold tracking-[-0.025em] text-[#101828]">
+                      <div className="mx-auto w-full max-w-[340px]">
+                        <h4 className="text-[28px] font-bold tracking-[-0.025em] text-[#101828]">
                           Welcome back.
                         </h4>
-                        <p className="mt-1.5 text-[12.5px] text-[#667085]">
+                        <p className="mt-1.5 text-[14px] text-[#464555]">
                           Enter your credentials to access your organization.
                         </p>
 
-                        <div className="mt-6 space-y-4 text-[12.5px]">
+                        <div className="mt-7 space-y-5 text-[13.5px]">
                           <div>
                             <span className="block font-medium text-[#101828]">
                               Email address
                             </span>
-                            <div className="mt-1.5 flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2.5 text-[#475467]">
-                              <Mail className="h-4 w-4 text-[#667085]" />
+                            <div className="mt-2 flex items-center gap-2.5 rounded-[8px] border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-3 text-[#101828]">
+                              <Mail className="h-4 w-4 text-[#777587]" />
                               <span>rashid@almadina-service.ae</span>
                             </div>
                           </div>
@@ -575,17 +811,17 @@ export function ProductHardwareShowcase({
                             <span className="block font-medium text-[#101828]">
                               Password
                             </span>
-                            <div className="mt-1.5 flex items-center justify-between rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2.5 text-[#475467]">
-                              <span className="flex items-center gap-2">
-                                <Lock className="h-4 w-4 text-[#667085]" />
+                            <div className="mt-2 flex items-center justify-between rounded-[8px] border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-3 text-[#464555]">
+                              <span className="flex items-center gap-2.5">
+                                <Lock className="h-4 w-4 text-[#777587]" />
                                 <span>••••••••••••</span>
                               </span>
-                              <Eye className="h-4 w-4 text-[#667085]" />
+                              <Eye className="h-4 w-4 text-[#777587]" />
                             </div>
                           </div>
 
-                          <div className="flex items-center justify-between text-[11.5px]">
-                            <span className="inline-flex items-center gap-2 text-[#475467]">
+                          <div className="flex items-center justify-between text-[12.5px]">
+                            <span className="inline-flex items-center gap-2 text-[#464555]">
                               <span className="flex h-4 w-4 items-center justify-center rounded bg-[#4F46E5] text-white">
                                 <Check className="h-3 w-3" />
                               </span>
@@ -596,14 +832,14 @@ export function ProductHardwareShowcase({
                             </span>
                           </div>
 
-                          <div className="flex items-center justify-center gap-2 rounded-lg bg-[#4F46E5] py-3 font-semibold text-white">
+                          <div className="flex items-center justify-center gap-2 rounded-[8px] bg-[#4F46E5] py-3.5 font-semibold text-white shadow-sm">
                             <span>Sign In</span>
                             <ArrowRight className="h-4 w-4" />
                           </div>
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between border-t border-[#E2E8F0] pt-3 text-[10.5px] text-[#667085]">
+                      <div className="flex items-center justify-between border-t border-[#E2E8F0] pt-4 text-[11.5px] text-[#777587]">
                         <span>© 2026 Tevvit</span>
                         <span>Privacy &amp; Security</span>
                       </div>
@@ -623,7 +859,7 @@ export function ProductHardwareShowcase({
         </div>
 
         {/* ================= NON-OVERLAPPING MOBILE PHONE FRAME ================= */}
-        <div className="w-[225px] shrink-0 sm:w-[240px] lg:w-[22%]">
+        <div className="w-[230px] shrink-0 sm:w-[245px] lg:w-[22.5%]">
           <div className="relative rounded-[28px] border-[3.5px] border-[#374151] bg-[#070A12] p-[6px] shadow-[0_26px_60px_-12px_rgba(0,0,0,0.9)]">
             {/* Dynamic Island */}
             <div
@@ -631,11 +867,13 @@ export function ProductHardwareShowcase({
               className="mx-auto mb-[5px] mt-[2px] h-[11px] w-[30%] rounded-full bg-[#03050A] ring-1 ring-white/10"
             />
 
-            {/* Scaled Crisp Phone Screen */}
+            {/* Scaled Edge-to-Edge Phone Screen (360x740) */}
             <div
               ref={phoneScreenRef}
               className="relative w-full overflow-hidden rounded-[20px] bg-[#F8FAFC]"
-              style={{ aspectRatio: `${PHONE_VIRTUAL_W} / ${PHONE_VIRTUAL_H}` }}
+              style={{
+                aspectRatio: `${PHONE_VIRTUAL_W} / ${PHONE_VIRTUAL_H}`,
+              }}
             >
               <div
                 className="flex origin-top-left flex-col justify-between select-none bg-[#F8FAFC] text-[#101828]"
@@ -645,229 +883,313 @@ export function ProductHardwareShowcase({
                   transform: `scale(${phoneScale})`,
                 }}
               >
-                {laptopScreen === "dashboard" ? (
+                {activeScreen === "dashboard" ? (
+                  /* Stitch Operational Dashboard (Mobile) — Full 360x740 Fill */
                   <>
                     <div>
-                      {/* Curved Electric Indigo Mobile Header */}
-                      <div className="rounded-b-[20px] bg-gradient-to-br from-[#4F46E5] to-[#4338CA] px-4 pb-4 pt-3.5 text-white">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white text-[9.5px] font-bold text-[#4F46E5]">
-                          AM
-                        </span>
-                        <div>
-                          <p className="text-[10.5px] font-semibold leading-tight">
-                            Al Madina Electronics
-                          </p>
-                          <p className="text-[8px] text-white/75">
-                            Thu, 10 Dec 2026
-                          </p>
-                        </div>
-                      </div>
-                      <span className="relative flex h-7 w-7 items-center justify-center rounded-full bg-white/15">
-                        <Bell className="h-3.5 w-3.5" />
-                        <span className="absolute -right-0.5 -top-0.5 flex h-3 w-3 items-center justify-center rounded-full bg-[#101828] text-[7px] font-bold text-white">
-                          5
-                        </span>
-                      </span>
-                    </div>
+                      {/* Native-Style Tenant Header */}
+                      <header className="rounded-b-[24px] bg-[#4F46E5] px-4 pb-5 pt-5 text-white shadow-sm">
+                        <div className="mb-3.5 flex items-center justify-between">
+                          <div className="flex items-center gap-2.5">
+                            <div className="flex h-9 w-9 items-center justify-center rounded-[8px] bg-white text-[13px] font-bold text-[#4F46E5]">
+                              AM
+                            </div>
+                            <div>
+                              <p className="text-[13px] font-semibold leading-tight text-white">
+                                Al Madina Electronics
+                              </p>
+                              <p className="text-[10.5px] text-[#E2DFFF]">
+                                Thu, 10 Dec 2026
+                              </p>
+                            </div>
+                          </div>
 
-                    <p className="mt-3 text-[15px] font-bold tracking-[-0.02em]">
-                      Good morning, Rashid
-                    </p>
-                    <p className="text-[8.5px] text-white/80">
-                      48 active repairs · AED 9,420.00 outstanding
-                    </p>
-                  </div>
-
-                  {/* 2x2 Status Grid */}
-                  <div className="grid grid-cols-2 gap-2 px-3 pt-3">
-                    {[
-                      { label: "Newly Received", val: "6", Icon: Inbox },
-                      { label: "Under Inspection", val: "11", Icon: Search },
-                      { label: "Awaiting Approval", val: "8", Icon: Clock },
-                      { label: "Ready for Pickup", val: "7", Icon: CheckCircle2 },
-                    ].map((tile) => {
-                      const TileIcon = tile.Icon;
-                      return (
-                        <div
-                          key={tile.label}
-                          className="rounded-xl border border-[#E2E8F0] bg-white p-2.5"
-                        >
-                          <p className="text-[8px] text-[#667085]">{tile.label}</p>
-                          <div className="mt-1.5 flex items-center justify-between">
-                            <span className="text-[14px] font-bold text-[#101828]">
-                              {tile.val}
+                          <div className="flex items-center gap-2">
+                            <span className="relative flex h-9 w-9 items-center justify-center rounded-[8px] bg-[#4953BC] text-white">
+                              <Bell className="h-4 w-4" />
+                              <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#BF0715] text-[9.5px] font-semibold text-white">
+                                5
+                              </span>
                             </span>
-                            <TileIcon className="h-3.5 w-3.5 text-[#4F46E5]" />
+                            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E2DFFF]/60 bg-[#101828] text-[11px] font-semibold text-white">
+                              RA
+                            </span>
                           </div>
                         </div>
-                      );
-                    })}
-                  </div>
 
-                  {/* Alert Strip */}
-                  <div
-                    className={`mx-3 mt-2.5 flex items-center justify-between gap-2 rounded-xl border px-3 py-2 transition-all ${
-                      highlight === "communication"
-                        ? "border-[#4F46E5] bg-[#EEF2FF]"
-                        : "border-[#CBD5E1] bg-white"
-                    }`}
-                  >
-                    <div className="flex min-w-0 items-center gap-2">
-                      <AlertCircle className="h-3.5 w-3.5 shrink-0 text-[#4F46E5]" />
-                      <div className="min-w-0">
-                        <p className="truncate text-[8.5px] font-semibold text-[#101828]">
-                          1 WhatsApp quote failed
+                        <h4 className="text-[20px] font-semibold leading-tight tracking-[-0.02em] text-white">
+                          Good morning, Rashid
+                        </h4>
+                        <p className="mt-0.5 text-[11.5px] text-[#E2DFFF]">
+                          48 active repairs • AED 9,420.00 outstanding
                         </p>
-                        <p className="truncate text-[7.5px] text-[#667085]">
-                          WO-2026-0839 · Tap to retry
-                        </p>
+                      </header>
+
+                      {/* Main Mobile Content */}
+                      <div className="flex flex-col gap-3.5 px-3.5 pt-3.5">
+                        {/* 2x2 Operational Workload Grid */}
+                        <div className="grid grid-cols-2 gap-2.5">
+                          <article className="flex flex-col gap-1 rounded-[12px] border border-[#E2E8F0] bg-white p-3">
+                            <span className="text-[11px] font-medium text-[#464555]">
+                              Newly Received
+                            </span>
+                            <div className="flex items-baseline justify-between">
+                              <span className="text-[21px] font-semibold text-[#101828] tabular-nums">
+                                6
+                              </span>
+                              <Inbox className="h-4 w-4 text-[#4F46E5]" />
+                            </div>
+                          </article>
+
+                          <article className="flex flex-col gap-1 rounded-[12px] border border-[#E2E8F0] bg-white p-3">
+                            <span className="text-[11px] font-medium text-[#464555]">
+                              Under Inspection
+                            </span>
+                            <div className="flex items-baseline justify-between">
+                              <span className="text-[21px] font-semibold text-[#101828] tabular-nums">
+                                11
+                              </span>
+                              <Wrench className="h-4 w-4 text-[#006398]" />
+                            </div>
+                          </article>
+
+                          <article className="flex flex-col gap-1 rounded-[12px] border border-[#E2E8F0] bg-white p-3">
+                            <span className="text-[11px] font-medium text-[#464555]">
+                              Awaiting Approval
+                            </span>
+                            <div className="flex items-baseline justify-between">
+                              <span className="text-[21px] font-semibold text-[#101828] tabular-nums">
+                                8
+                              </span>
+                              <Clock className="h-4 w-4 text-[#904D00]" />
+                            </div>
+                          </article>
+
+                          <article className="flex flex-col gap-1 rounded-[12px] border border-[#E2E8F0] bg-white p-3">
+                            <span className="text-[11px] font-medium text-[#464555]">
+                              Ready for Pickup
+                            </span>
+                            <div className="flex items-baseline justify-between">
+                              <span className="text-[21px] font-semibold text-[#101828] tabular-nums">
+                                7
+                              </span>
+                              <CheckCircle2 className="h-4 w-4 text-[#006C4A]" />
+                            </div>
+                          </article>
+                        </div>
+
+                        {/* Amber Pending Attention Banner */}
+                        <div
+                          className={`flex items-center justify-between gap-2 rounded-[12px] bg-[#FEF3C7] p-3 text-[#2F1500] transition-all ${
+                            highlight === "communication" ? highlightRing : ""
+                          }`}
+                        >
+                          <div className="flex min-w-0 items-center gap-2">
+                            <AlertTriangle className="h-4 w-4 shrink-0 text-[#904D00]" />
+                            <div className="min-w-0">
+                              <p className="text-[12.5px] font-semibold leading-tight">
+                                1 WhatsApp quote failed
+                              </p>
+                              <p className="truncate text-[11px]">
+                                WO-2026-0839 • Tap to retry
+                              </p>
+                            </div>
+                          </div>
+                          <span className="shrink-0 rounded-[6px] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#101828]">
+                            Retry
+                          </span>
+                        </div>
+
+                        {/* Recent Work Order Cards */}
+                        <div className="flex flex-col gap-2.5">
+                          <div className="flex items-center justify-between">
+                            <h5 className="text-[14px] font-semibold text-[#101828]">
+                              Recent Work Orders
+                            </h5>
+                            <span className="text-[11.5px] font-medium text-[#4F46E5]">
+                              See all
+                            </span>
+                          </div>
+
+                          <article className="flex flex-col gap-2.5 rounded-[12px] border border-[#E2E8F0] bg-white p-3">
+                            <div className="flex items-start gap-2.5">
+                              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] border border-[#E2E8F0] bg-[#F8FAFC] text-[#4F46E5]">
+                                <Tv className="h-5 w-5" />
+                              </span>
+                              <div className="min-w-0 flex-1">
+                                <div className="flex items-center justify-between gap-2">
+                                  <span className="font-mono text-[11px] font-medium text-[#4F46E5]">
+                                    WO-2026-0842
+                                  </span>
+                                  <span className="text-[12.5px] font-semibold text-[#101828] tabular-nums">
+                                    AED 1,240.00
+                                  </span>
+                                </div>
+                                <p className="truncate text-[13px] font-semibold text-[#101828]">
+                                  Samsung 65&quot; QLED Q80C
+                                </p>
+                                <p className="truncate text-[11px] text-[#464555]">
+                                  Tariq Al Mansoori • +971 50 482 1930
+                                </p>
+                              </div>
+                            </div>
+                            <div className="flex items-center justify-between border-t border-[#E2E8F0] pt-2">
+                              <span className="rounded-[6px] bg-[#FEF3C7] px-2 py-0.5 text-[10.5px] font-semibold text-[#2F1500]">
+                                Awaiting Approval
+                              </span>
+                              <span className="text-[11.5px] font-medium text-[#4F46E5]">
+                                Send WhatsApp Quote
+                              </span>
+                            </div>
+                          </article>
+
+                          <article className="flex flex-col gap-2.5 rounded-[12px] border border-[#E2E8F0] bg-white p-3">
+                            <div className="flex items-start gap-2.5">
+                              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] border border-[#E2E8F0] bg-[#F8FAFC] text-[#4F46E5]">
+                                <Disc className="h-5 w-5" />
+                              </span>
+                              <div className="min-w-0 flex-1">
+                                <div className="flex items-center justify-between gap-2">
+                                  <span className="font-mono text-[11px] font-medium text-[#4F46E5]">
+                                    WO-2026-0831
+                                  </span>
+                                  <span className="text-[12.5px] font-semibold text-[#101828] tabular-nums">
+                                    AED 850.00
+                                  </span>
+                                </div>
+                                <p className="truncate text-[13px] font-semibold text-[#101828]">
+                                  Bosch Serie 6 Front Load
+                                </p>
+                                <p className="truncate text-[11px] text-[#464555]">
+                                  Omar Al Suwaidi • +971 55 910 3342
+                                </p>
+                              </div>
+                            </div>
+                            <div className="flex items-center justify-between border-t border-[#E2E8F0] pt-2">
+                              <span className="rounded-[6px] bg-[#D1FAE5] px-2 py-0.5 text-[10.5px] font-semibold text-[#002114]">
+                                Ready for Collection
+                              </span>
+                              <span className="text-[11.5px] font-medium text-[#4F46E5]">
+                                Record Payment
+                              </span>
+                            </div>
+                          </article>
+                        </div>
                       </div>
                     </div>
-                    <span className="shrink-0 rounded border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-0.5 text-[8px] font-semibold text-[#4F46E5]">
-                      Retry
-                    </span>
-                  </div>
 
-                  {/* Recent Work Orders Cards */}
-                  <div className="px-3 pt-2.5">
-                    <div className="flex items-center justify-between">
-                      <p className="text-[9.5px] font-bold text-[#101828]">
-                        Recent Work Orders
-                      </p>
-                      <span className="text-[8px] font-medium text-[#4F46E5]">
-                        See all
+                    {/* Bottom Navigation Bar */}
+                    <nav className="flex items-center justify-around border-t border-[#E2E8F0] bg-white px-2 py-2.5 text-[10px] text-[#464555]">
+                      <span className="flex flex-col items-center gap-0.5 font-semibold text-[#4F46E5]">
+                        <Home className="h-4 w-4" />
+                        <span>Home</span>
                       </span>
-                    </div>
-
-                    <div className="mt-2 space-y-2">
-                      <div className="rounded-xl border border-[#E2E8F0] bg-white p-2.5">
-                        <div className="flex items-center justify-between font-mono text-[8px]">
-                          <span className="text-[#4F46E5]">WO-2026-0842</span>
-                          <span className="font-semibold text-[#101828]">
-                            AED 1,240
-                          </span>
-                        </div>
-                        <p className="mt-1 truncate text-[9.5px] font-semibold text-[#101828]">
-                          Samsung 65&quot; QLED Q80C
-                        </p>
-                        <div className="mt-2 flex items-center justify-between text-[7.5px]">
-                          <span className="rounded-full bg-[#EEF2FF] px-2 py-0.5 font-medium text-[#4F46E5]">
-                            Awaiting Approval
-                          </span>
-                          <span className="font-semibold text-[#4F46E5]">
-                            Send Quote
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="rounded-xl border border-[#E2E8F0] bg-white p-2.5">
-                        <div className="flex items-center justify-between font-mono text-[8px]">
-                          <span className="text-[#4F46E5]">WO-2026-0831</span>
-                          <span className="font-semibold text-[#101828]">
-                            AED 850
-                          </span>
-                        </div>
-                        <p className="mt-1 truncate text-[9.5px] font-semibold text-[#101828]">
-                          Bosch Serie 6 Front Load
-                        </p>
-                        <div className="mt-2 flex items-center justify-between text-[7.5px]">
-                          <span className="rounded-full bg-[#101828] px-2 py-0.5 font-medium text-white">
-                            Ready for Pickup
-                          </span>
-                          <span className="font-semibold text-[#4F46E5]">
-                            Record Payment
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Mobile App Bottom Tab Bar */}
-                <div className="flex items-center justify-around border-t border-[#E2E8F0] bg-white px-2 py-2 text-[7.5px] text-[#667085]">
-                  <span className="flex flex-col items-center gap-0.5 font-semibold text-[#4F46E5]">
-                    <Home className="h-3.5 w-3.5" />
-                    <span>Home</span>
-                  </span>
-                  <span className="flex flex-col items-center gap-0.5">
-                    <ClipboardList className="h-3.5 w-3.5" />
-                    <span>Orders</span>
-                  </span>
-                  <span className="-mt-4 flex h-8 w-8 items-center justify-center rounded-full bg-[#4F46E5] text-white shadow-md">
-                    <Plus className="h-4 w-4" />
-                  </span>
-                  <span className="flex flex-col items-center gap-0.5">
-                    <Users className="h-3.5 w-3.5" />
-                    <span>Customers</span>
-                  </span>
-                  <span className="flex flex-col items-center gap-0.5">
-                    <Menu className="h-3.5 w-3.5" />
-                    <span>More</span>
-                  </span>
-                </div>
+                      <span className="flex flex-col items-center gap-0.5">
+                        <ClipboardList className="h-4 w-4" />
+                        <span>Orders</span>
+                      </span>
+                      <span className="-mt-5 flex h-11 w-11 items-center justify-center rounded-full bg-[#4F46E5] text-white shadow-lg">
+                        <Plus className="h-5 w-5" />
+                      </span>
+                      <span className="flex flex-col items-center gap-0.5">
+                        <Users className="h-4 w-4" />
+                        <span>Customers</span>
+                      </span>
+                      <span className="flex flex-col items-center gap-0.5">
+                        <Menu className="h-4 w-4" />
+                        <span>More</span>
+                      </span>
+                    </nav>
                   </>
                 ) : (
-                  /* Phone Screen B — Mobile App Sign In (matching attached mobile login screen) */
+                  /* Stitch Mobile Login — Full 360x740 Fill */
                   <div className="flex h-full flex-col justify-between bg-white text-[#101828]">
-                    {/* Top Architectural Header Banner */}
                     <div>
-                      <div className="relative overflow-hidden rounded-b-[22px] bg-[#F8FAFC] px-4 pb-10 pt-5">
+                      <section className="relative overflow-hidden bg-gradient-to-b from-[#E9EDFF] to-white px-6 pb-4 pt-6">
                         <svg
                           aria-hidden="true"
-                          viewBox="0 0 280 120"
-                          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 w-full opacity-55"
+                          viewBox="0 0 342 176"
+                          className="pointer-events-none h-40 w-full"
                         >
-                          <circle cx="215" cy="24" r="24" fill="#FFFFFF" />
-                          <polygon points="24,120 50,52 92,52 66,120" fill="#818CF8" fillOpacity="0.32" />
-                          <polygon points="88,120 116,32 162,32 134,120" fill="#4F46E5" fillOpacity="0.22" />
-                          <polygon points="154,120 176,46 218,46 196,120" fill="#818CF8" fillOpacity="0.34" />
-                          <polygon points="212,120 232,58 266,58 246,120" fill="#818CF8" fillOpacity="0.26" />
+                          <path
+                            d="M16 40 L200 40 L140 144 L16 144 Z"
+                            fill="#4F46E5"
+                            fillOpacity="0.14"
+                          />
+                          <path
+                            d="M130 14 L326 14 L236 160 L96 160 Z"
+                            fill="#818CF8"
+                            fillOpacity="0.16"
+                          />
+                          <path
+                            d="M24 68 H96 M216 64 H316"
+                            stroke="#818CF8"
+                            strokeOpacity="0.45"
+                            strokeWidth="1.5"
+                            strokeDasharray="3 5"
+                          />
+                          <circle
+                            cx="96"
+                            cy="68"
+                            r="5"
+                            fill="#FFFFFF"
+                            stroke="#4F46E5"
+                            strokeWidth="2"
+                          />
+                          <circle
+                            cx="216"
+                            cy="64"
+                            r="5.5"
+                            fill="#FFFFFF"
+                            stroke="#4F46E5"
+                            strokeWidth="2"
+                          />
                         </svg>
 
-                        <div className="relative z-10">
-                          <TevvitLogo theme="light" height={20} />
+                        <div className="mt-1">
+                          <TevvitLogo theme="light" height={24} />
                         </div>
-                      </div>
+                      </section>
 
-                      {/* Mobile Sign-In Form Body */}
-                      <div className="px-4 pt-6">
-                        <h4 className="text-[20px] font-bold tracking-[-0.025em] text-[#101828]">
-                          Welcome back.
+                      <section className="px-6 pt-3">
+                        <h4 className="text-[26px] font-bold tracking-[-0.025em] text-[#101828]">
+                          Welcome back
                         </h4>
-                        <p className="mt-1 text-[10px] text-[#667085]">
-                          Sign in to your workspace.
+                        <p className="mt-1 text-[13px] leading-snug text-[#464555]">
+                          Sign in to your workspace and keep your business
+                          moving.
                         </p>
 
-                        <div className="mt-5 space-y-3.5 text-[10px]">
+                        <div className="mt-6 space-y-4 text-[13px]">
                           <div>
-                            <span className="block font-semibold text-[#101828]">
+                            <span className="block font-medium text-[#101828]">
                               Email address
                             </span>
-                            <div className="mt-1.5 flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-[#101828]">
-                              <Mail className="h-3.5 w-3.5 shrink-0 text-[#667085]" />
-                              <span className="truncate">rashid@almadina-service.ae</span>
+                            <div className="mt-1.5 flex items-center gap-2.5 rounded-[8px] border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2.5 text-[#101828]">
+                              <Mail className="h-4 w-4 shrink-0 text-[#777587]" />
+                              <span className="truncate">
+                                rashid@almadina-service.ae
+                              </span>
                             </div>
                           </div>
 
                           <div>
-                            <span className="block font-semibold text-[#101828]">
+                            <span className="block font-medium text-[#101828]">
                               Password
                             </span>
-                            <div className="mt-1.5 flex items-center justify-between rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-[#475467]">
-                              <span className="flex items-center gap-2">
-                                <Lock className="h-3.5 w-3.5 shrink-0 text-[#667085]" />
+                            <div className="mt-1.5 flex items-center justify-between rounded-[8px] border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2.5 text-[#464555]">
+                              <span className="flex items-center gap-2.5">
+                                <Lock className="h-4 w-4 shrink-0 text-[#777587]" />
                                 <span>••••••••••••</span>
                               </span>
-                              <Eye className="h-3.5 w-3.5 shrink-0 text-[#667085]" />
+                              <Eye className="h-4 w-4 shrink-0 text-[#777587]" />
                             </div>
                           </div>
 
-                          <div className="flex items-center justify-between pt-0.5 text-[9.5px]">
-                            <span className="inline-flex items-center gap-1.5 text-[#475467]">
-                              <span className="flex h-3.5 w-3.5 items-center justify-center rounded bg-[#4F46E5] text-white">
-                                <Check className="h-2.5 w-2.5" />
+                          <div className="flex items-center justify-between pt-0.5 text-[12px]">
+                            <span className="inline-flex items-center gap-2 text-[#464555]">
+                              <span className="flex h-4 w-4 items-center justify-center rounded bg-[#4F46E5] text-white">
+                                <Check className="h-3 w-3" />
                               </span>
                               <span>Remember me</span>
                             </span>
@@ -876,15 +1198,15 @@ export function ProductHardwareShowcase({
                             </span>
                           </div>
 
-                          <div className="mt-1 flex items-center justify-center gap-1.5 rounded-lg bg-[#4F46E5] py-2.5 text-[11px] font-semibold text-white shadow-sm">
+                          <div className="mt-2 flex items-center justify-center gap-2 rounded-[8px] bg-[#4F46E5] py-3 text-[13.5px] font-semibold text-white shadow-sm">
                             <span>Sign In</span>
-                            <ArrowRight className="h-3.5 w-3.5" />
+                            <ArrowRight className="h-4 w-4" />
                           </div>
                         </div>
-                      </div>
+                      </section>
                     </div>
 
-                    <div className="border-t border-[#E2E8F0] px-4 py-3 text-center text-[9px] text-[#667085]">
+                    <div className="border-t border-[#E2E8F0] px-6 py-4 text-center text-[11px] text-[#777587]">
                       Make better happen.
                     </div>
                   </div>
