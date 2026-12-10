@@ -1,0 +1,274 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 192" fill="none" class="" role="img" aria-label="Tevvit Official Brand Symbol">
+  <defs>
+    <!-- 1. Detached Upper-Left Wing Gradient -->
+    <linearGradient id="tv_28_wing" x1="20" y1="6" x2="72" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="76%" stop-color="#E9EEFC" />
+      <stop offset="100%" stop-color="#E9EEFC" />
+    </linearGradient>
+
+    <!-- 2. Curved Upper-Right Sweeping Ribbon Gradient -->
+    <linearGradient id="tv_28_topRight" x1="112" y1="34" x2="224" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5B64EC" />
+      <stop offset="22%" stop-color="#858EF9" />
+      <stop offset="56%" stop-color="#DFE5FB" />
+      <stop offset="100%" stop-color="#FFFFFF" />
+    </linearGradient>
+
+    <!-- Upper-Right Fold Crease Shading -->
+    <linearGradient id="tv_28_topRightShadow" x1="106" y1="62" x2="156" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5B64EC" stop-opacity="0.74" />
+      <stop offset="65%" stop-color="#858EF9" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- 3. Central Twisting Ribbon Gradient -->
+    <linearGradient id="tv_28_twistMain" x1="150" y1="6" x2="86" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="48%" stop-color="#DCE3FA" />
+      <stop offset="84%" stop-color="#8992FA" />
+      <stop offset="100%" stop-color="#646DF0" />
+    </linearGradient>
+
+    <!-- Inner Twist Recessed Crease -->
+    <linearGradient id="tv_28_twistCrease" x1="76" y1="52" x2="108" y2="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8992FA" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#646DF0" stop-opacity="0.96" />
+    </linearGradient>
+
+    <!-- 4. Lower V-Shaped Continuous Ribbon Gradients -->
+    <linearGradient id="tv_28_vLeft" x1="60" y1="74" x2="106" y2="176" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="54%" stop-color="#E9EEFC" />
+      <stop offset="88%" stop-color="#9DA6FC" />
+      <stop offset="100%" stop-color="#7E87F7" />
+    </linearGradient>
+
+    <linearGradient id="tv_28_vRight" x1="92" y1="184" x2="180" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E3E8FA" />
+      <stop offset="45%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FFFFFF" />
+    </linearGradient>
+
+    <!-- Bottom Apex Fold Transition Shadow -->
+    <linearGradient id="tv_28_apexCrease" x1="80" y1="158" x2="114" y2="184" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7E87F7" stop-opacity="0.96" />
+      <stop offset="100%" stop-color="#E3E8FA" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Soft Architectural Drop Shadow -->
+    <filter id="tv_28_softDepth" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2.8" flood-color="#101828" flood-opacity="0.16" />
+    </filter>
+  </defs>
+
+  <!-- Master Symbol Container -->
+  <g id="tevvit-symbol-root" filter="url(#tv_28_softDepth)">
+
+    <!-- GROUP 1: Detached Upper-Left Wing (#tevvit-wing-left) — True 60° Isometric Parallelogram -->
+    <g id="tevvit-wing-left" data-layer="wing-left" >
+      <path d="M 35.5 6.0
+               L 83.5 6.0
+               C 90.2 6.0 94.4 13.2 91.0 19.0
+               L 72.8 50.6
+               C 71.1 53.6 67.9 55.4 64.4 55.4
+               L 14.0 55.4
+               C 8.2 55.4 4.6 49.1 7.5 44.0
+               L 26.2 11.6
+               C 28.0 8.2 31.6 6.0 35.5 6.0 Z"
+            fill="url(#tv_28_wing)" />
+      <path d="M 36.0 7.2 L 83.0 7.2 C 88.6 7.2 91.8 12.6 89.8 17.8"
+            stroke="rgba(255, 255, 255, 0.92)" stroke-width="1.2" stroke-linecap="round" />
+    </g>
+
+    <!-- GROUP 2: Curved Upper-Right Sweeping Ribbon (#tevvit-ribbon-top-right) -->
+    <g id="tevvit-ribbon-top-right" data-layer="ribbon-top-right" >
+      <path d="M 161.0 6.0
+               L 226.4 6.0
+               C 232.4 6.0 236.2 12.5 233.2 17.7
+               L 214.2 50.6
+               C 212.4 53.7 209.1 55.6 205.5 55.6
+               L 149.2 55.6
+               C 133.2 55.6 119.2 63.5 110.4 77.0
+               L 97.0 98.8
+               L 83.0 74.2
+               C 97.6 36.2 125.4 6.0 161.0 6.0 Z"
+            fill="url(#tv_28_topRight)" />
+      <!-- Dimensional under-fold crease shading -->
+      <path d="M 161.0 6.0
+               C 140.2 6.0 124.6 22.6 114.2 44.4
+               L 97.0 98.8
+               L 110.4 77.0
+               C 119.2 63.5 133.2 55.6 149.2 55.6
+               L 165.8 55.6
+               C 148.2 46.8 146.6 15.2 161.0 6.0 Z"
+            fill="url(#tv_28_topRightShadow)" />
+      <path d="M 161.5 7.2 L 225.8 7.2 C 230.8 7.2 233.8 12.2 231.8 16.5"
+            stroke="rgba(255, 255, 255, 0.92)" stroke-width="1.2" stroke-linecap="round" />
+    </g>
+
+    <!-- GROUP 3: Central Twisting Ribbon Core (#tevvit-ribbon-twist-core) -->
+    <g id="tevvit-ribbon-twist-core" data-layer="ribbon-twist-core" >
+      <!-- Inner recessed fold wall -->
+      <path d="M 77.4 48.6
+               C 74.5 57.2 78.0 67.6 84.0 77.8
+               L 97.2 100.6
+               L 106.5 84.4
+               L 85.8 50.0
+               C 83.0 45.4 78.8 44.2 77.4 48.6 Z"
+            fill="url(#tv_28_twistCrease)" />
+
+      <!-- Primary S-curve twisting ribbon -->
+      <path d="M 161.0 6.0
+               C 123.0 6.0 95.5 23.0 78.8 49.4
+               C 75.2 55.0 77.4 63.6 83.0 73.4
+               L 100.4 103.2
+               L 126.0 58.6
+               C 136.8 40.0 144.8 6.0 161.0 6.0 Z"
+            fill="url(#tv_28_twistMain)" />
+
+      <!-- Crisp fold ridge highlight -->
+      <path d="M 158.4 7.2 C 124.6 7.6 97.6 23.6 80.4 50.0"
+            stroke="rgba(255, 255, 255, 0.92)" stroke-width="1.35" stroke-linecap="round" />
+    </g>
+
+    <!-- GROUP 4: Continuous Lower V-Shaped Ribbon (#tevvit-ribbon-v-base) — Collinear 60° Right Edge -->
+    <g id="tevvit-ribbon-v-base" data-layer="ribbon-v-base" >
+      <!-- Left descending limb folding over the twist into the rounded bottom apex -->
+      <path d="M 77.8 50.0
+               L 57.0 86.2
+               C 53.0 93.2 53.0 101.8 57.0 108.8
+               L 88.4 163.2
+               C 93.0 171.0 101.4 175.8 110.4 175.8
+               L 124.8 175.8
+               C 114.4 175.8 105.6 170.4 100.8 161.6
+               L 115.2 136.6
+               L 82.8 80.4
+               C 77.0 70.4 74.6 58.2 77.8 50.0 Z"
+            fill="url(#tv_28_vLeft)" />
+
+      <!-- Bottom apex fold crease transition -->
+      <path d="M 84.0 155.4
+               L 88.4 163.2
+               C 93.0 171.0 101.4 175.8 110.4 175.8
+               L 125.4 175.8
+               C 114.2 175.8 106.4 169.0 102.0 159.8
+               L 106.2 152.2
+               C 100.2 160.8 90.2 161.8 84.0 155.4 Z"
+            fill="url(#tv_28_apexCrease)" />
+
+      <!-- Continuous right ascending V-arm aligned on the exact 60° right slant -->
+      <path d="M 101.0 161.2
+               L 148.6 78.6
+               C 151.4 73.6 156.8 70.4 162.6 70.4
+               L 196.8 70.4
+               L 142.4 164.6
+               C 138.2 171.8 130.6 175.8 122.2 175.8
+               L 110.4 175.8
+               C 103.4 175.8 98.2 168.0 101.0 161.2 Z"
+            fill="url(#tv_28_vRight)" />
+
+      <!-- Specular edge highlights on V-ribbon outer contours -->
+      <path d="M 76.4 54.0 L 58.2 85.8 C 54.4 92.6 54.4 101.0 58.2 107.8 L 88.4 160.2"
+            stroke="rgba(255, 255, 255, 0.92)" stroke-width="1.25" stroke-linecap="round" />
+      <path d="M 102.2 160.6 L 149.4 79.0 C 152.0 74.4 156.8 71.6 162.4 71.6 L 194.8 71.6"
+            stroke="rgba(255, 255, 255, 0.92)" stroke-width="1.2" stroke-linecap="round" />
+    </g>
+
+    <!-- GROUP 2: Curved Upper-Right Sweeping Ribbon (#tevvit-ribbon-top-right) -->
+    <g id="tevvit-ribbon-top-right" data-layer="ribbon-top-right" >
+      <path d="M 161.0 6.0
+               L 225.8 6.0
+               C 231.8 6.0 235.6 12.5 232.6 17.7
+               L 213.6 50.6
+               C 211.8 53.7 208.5 55.6 204.9 55.6
+               L 149.2 55.6
+               C 133.2 55.6 119.2 63.5 110.4 77.0
+               L 97.0 98.8
+               L 83.0 74.2
+               C 97.6 36.2 125.4 6.0 161.0 6.0 Z"
+            fill="url(#tv_28_topRight)" />
+      <!-- Dimensional under-fold crease shading -->
+      <path d="M 161.0 6.0
+               C 140.2 6.0 124.6 22.6 114.2 44.4
+               L 97.0 98.8
+               L 110.4 77.0
+               C 119.2 63.5 133.2 55.6 149.2 55.6
+               L 165.8 55.6
+               C 148.2 46.8 146.6 15.2 161.0 6.0 Z"
+            fill="url(#tv_28_topRightShadow)" />
+      <path d="M 161.5 7.2 L 225.2 7.2 C 230.2 7.2 233.2 12.2 231.2 16.5"
+            stroke="rgba(255, 255, 255, 0.92)" stroke-width="1.2" stroke-linecap="round" />
+    </g>
+
+    <!-- GROUP 3: Central Twisting Ribbon Core (#tevvit-ribbon-twist-core) -->
+    <g id="tevvit-ribbon-twist-core" data-layer="ribbon-twist-core" >
+      <!-- Inner recessed fold wall -->
+      <path d="M 77.4 48.6
+               C 74.5 57.2 78.0 67.6 84.0 77.8
+               L 97.2 100.6
+               L 106.5 84.4
+               L 85.8 50.0
+               C 83.0 45.4 78.8 44.2 77.4 48.6 Z"
+            fill="url(#tv_28_twistCrease)" />
+
+      <!-- Primary S-curve twisting ribbon -->
+      <path d="M 161.0 6.0
+               C 123.0 6.0 95.5 23.0 78.8 49.4
+               C 75.2 55.0 77.4 63.6 83.0 73.4
+               L 100.4 103.2
+               L 126.0 58.6
+               C 136.8 40.0 144.8 6.0 161.0 6.0 Z"
+            fill="url(#tv_28_twistMain)" />
+
+      <!-- Crisp fold ridge highlight -->
+      <path d="M 158.4 7.2 C 124.6 7.6 97.6 23.6 80.4 50.0"
+            stroke="rgba(255, 255, 255, 0.92)" stroke-width="1.35" stroke-linecap="round" />
+    </g>
+
+    <!-- GROUP 4: Continuous Lower V-Shaped Ribbon (#tevvit-ribbon-v-base) -->
+    <g id="tevvit-ribbon-v-base" data-layer="ribbon-v-base" >
+      <!-- Left descending limb folding over the twist into the rounded bottom apex -->
+      <path d="M 77.8 50.0
+               L 57.0 86.2
+               C 53.0 93.2 53.0 101.8 57.0 108.8
+               L 88.4 163.2
+               C 93.0 171.0 101.4 175.8 110.4 175.8
+               L 124.8 175.8
+               C 114.4 175.8 105.6 170.4 100.8 161.6
+               L 115.2 136.6
+               L 82.8 80.4
+               C 77.0 70.4 74.6 58.2 77.8 50.0 Z"
+            fill="url(#tv_28_vLeft)" />
+
+      <!-- Bottom apex fold crease transition -->
+      <path d="M 84.0 155.4
+               L 88.4 163.2
+               C 93.0 171.0 101.4 175.8 110.4 175.8
+               L 125.4 175.8
+               C 114.2 175.8 106.4 169.0 102.0 159.8
+               L 106.2 152.2
+               C 100.2 160.8 90.2 161.8 84.0 155.4 Z"
+            fill="url(#tv_28_apexCrease)" />
+
+      <!-- Continuous right ascending V-arm with calibrated negative-space channel -->
+      <path d="M 101.0 161.2
+               L 149.2 77.6
+               C 151.8 73.2 156.6 70.4 161.8 70.4
+               L 199.6 70.4
+               L 145.2 164.6
+               C 141.0 171.8 133.2 175.8 124.8 175.8
+               L 110.4 175.8
+               C 103.4 175.8 98.2 168.0 101.0 161.2 Z"
+            fill="url(#tv_28_vRight)" />
+
+      <!-- Specular edge highlights on V-ribbon outer contours -->
+      <path d="M 76.4 54.0 L 58.2 85.8 C 54.4 92.6 54.4 101.0 58.2 107.8 L 88.4 160.2"
+            stroke="rgba(255, 255, 255, 0.92)" stroke-width="1.25" stroke-linecap="round" />
+      <path d="M 102.2 160.6 L 150.0 78.0 C 152.4 74.0 156.8 71.6 161.6 71.6 L 197.4 71.6"
+            stroke="rgba(255, 255, 255, 0.92)" stroke-width="1.2" stroke-linecap="round" />
+    </g>
+
+    
+  </g>
+</svg>
