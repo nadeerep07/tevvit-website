@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SOCIAL_LINKS, TEVVIT_BRAND } from "./tokens";
 
 export const SITE_URL = "https://tevvit.com";
-export const DEFAULT_OG_IMAGE = "/images/Tevvit Modern Operations Banner.png";
+export const DEFAULT_OG_IMAGE = "/og-image.jpg";
 
 export function buildPageMetadata({
   title,

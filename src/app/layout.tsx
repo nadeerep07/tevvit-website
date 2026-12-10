@@ -32,11 +32,11 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Tevvit — Make better happen.",
+    default: "Tevvit — Service Operations Platform | Make Better Happen",
     template: "%s — Tevvit",
   },
   description:
-    "Tevvit is a product-focused technology company building thoughtful software, SaaS platforms, and the Service Operations Platform for connected service businesses.",
+    "Tevvit builds thoughtful software and the Service Operations Platform for work orders, WhatsApp updates, and real-time business visibility.",
   keywords: [
     "Tevvit",
     "Service Operations Platform",
@@ -68,9 +68,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Tevvit — Make better happen.",
+    title: "Tevvit — Service Operations Platform | Make Better Happen",
     description:
-      "We build thoughtful technology that simplifies complexity, empowers service businesses, and creates better digital experiences.",
+      "Manage work orders, automate customer WhatsApp approvals, and track live business operations in one platform.",
     url: `${SITE_URL}/`,
     siteName: "Tevvit",
     type: "website",
@@ -80,15 +80,15 @@ export const metadata: Metadata = {
         url: DEFAULT_OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Tevvit — Modern Service Operations Platform",
+        alt: "Tevvit — Modern Operations for Service Businesses",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tevvit — Make better happen.",
+    title: "Tevvit — Service Operations Platform | Make Better Happen",
     description:
-      "Thoughtful software and the Service Operations Platform for connected service businesses.",
+      "Manage work orders, automate customer WhatsApp approvals, and track live business operations in one platform.",
     images: [DEFAULT_OG_IMAGE],
   },
   icons: {
