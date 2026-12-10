@@ -24,6 +24,8 @@ import {
   ArrowRight,
   Monitor,
   Smartphone,
+  Eye,
+  Check,
 } from "lucide-react";
 import { TevvitSymbol } from "@/components/brand/TevvitSymbol";
 import { TevvitLogo } from "@/components/brand/TevvitLogo";
@@ -573,14 +575,22 @@ export function ProductHardwareShowcase({
                             <span className="block font-medium text-[#101828]">
                               Password
                             </span>
-                            <div className="mt-1.5 flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2.5 text-[#475467]">
-                              <Lock className="h-4 w-4 text-[#667085]" />
-                              <span>••••••••••••</span>
+                            <div className="mt-1.5 flex items-center justify-between rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2.5 text-[#475467]">
+                              <span className="flex items-center gap-2">
+                                <Lock className="h-4 w-4 text-[#667085]" />
+                                <span>••••••••••••</span>
+                              </span>
+                              <Eye className="h-4 w-4 text-[#667085]" />
                             </div>
                           </div>
 
                           <div className="flex items-center justify-between text-[11.5px]">
-                            <span className="text-[#475467]">Remember me</span>
+                            <span className="inline-flex items-center gap-2 text-[#475467]">
+                              <span className="flex h-4 w-4 items-center justify-center rounded bg-[#4F46E5] text-white">
+                                <Check className="h-3 w-3" />
+                              </span>
+                              <span>Remember me</span>
+                            </span>
                             <span className="font-medium text-[#4F46E5]">
                               Forgot password?
                             </span>
@@ -635,9 +645,11 @@ export function ProductHardwareShowcase({
                   transform: `scale(${phoneScale})`,
                 }}
               >
-                <div>
-                  {/* Curved Electric Indigo Mobile Header */}
-                  <div className="rounded-b-[20px] bg-gradient-to-br from-[#4F46E5] to-[#4338CA] px-4 pb-4 pt-3.5 text-white">
+                {laptopScreen === "dashboard" ? (
+                  <>
+                    <div>
+                      {/* Curved Electric Indigo Mobile Header */}
+                      <div className="rounded-b-[20px] bg-gradient-to-br from-[#4F46E5] to-[#4338CA] px-4 pb-4 pt-3.5 text-white">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white text-[9.5px] font-bold text-[#4F46E5]">
@@ -795,6 +807,88 @@ export function ProductHardwareShowcase({
                     <span>More</span>
                   </span>
                 </div>
+                  </>
+                ) : (
+                  /* Phone Screen B — Mobile App Sign In (matching attached mobile login screen) */
+                  <div className="flex h-full flex-col justify-between bg-white text-[#101828]">
+                    {/* Top Architectural Header Banner */}
+                    <div>
+                      <div className="relative overflow-hidden rounded-b-[22px] bg-[#F8FAFC] px-4 pb-10 pt-5">
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 280 120"
+                          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 w-full opacity-55"
+                        >
+                          <circle cx="215" cy="24" r="24" fill="#FFFFFF" />
+                          <polygon points="24,120 50,52 92,52 66,120" fill="#818CF8" fillOpacity="0.32" />
+                          <polygon points="88,120 116,32 162,32 134,120" fill="#4F46E5" fillOpacity="0.22" />
+                          <polygon points="154,120 176,46 218,46 196,120" fill="#818CF8" fillOpacity="0.34" />
+                          <polygon points="212,120 232,58 266,58 246,120" fill="#818CF8" fillOpacity="0.26" />
+                        </svg>
+
+                        <div className="relative z-10">
+                          <TevvitLogo theme="light" height={20} />
+                        </div>
+                      </div>
+
+                      {/* Mobile Sign-In Form Body */}
+                      <div className="px-4 pt-6">
+                        <h4 className="text-[20px] font-bold tracking-[-0.025em] text-[#101828]">
+                          Welcome back.
+                        </h4>
+                        <p className="mt-1 text-[10px] text-[#667085]">
+                          Sign in to your workspace.
+                        </p>
+
+                        <div className="mt-5 space-y-3.5 text-[10px]">
+                          <div>
+                            <span className="block font-semibold text-[#101828]">
+                              Email address
+                            </span>
+                            <div className="mt-1.5 flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-[#101828]">
+                              <Mail className="h-3.5 w-3.5 shrink-0 text-[#667085]" />
+                              <span className="truncate">rashid@almadina-service.ae</span>
+                            </div>
+                          </div>
+
+                          <div>
+                            <span className="block font-semibold text-[#101828]">
+                              Password
+                            </span>
+                            <div className="mt-1.5 flex items-center justify-between rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-[#475467]">
+                              <span className="flex items-center gap-2">
+                                <Lock className="h-3.5 w-3.5 shrink-0 text-[#667085]" />
+                                <span>••••••••••••</span>
+                              </span>
+                              <Eye className="h-3.5 w-3.5 shrink-0 text-[#667085]" />
+                            </div>
+                          </div>
+
+                          <div className="flex items-center justify-between pt-0.5 text-[9.5px]">
+                            <span className="inline-flex items-center gap-1.5 text-[#475467]">
+                              <span className="flex h-3.5 w-3.5 items-center justify-center rounded bg-[#4F46E5] text-white">
+                                <Check className="h-2.5 w-2.5" />
+                              </span>
+                              <span>Remember me</span>
+                            </span>
+                            <span className="font-medium text-[#4F46E5]">
+                              Forgot password?
+                            </span>
+                          </div>
+
+                          <div className="mt-1 flex items-center justify-center gap-1.5 rounded-lg bg-[#4F46E5] py-2.5 text-[11px] font-semibold text-white shadow-sm">
+                            <span>Sign In</span>
+                            <ArrowRight className="h-3.5 w-3.5" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="border-t border-[#E2E8F0] px-4 py-3 text-center text-[9px] text-[#667085]">
+                      Make better happen.
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>
