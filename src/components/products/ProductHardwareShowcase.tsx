@@ -39,8 +39,6 @@ import {
   Signal,
   Battery,
 } from "lucide-react";
-import { TevvitSymbol } from "@/components/brand/TevvitSymbol";
-import { TevvitLogo } from "@/components/brand/TevvitLogo";
 
 export type ShowcaseHighlight =
   | "connected-ops"
@@ -313,9 +311,8 @@ export function ProductHardwareShowcase({
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-2 border-t border-[#4953BC] px-4 pt-3 text-[11.5px] text-white/95">
-                        <TevvitSymbol variant="white" size={14} />
-                        <span>Powered by tevvit</span>
+                      <div className="border-t border-[#4953BC] px-4 pt-3 text-[11.5px] text-white/95">
+                        <span>Customer communication</span>
                       </div>
                     </aside>
 
@@ -761,7 +758,9 @@ export function ProductHardwareShowcase({
                       </svg>
 
                       <div className="relative z-10 flex items-center justify-between">
-                        <TevvitLogo theme="light" height={32} />
+                        <span className="text-[13px] font-semibold uppercase tracking-[0.16em] text-[#4F46E5]">
+                          Service Operations
+                        </span>
                         <span className="rounded-[6px] border border-[#E2E8F0] bg-white px-3 py-1 text-[12px] font-medium text-[#4F46E5]">
                           Operations Platform
                         </span>
@@ -1184,9 +1183,9 @@ export function ProductHardwareShowcase({
                           />
                         </svg>
 
-                        <div className="mt-1">
-                          <TevvitLogo theme="light" height={24} />
-                        </div>
+                        <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#4F46E5]">
+                          Secure workspace
+                        </p>
                       </section>
 
                       <section className="px-6 pt-3">

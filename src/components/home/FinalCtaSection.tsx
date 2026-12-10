@@ -3,7 +3,6 @@
 import React from "react";
 import { Reveal } from "@/components/ui/MotionPrimitives";
 import { ArchitecturalButton } from "@/components/ui/ArchitecturalButton";
-import { TevvitSymbol } from "@/components/brand/TevvitSymbol";
 
 export function FinalCtaSection() {
   return (
@@ -36,10 +35,9 @@ export function FinalCtaSection() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <Reveal>
-              <div className="mb-7 inline-flex items-center gap-3">
-                <TevvitSymbol variant="white" size={32} />
+              <div className="mb-7">
                 <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/80">
-                  TEVVIT.COM
+                  TEVVIT · PRODUCT TECHNOLOGY
                 </span>
               </div>
 
@@ -55,8 +53,8 @@ export function FinalCtaSection() {
 
           <div className="lg:col-span-4 lg:flex lg:justify-end">
             <Reveal delay={0.12} className="flex flex-wrap gap-3.5">
-              <ArchitecturalButton href="/products" variant="white" size="lg">
-                Explore our products
+              <ArchitecturalButton href="/demo" variant="white" size="lg">
+                Try interactive demo
               </ArchitecturalButton>
               <ArchitecturalButton
                 href="/contact"

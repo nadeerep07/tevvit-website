@@ -58,16 +58,16 @@ export function HeroSection() {
             delay={0.32}
             className="flex min-w-0 flex-wrap items-center gap-3 sm:gap-3.5 lg:col-span-5 lg:justify-end"
           >
-            <ArchitecturalButton href="/products" variant="primary" size="md">
-              Explore our products
+            <ArchitecturalButton href="/demo" variant="primary" size="md">
+              Try interactive demo
             </ArchitecturalButton>
             <ArchitecturalButton
-              href="#who-we-are"
+              href="/products"
               variant="secondary-dark"
               size="md"
               showArrow={false}
             >
-              Discover Tevvit
+              Explore products
             </ArchitecturalButton>
           </Reveal>
         </div>

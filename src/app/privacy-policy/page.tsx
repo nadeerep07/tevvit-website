@@ -33,12 +33,22 @@ const PRIVACY_SECTIONS: LegalSection[] = [
     title: "Intended Use of Information",
     paragraphs: [
       "Enquiry information is used solely to respond to product questions, provide support assistance, and share requested updates regarding Tevvit products.",
+      "If you use the demo configuration form, the initial contact and business details you submit are sent to Tevvit through Web3Forms for demo-related communication. The same details are also held temporarily in frontend memory to personalize the current browser session.",
       "Specific data processing purposes, retention periods, and lawful bases for future SaaS products will be detailed in the finalized policy prior to product launch.",
     ],
   },
   {
-    id: "security-and-protection",
+    id: "demo-information",
     number: "04",
+    title: "Demo Information",
+    paragraphs: [
+      "The demonstration does not create an account, production organization, or server-side demo session. Temporary personalization details remain in browser session storage for your active tab and are never stored in a Tevvit backend. Simulated customers, work orders, payments and WhatsApp conversations remain strictly local to your browser and are never submitted through Web3Forms. Please do not enter real customer, payment, or operational records.",
+      "Web3Forms is used as the form delivery provider for the initial registration details. Tevvit does not automatically subscribe visitors to marketing communications through this form.",
+    ],
+  },
+  {
+    id: "security-and-protection",
+    number: "05",
     title: "Security and Safeguards",
     paragraphs: [
       "Tevvit designs its systems around security-by-design principles. Formal technical and organizational safeguards applicable to live hosted services will be documented in the approved policy.",
@@ -46,7 +56,7 @@ const PRIVACY_SECTIONS: LegalSection[] = [
   },
   {
     id: "contact-privacy",
-    number: "05",
+    number: "06",
     title: "Privacy Enquiries",
     paragraphs: [
       "For questions regarding privacy practices or upcoming policy updates, contact Tevvit directly at info.tevvit@gmail.com.",

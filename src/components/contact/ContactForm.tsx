@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { TEVVIT_BRAND } from "@/lib/tokens";
+import { getDemoConfig } from "@/lib/demoSession";
 import { ArchitecturalButton } from "@/components/ui/ArchitecturalButton";
 import { CheckCircle2, Mail } from "lucide-react";
 
@@ -26,6 +27,20 @@ export function ContactForm() {
     const q = params.get("enquiry");
     if (q && ENQUIRY_TYPES.some((item) => item.value === q)) {
       setEnquiryType(q);
+    }
+    const saved = getDemoConfig();
+    if (saved) {
+      if (saved.name && saved.name !== "Demo visitor") setName((prev) => prev || saved.name);
+      if (saved.email) setEmail((prev) => prev || saved.email);
+      if (saved.business && saved.business !== "Your business") {
+        setCompany((prev) => prev || saved.business);
+      }
+      if (params.get("source") === "demo") {
+        setMessage((prev) =>
+          prev ||
+          `I just explored the Tevvit interactive demo for ${saved.business} (${saved.industry}) and would like to schedule a personalized product demonstration.`
+        );
+      }
     }
   }, []);
 

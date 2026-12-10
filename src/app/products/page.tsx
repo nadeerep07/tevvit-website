@@ -82,16 +82,21 @@ export default function ProductsPage() {
                   </h2>
 
                   <p className="mt-5 text-[16px] leading-[1.7] text-white/75">
-                    Tevvit&apos;s inaugural SaaS platform—bringing service
-                    workflows, work orders, customer records, team coordination,
-                    communication, collection tracking, and business insights
-                    into one coherent web and mobile workspace.
+                    Tevvit&apos;s service operations platform helps teams update a
+                    job once and automatically keep the customer informed—from
+                    intake through completion.
                   </p>
 
                   <div className="mt-8 flex flex-wrap gap-3.5">
                     <ArchitecturalButton
-                      href="/products/service-operations"
+                      href="/demo"
                       variant="primary"
+                    >
+                      Try interactive demo
+                    </ArchitecturalButton>
+                    <ArchitecturalButton
+                      href="/products/service-operations"
+                      variant="secondary-dark"
                     >
                       View platform details
                     </ArchitecturalButton>

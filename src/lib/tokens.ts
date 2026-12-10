@@ -44,6 +44,7 @@ export const SOCIAL_LINKS: SocialLinkItem[] = [
 ];
 
 export const NAV_LINKS = [
+  { label: "Try Demo", href: "/demo" },
   { label: "Products", href: "/products" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
@@ -53,6 +54,7 @@ export const NAV_LINKS = [
 export const FOOTER_COMPANY_LINKS = [
   { label: "About Tevvit", href: "/about" },
   { label: "Products", href: "/products" },
+  { label: "Try Interactive Demo", href: "/demo" },
   { label: "Contact", href: "/contact" },
 ] as const;
 

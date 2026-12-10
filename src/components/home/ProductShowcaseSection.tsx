@@ -103,9 +103,9 @@ const CAPABILITIES: Capability[] = [
   {
     id: "communication",
     code: "05",
-    title: "Automated communication",
+    title: "One-click customer updates",
     description:
-      "Deliver timely, consistent status updates and milestone notifications without manual follow-up overhead.",
+      "Change the service status once and automatically notify the customer at each important milestone.",
     icon: Bell,
     previewModule: "Dispatch Updates",
     previewHeadline: "Event-Driven Notifications",
@@ -114,8 +114,8 @@ const CAPABILITIES: Capability[] = [
       { ref: "NT-402", title: "Status Milestone Alert", stage: "Automated Trigger", meta: "On Stage Shift" },
       { ref: "NT-403", title: "Completion Summary", stage: "Automated Trigger", meta: "On Sign-off" },
     ],
-    mobileCardTitle: "Auto Milestone",
-    mobileCardDetail: "Customers stay informed automatically when work progresses.",
+    mobileCardTitle: "Notify Customer",
+    mobileCardDetail: "One status change sends a clear customer update without a phone call.",
   },
   {
     id: "insights",
@@ -164,16 +164,15 @@ export function ProductShowcaseSection() {
             <Reveal delay={0.1}>
               <div className="inline-flex items-center gap-2 border border-[#4F46E5]/25 bg-[#4F46E5]/[0.06] px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#4F46E5]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#4F46E5]" />
-                <span>In Development · First Ecosystem Release</span>
+                <span>One workflow · Fewer follow-up calls</span>
               </div>
               <p className="mt-4 text-[16px] leading-[1.65] text-[#475467]">
-                Our upcoming{" "}
+                The Service Operations Platform helps teams{" "}
                 <strong className="font-semibold text-[#101828]">
                   Service Operations Platform
                 </strong>{" "}
-                is the inaugural product in Tevvit&apos;s growing software
-                ecosystem—engineered to unify daily operations across web and
-                mobile.
+                move work forward and keep customers informed without calling
+                or manually messaging for every update.
               </p>
             </Reveal>
           </div>
@@ -244,6 +243,9 @@ export function ProductShowcaseSection() {
                 variant="primary"
               >
                 Explore platform
+              </ArchitecturalButton>
+              <ArchitecturalButton href="/demo" variant="secondary-light">
+                Try interactive demo
               </ArchitecturalButton>
               <ArchitecturalButton
                 href="/products"

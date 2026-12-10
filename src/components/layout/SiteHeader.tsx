@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { TevvitLogo } from "@/components/brand/TevvitLogo";
-import { TevvitSymbol } from "@/components/brand/TevvitSymbol";
 import { NAV_LINKS, TEVVIT_BRAND } from "@/lib/tokens";
 
 export function SiteHeader() {
@@ -42,8 +41,19 @@ export function SiteHeader() {
     };
   }, [mobileOpen]);
 
+  // Hide marketing header inside the full-screen interactive demo workspace
+  const isDemoWorkspace = pathname?.startsWith("/demo/experience") ?? false;
+  if (isDemoWorkspace) {
+    return null;
+  }
+
   // Dark header mode at top of dark-hero pages or whenever mobile drawer is open
-  const isDarkHeroPage = isHome || pathname === "/products/service-operations/";
+  const isDarkHeroPage =
+    isHome ||
+    pathname === "/products/service-operations" ||
+    pathname === "/products/service-operations/" ||
+    pathname === "/demo" ||
+    pathname === "/demo/";
   const darkSurface = (isDarkHeroPage && !scrolled) || mobileOpen;
 
   return (
@@ -74,7 +84,8 @@ export function SiteHeader() {
               const active =
                 pathname === item.href ||
                 pathname === `${item.href}/` ||
-                (item.href === "/products" && pathname.startsWith("/products"));
+                (item.href === "/products" && pathname.startsWith("/products")) ||
+                (item.href === "/demo" && pathname.startsWith("/demo"));
 
               return (
                 <Link
@@ -108,14 +119,14 @@ export function SiteHeader() {
           {/* Desktop Right Action */}
           <div className="hidden items-center md:flex">
             <Link
-              href="/products"
+              href="/demo"
               className={`group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[13px] font-medium tracking-[-0.01em] transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#818CF8] focus-visible:ring-offset-2 ${
                 darkSurface
                   ? "bg-white text-[#101828] hover:bg-[#E0E7FF]"
                   : "bg-[#101828] text-white hover:bg-[#4F46E5]"
               }`}
             >
-              <span>Explore Products</span>
+              <span>Try Interactive Demo</span>
               <ArrowUpRight
                 aria-hidden="true"
                 className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -155,14 +166,6 @@ export function SiteHeader() {
             transition={{ duration: 0.25 }}
             className="fixed inset-0 z-40 flex flex-col justify-between bg-[#101828] px-6 pb-10 pt-24 text-[#F8FAFC] md:hidden bg-swiss-grid-dark overflow-y-auto"
           >
-            {/* Architectural Watermark */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-16 top-28 opacity-[0.06]"
-            >
-              <TevvitSymbol variant="white" size={260} />
-            </div>
-
             <nav aria-label="Mobile Primary" className="relative z-10 mt-4 flex flex-col">
               <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.22em] text-[#818CF8]">
                 Navigation

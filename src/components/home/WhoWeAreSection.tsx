@@ -24,27 +24,20 @@ export function WhoWeAreSection() {
               </h2>
             </Reveal>
 
-            {/* Studio 3D Official Tevvit Symbol Visual */}
+            {/* Product outcome visual */}
             <Reveal delay={0.14} className="mt-10 lg:mt-14">
-              <div className="overflow-hidden border border-[#E2E8F0] bg-white p-4 sm:p-5">
-                <div className="mb-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#667085]">
-                  <span>TEVVIT · BRAND IDENTITY</span>
-                  <span className="text-[#4F46E5]">MAKE BETTER HAPPEN</span>
+              <div className="overflow-hidden border border-[#E2E8F0] bg-[#101828] p-6 text-white sm:p-8">
+                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-white/55">
+                  <span>THE PRODUCT PROMISE</span>
+                  <span className="text-[#818CF8]">ONE CLICK</span>
                 </div>
-
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#4338CA]">
-                  <img
-                    src="/brand/tevvit-symbol-3d-indigo.png"
-                    alt="Dimensional 3D render of the official Tevvit folded-ribbon symbol"
-                    className="h-full w-full object-cover object-center"
-                  />
-                </div>
-
-                <div className="mt-3.5 flex items-center justify-between border-t border-[#E2E8F0] pt-3 text-[12px] text-[#475467]">
-                  <span>Folded-ribbon geometry engineered for clarity</span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4F46E5]">
-                    tevvit.com
-                  </span>
+                <p className="mt-10 max-w-md text-[clamp(1.8rem,3.5vw,2.8rem)] font-bold leading-[1.08] tracking-[-0.035em]">
+                  Update the job once. The customer knows immediately.
+                </p>
+                <div className="mt-8 grid grid-cols-3 gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-white/70">
+                  <span className="border border-white/15 bg-white/5 px-3 py-3">Status changed</span>
+                  <span className="border border-[#818CF8]/50 bg-[#4F46E5]/30 px-3 py-3 text-white">Customer notified</span>
+                  <span className="border border-white/15 bg-white/5 px-3 py-3">No call needed</span>
                 </div>
               </div>
             </Reveal>

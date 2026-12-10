@@ -75,13 +75,13 @@ const PLATFORM_CAPABILITIES = [
   {
     code: "05",
     icon: Bell,
-    title: "Customer communication",
+    title: "One-click customer updates",
     summary:
-      "Automated, clear milestone notifications that keep customers informed as their request moves forward.",
+      "Change a job status once and automatically send the customer a clear update as the request moves forward.",
     highlights: [
-      "Event-triggered status updates",
-      "Consistent, branded communication touchpoints",
-      "Reduced manual follow-up overhead",
+      "One-click status changes trigger notifications",
+      "Customers see progress without calling the team",
+      "A complete communication history on every job",
     ],
   },
   {
@@ -147,16 +147,22 @@ export default function ServiceOperationsPage() {
             </h1>
 
             <p className="mt-6 max-w-2xl text-[17.5px] leading-[1.65] text-white/75">
-              A unified SaaS platform built to bring calm, structural control to
-              every stage of service operations—connecting work orders, teams,
-              customers, communication, collection tracking, and insights across
-              web and mobile.
+              Update the service once and keep the customer informed automatically.
+              Tevvit connects work orders, teams, and customer communication in
+              one workspace—so staff spend less time making status calls.
             </p>
 
             <div className="mt-9 flex flex-wrap gap-3.5">
               <ArchitecturalButton
-                href="/contact?enquiry=product"
+                href="/demo"
                 variant="primary"
+                size="lg"
+              >
+                Try interactive demo
+              </ArchitecturalButton>
+              <ArchitecturalButton
+                href="/contact?enquiry=product"
+                variant="secondary-dark"
                 size="lg"
               >
                 Request early information
@@ -253,9 +259,9 @@ export default function ServiceOperationsPage() {
                   Platform?
                 </h3>
                 <p className="mt-2 text-[15px] leading-[1.65] text-[#475467]">
-                  The platform is currently in active development and is not yet
-                  publicly released. Reach out to request updates or connect
-                  with the Tevvit team directly.
+                  The platform is currently in active development. Reach out to
+                  see how one-click status updates can reduce customer calls and
+                  manual follow-up.
                 </p>
               </div>
 

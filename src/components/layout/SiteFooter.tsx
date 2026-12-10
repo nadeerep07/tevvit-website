@@ -1,5 +1,8 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { TevvitLogo } from "@/components/brand/TevvitLogo";
 import { SocialLinksRow } from "@/components/ui/SocialIcons";
@@ -10,6 +13,11 @@ import {
 } from "@/lib/tokens";
 
 export function SiteFooter() {
+  const pathname = usePathname();
+  if (pathname?.startsWith("/demo/experience")) {
+    return null;
+  }
+
   return (
     <footer className="relative overflow-hidden border-t border-white/10 bg-[#101828] text-[#F8FAFC]">
       {/* Subtle 60-degree architectural plane linework */}
