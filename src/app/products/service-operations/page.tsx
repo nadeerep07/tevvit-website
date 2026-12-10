@@ -6,6 +6,12 @@ import { ArchitecturalButton } from "@/components/ui/ArchitecturalButton";
 import { RibbonDivider } from "@/components/graphics/RibbonDivider";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
 import { ProductHardwareShowcase } from "@/components/products/ProductHardwareShowcase";
+import { JsonLd } from "@/components/seo/JsonLd";
+import {
+  SERVICE_OPERATIONS_FAQS,
+  buildPageMetadata,
+  getServiceOperationsSchema,
+} from "@/lib/seo";
 import {
   Layers,
   GitBranch,
@@ -17,11 +23,20 @@ import {
   Smartphone,
 } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Service Operations Platform",
   description:
-    "Discover Tevvit's upcoming Service Operations Platform — currently in development for web and mobile.",
-};
+    "Discover the Tevvit Service Operations Platform — work order management, automated customer WhatsApp notifications, digital quotation approvals, payment tracking, and live owner visibility across web and mobile.",
+  path: "/products/service-operations/",
+  keywords: [
+    "Service Operations Platform",
+    "work order management",
+    "repair shop software",
+    "WhatsApp quotation approval",
+    "home appliance service software",
+    "electronics repair management",
+  ],
+});
 
 const PLATFORM_CAPABILITIES = [
   {
@@ -125,6 +140,7 @@ const PLATFORM_CAPABILITIES = [
 export default function ServiceOperationsPage() {
   return (
     <>
+      <JsonLd data={getServiceOperationsSchema()} />
       {/* Dark Architectural Product Hero */}
       <section className="relative overflow-hidden bg-[#101828] pb-20 pt-32 text-white sm:pb-28 sm:pt-40 bg-swiss-grid-dark">
         <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
@@ -276,6 +292,36 @@ export default function ServiceOperationsPage() {
               </div>
             </div>
           </Reveal>
+          {/* GEO-Friendly Frequently Asked Questions */}
+          <div className="mt-20 border-t border-[#E2E8F0] pt-16">
+            <Reveal>
+              <SectionEyebrow
+                index="03"
+                label="FREQUENTLY ASKED QUESTIONS"
+                theme="light"
+              />
+              <h2 className="mt-5 max-w-2xl text-[clamp(1.9rem,4vw,3rem)] font-bold leading-[1.08] tracking-[-0.035em] text-[#101828]">
+                Common questions about Tevvit Service Operations
+                <span className="text-[#4F46E5]">.</span>
+              </h2>
+            </Reveal>
+
+            <dl className="mt-10 divide-y divide-[#E2E8F0] border-y border-[#E2E8F0]">
+              {SERVICE_OPERATIONS_FAQS.map((faq) => (
+                <div
+                  key={faq.question}
+                  className="grid grid-cols-1 gap-3 py-6 lg:grid-cols-12 lg:gap-8"
+                >
+                  <dt className="text-[16.5px] font-semibold tracking-[-0.015em] text-[#101828] lg:col-span-5">
+                    {faq.question}
+                  </dt>
+                  <dd className="text-[15px] leading-[1.7] text-[#475467] lg:col-span-7">
+                    {faq.answer}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </section>
 

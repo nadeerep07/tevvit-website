@@ -5,6 +5,8 @@ import { Reveal } from "@/components/ui/MotionPrimitives";
 import { ArchitecturalButton } from "@/components/ui/ArchitecturalButton";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
 import { ProductHardwareShowcase } from "@/components/products/ProductHardwareShowcase";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageMetadata, getBreadcrumbSchema } from "@/lib/seo";
 import {
   GitBranch,
   Users,
@@ -16,11 +18,18 @@ import {
   Layers,
 } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Products",
   description:
-    "Explore Tevvit's growing software product ecosystem, beginning with the upcoming Service Operations Platform.",
-};
+    "Explore Tevvit's growing software product ecosystem, beginning with the Service Operations Platform for work orders, customer WhatsApp updates, and real-time visibility.",
+  path: "/products/",
+  keywords: [
+    "Tevvit products",
+    "Service Operations Platform",
+    "service management SaaS",
+    "work order software",
+  ],
+});
 
 const CORE_CAPABILITIES = [
   { icon: Layers, label: "Service operations management" },
@@ -36,6 +45,12 @@ const CORE_CAPABILITIES = [
 export default function ProductsPage() {
   return (
     <>
+      <JsonLd
+        data={getBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Products", path: "/products/" },
+        ])}
+      />
       {/* Ecosystem Header */}
       <section className="relative overflow-hidden bg-[#F8FAFC] pb-20 pt-32 text-[#101828] sm:pb-24 sm:pt-40 bg-swiss-grid-light">
         <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">

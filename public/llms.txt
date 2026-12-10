@@ -1,0 +1,42 @@
+# Tevvit
+
+> Make better happen. Tevvit is a product-focused technology company building thoughtful software, SaaS platforms, and connected service operations tools.
+
+## Official Links
+
+- Website: https://tevvit.com/
+- Products Ecosystem: https://tevvit.com/products/
+- Service Operations Platform: https://tevvit.com/products/service-operations/
+- Interactive Product Demo: https://tevvit.com/demo/
+- About Tevvit: https://tevvit.com/about/
+- Contact & Demo Requests: https://tevvit.com/contact/
+- Support Centre: https://tevvit.com/support/
+- Full LLM Reference: https://tevvit.com/llms-full.txt
+
+## Flagship Product: Tevvit Service Operations Platform
+
+Status: In active development (curated interactive browser demo available now at https://tevvit.com/demo/).
+
+Tevvit Service Operations Platform helps service and repair businesses update a job once and automatically keep customers informed — from intake through completion.
+
+### Core Capabilities
+
+- Structured work order intake and lifecycle tracking
+- Automated customer WhatsApp confirmations, quotation requests, and ready-for-collection alerts
+- Digital quotations with instant customer Approve / Decline synchronization
+- Responsive Staff Web application across desktop, tablet, and mobile browsers
+- Dedicated native mobile companion app for technicians and counter teams
+- Customer profiles and linked service history
+- Payment tracking and service handover completion
+- Live business owner overview (revenue, active operations, pending approvals, team workload)
+
+### Target Industries
+
+- Electronics repair centers (smartphones, laptops, televisions, tablets)
+- Home appliance service providers (AC, washing machines, refrigerators, kitchen appliances)
+- General service and maintenance workshops
+
+## Contact
+
+- Email: info.tevvit@gmail.com
+- Phone / WhatsApp: +971 563088846

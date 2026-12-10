@@ -7,16 +7,27 @@ import { TEVVIT_BRAND } from "@/lib/tokens";
 import { SocialLinksRow } from "@/components/ui/SocialIcons";
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import Link from "next/link";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageMetadata, getBreadcrumbSchema } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Contact",
   description:
-    "Get in touch with Tevvit for product enquiries, general questions, or support.",
-};
+    "Get in touch with Tevvit to request a personalized Service Operations Platform demo, ask product questions, or reach our support team.",
+  path: "/contact/",
+  keywords: ["Contact Tevvit", "request Tevvit demo", "Tevvit support"],
+});
 
 export default function ContactPage() {
   return (
-    <section className="min-h-screen bg-[#F8FAFC] pb-24 pt-32 text-[#101828] sm:pb-32 sm:pt-40 bg-swiss-grid-light">
+    <>
+      <JsonLd
+        data={getBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact/" },
+        ])}
+      />
+      <section className="min-h-screen bg-[#F8FAFC] pb-24 pt-32 text-[#101828] sm:pb-32 sm:pt-40 bg-swiss-grid-light">
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Left Editorial Contact Details */}
@@ -112,5 +123,6 @@ export default function ContactPage() {
         </div>
       </div>
     </section>
+    </>
   );
 }

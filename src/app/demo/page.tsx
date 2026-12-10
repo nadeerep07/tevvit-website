@@ -2,19 +2,21 @@ import type { Metadata } from "next";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { Reveal } from "@/components/ui/MotionPrimitives";
 import { ArchitecturalButton } from "@/components/ui/ArchitecturalButton";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageMetadata, getBreadcrumbSchema } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Try the Interactive Demo",
   description:
-    "Experience Tevvit tailored to your service business with a personalized interactive demo.",
-  alternates: { canonical: "/demo/" },
-  openGraph: {
-    title: "Try Tevvit's Interactive Demo",
-    description:
-      "Experience service operations tailored to your business before you speak with the Tevvit team.",
-    url: "/demo/",
-  },
-};
+    "Experience Tevvit Service Operations tailored to your business in an interactive browser demo — test work orders, WhatsApp approvals, responsive Staff Web, and live owner metrics.",
+  path: "/demo/",
+  keywords: [
+    "Tevvit interactive demo",
+    "service operations demo",
+    "work order software demo",
+    "WhatsApp quotation demo",
+  ],
+});
 
 const DEMO_STEPS = [
   ["01", "Tell us about your business", "Choose your industry, role and current way of working."],
@@ -25,6 +27,12 @@ const DEMO_STEPS = [
 export default function DemoPage() {
   return (
     <>
+      <JsonLd
+        data={getBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Interactive Demo", path: "/demo/" },
+        ])}
+      />
       <section className="relative overflow-hidden bg-[#101828] pb-20 pt-32 text-white sm:pb-28 sm:pt-40 bg-swiss-grid-dark">
         <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
           <Reveal immediate>

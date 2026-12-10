@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import React from "react";
 import { LegalLayout, type LegalSection } from "@/components/legal/LegalLayout";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
   description:
-    "Structured Privacy Policy layout for Tevvit (tevvit.com), pending formal legal finalization.",
-};
+    "Privacy Policy for Tevvit (tevvit.com), describing how enquiry and demo configuration details are handled.",
+  path: "/privacy-policy/",
+});
 
 const PRIVACY_SECTIONS: LegalSection[] = [
   {

@@ -15,12 +15,15 @@ import {
   Mail,
   Phone,
 } from "lucide-react";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Support",
   description:
-    "Tevvit Support Centre — product support, general enquiries, account assistance, and upcoming documentation.",
-};
+    "Tevvit Support Centre — product support, general enquiries, account assistance, and documentation resources.",
+  path: "/support/",
+  keywords: ["Tevvit support", "Tevvit help", "service operations support"],
+});
 
 const SUPPORT_CHANNELS = [
   {

@@ -1,8 +1,14 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { JsonLd } from "@/components/seo/JsonLd";
+import {
+  DEFAULT_OG_IMAGE,
+  SITE_URL,
+  getOrganizationSchema,
+} from "@/lib/seo";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -18,24 +24,76 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#4F46E5",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
   title: {
     default: "Tevvit — Make better happen.",
     template: "%s — Tevvit",
   },
   description:
-    "Tevvit is a product-focused technology company building thoughtful software, SaaS platforms and meaningful digital experiences.",
-  metadataBase: new URL("https://tevvit.com"),
+    "Tevvit is a product-focused technology company building thoughtful software, SaaS platforms, and the Service Operations Platform for connected service businesses.",
+  keywords: [
+    "Tevvit",
+    "Service Operations Platform",
+    "work order management software",
+    "repair shop software",
+    "WhatsApp customer notifications",
+    "digital quotation approval",
+    "appliance service management",
+    "service business SaaS",
+  ],
+  authors: [{ name: "Tevvit", url: SITE_URL }],
+  creator: "Tevvit",
+  publisher: "Tevvit",
+  category: "technology",
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: "/",
+  },
+  manifest: "/manifest.webmanifest",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
     title: "Tevvit — Make better happen.",
     description:
-      "We build thoughtful technology that simplifies complexity, empowers businesses and creates better digital experiences.",
-    url: "https://tevvit.com",
+      "We build thoughtful technology that simplifies complexity, empowers service businesses, and creates better digital experiences.",
+    url: `${SITE_URL}/`,
     siteName: "Tevvit",
     type: "website",
+    locale: "en_US",
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: "Tevvit — Modern Service Operations Platform",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Tevvit — Make better happen.",
+    description:
+      "Thoughtful software and the Service Operations Platform for connected service businesses.",
+    images: [DEFAULT_OG_IMAGE],
   },
   icons: {
     icon: "/brand/tevvit-symbol-indigo.png",
+    apple: "/brand/tevvit-symbol-indigo.png",
   },
 };
 
@@ -50,6 +108,7 @@ export default function RootLayout({
       className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen bg-[#F8FAFC] text-[#101828] antialiased">
+        <JsonLd data={getOrganizationSchema()} />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-[#4F46E5] focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-white"

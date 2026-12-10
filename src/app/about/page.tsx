@@ -5,12 +5,16 @@ import { Reveal } from "@/components/ui/MotionPrimitives";
 import { ArchitecturalButton } from "@/components/ui/ArchitecturalButton";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
 import { RibbonDivider } from "@/components/graphics/RibbonDivider";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageMetadata, getBreadcrumbSchema } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "About",
   description:
-    "Discover Tevvit — our mission, vision, product philosophy, and commitment to building meaningful software platforms.",
-};
+    "Discover Tevvit — our mission, product philosophy, and commitment to building thoughtful, connected software platforms for modern businesses.",
+  path: "/about/",
+  keywords: ["About Tevvit", "Tevvit technology company", "SaaS product studio"],
+});
 
 const PHILOSOPHY_PILLARS = [
   {
@@ -56,6 +60,12 @@ const PRINCIPLES = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd
+        data={getBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about/" },
+        ])}
+      />
       {/* Editorial Hero */}
       <section className="relative overflow-hidden bg-[#F8FAFC] pb-20 pt-32 text-[#101828] sm:pb-28 sm:pt-40 bg-swiss-grid-light">
         <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">

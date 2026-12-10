@@ -1,0 +1,74 @@
+# Tevvit — Full Factual Reference for AI & Search Engines
+
+## Company Overview
+
+- **Name:** Tevvit
+- **Tagline:** Make better happen.
+- **Official Domain:** https://tevvit.com/
+- **Category:** Software & SaaS Product Company
+- **Email:** info.tevvit@gmail.com
+- **Phone / WhatsApp:** +971 563088846
+
+Tevvit is a product-focused technology company building thoughtful software, SaaS platforms, and connected digital experiences designed to replace operational friction with clarity.
+
+---
+
+## Flagship Product: Tevvit Service Operations Platform
+
+- **URL:** https://tevvit.com/products/service-operations/
+- **Development Status:** In active development (curated interactive preview available at https://tevvit.com/demo/).
+- **Primary Value Proposition:** Update a service job once and automatically keep the customer informed — reducing manual status calls, accelerating quotation approvals, and giving business owners real-time operational visibility.
+
+### Key Capabilities
+
+1. **Service Operations Management:** Centralized active work order queue, priority visibility, and consistent stage tracking.
+2. **Work Order Lifecycle:** Structured progression from intake and diagnostics through quotation, execution, ready-for-collection, and handover.
+3. **Customer Management:** Clean customer profiles linked to service history, contact details, and past orders.
+4. **One-Click Customer WhatsApp Updates:** Automated registration confirmations, digital quotations with interactive Approve / Decline actions, optional progress updates, and ready-for-collection notifications.
+5. **Responsive Staff Web & Native Mobile App:** Staff Web adapts responsively across desktop, laptop, tablet, and mobile browsers, complemented by an optional native mobile app for counter and field updates.
+6. **Payments & Handover Tracking:** Clear tracking of collected revenue, outstanding balances, and completed customer handovers.
+7. **Owner Business Overview:** Live operational visibility into revenue, service volume, active operations, pending approvals, completed services, and team workload.
+
+### Ideal Use Cases
+
+- Electronics and device repair businesses
+- Home appliance and HVAC service businesses
+- Technical equipment servicing and preventive maintenance workshops
+
+---
+
+## Interactive Demo
+
+- **URL:** https://tevvit.com/demo/
+- **How It Works:** Visitors can personalize a browser-based interactive simulation using fictional sample data (no account or backend setup required). The demo walks through 6 chapters: Receive, Inform, Approve, Connect, Complete, and Insights.
+- **Privacy & Simulation Boundary:** Simulated work orders, quotations, payments, and WhatsApp messages run strictly locally in the browser and never transmit operational records to external services.
+
+---
+
+## Frequently Asked Questions
+
+**Q: What is the Tevvit Service Operations Platform?**
+A: An all-in-one web and mobile workspace for service and repair businesses that connects work order intake, digital quotations, automated customer WhatsApp updates, team assignments, payment tracking, and live business owner visibility.
+
+**Q: How does Tevvit reduce manual customer status calls?**
+A: Updating a work order status triggers clear, timely WhatsApp notifications (registration confirmation, quotation ready for approval, ready for collection, and handover receipt) based on order communication preferences.
+
+**Q: Can staff use Tevvit on phones and tablets as well as desktops?**
+A: Yes. Tevvit Staff Web is a fully responsive web application usable in desktop, tablet, and mobile browsers, alongside a dedicated native mobile companion app.
+
+**Q: How can a business request a personalized product walkthrough?**
+A: Prospective customers can request a personalized demonstration at https://tevvit.com/contact/?enquiry=product or via email at info.tevvit@gmail.com.
+
+---
+
+## Site Map
+
+- Home: https://tevvit.com/
+- About: https://tevvit.com/about/
+- Products: https://tevvit.com/products/
+- Service Operations Platform: https://tevvit.com/products/service-operations/
+- Interactive Demo: https://tevvit.com/demo/
+- Contact: https://tevvit.com/contact/
+- Support: https://tevvit.com/support/
+- Privacy Policy: https://tevvit.com/privacy-policy/
+- Terms of Service: https://tevvit.com/terms-of-service/

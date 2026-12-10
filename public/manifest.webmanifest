@@ -1,0 +1,16 @@
+{
+  "name": "Tevvit — Make better happen.",
+  "short_name": "Tevvit",
+  "description": "Thoughtful software, SaaS platforms, and the Tevvit Service Operations Platform.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#4F46E5",
+  "icons": [
+    {
+      "src": "/brand/tevvit-symbol-indigo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
