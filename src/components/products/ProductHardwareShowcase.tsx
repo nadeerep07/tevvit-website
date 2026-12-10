@@ -35,6 +35,9 @@ import {
   Wrench,
   Wallet,
   PanelLeftClose,
+  Wifi,
+  Signal,
+  Battery,
 } from "lucide-react";
 import { TevvitSymbol } from "@/components/brand/TevvitSymbol";
 import { TevvitLogo } from "@/components/brand/TevvitLogo";
@@ -66,7 +69,7 @@ const LAPTOP_VIRTUAL_W = 1200;
 const LAPTOP_VIRTUAL_H = 750; // Exact 16:10 MacBook aspect ratio
 
 const PHONE_VIRTUAL_W = 360;
-const PHONE_VIRTUAL_H = 740; // Exact iPhone aspect ratio
+const PHONE_VIRTUAL_H = 776; // Authentic tall Google Pixel aspect ratio
 
 export function ProductHardwareShowcase({
   highlight = "connected-ops",
@@ -858,37 +861,67 @@ export function ProductHardwareShowcase({
           </div>
         </div>
 
-        {/* ================= NON-OVERLAPPING MOBILE PHONE FRAME ================= */}
-        <div className="w-[230px] shrink-0 sm:w-[245px] lg:w-[22.5%]">
-          <div className="relative rounded-[28px] border-[3.5px] border-[#374151] bg-[#070A12] p-[6px] shadow-[0_26px_60px_-12px_rgba(0,0,0,0.9)]">
-            {/* Dynamic Island */}
-            <div
+        {/* ================= GOOGLE PIXEL MOBILE PHONE FRAME ================= */}
+        <div className="w-[225px] shrink-0 sm:w-[240px] lg:w-[21.5%]">
+          <div className="relative rounded-[26px] border-[2px] border-[#64748B]/65 bg-[#080B12] p-[4px] shadow-[0_28px_65px_-12px_rgba(0,0,0,0.92),inset_0_0_0_1px_rgba(255,255,255,0.08)]">
+            {/* Pixel Hardware Right-Side Power & Volume Buttons */}
+            <span
               aria-hidden="true"
-              className="mx-auto mb-[5px] mt-[2px] h-[11px] w-[30%] rounded-full bg-[#03050A] ring-1 ring-white/10"
+              className="pointer-events-none absolute -right-[4px] top-[20%] h-[28px] w-[3px] rounded-r-sm bg-gradient-to-b from-[#94A3B8] via-[#64748B] to-[#334155]"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-[4px] top-[30%] h-[52px] w-[3px] rounded-r-sm bg-gradient-to-b from-[#94A3B8] via-[#64748B] to-[#334155]"
+            />
+            {/* Top Earpiece Micro-Slit */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-[1.5px] z-20 h-[2px] w-[16%] -translate-x-1/2 rounded-full bg-[#1E293B]"
             />
 
-            {/* Scaled Edge-to-Edge Phone Screen (360x740) */}
+            {/* Scaled Edge-to-Edge Pixel OLED Screen (360x776) */}
             <div
               ref={phoneScreenRef}
-              className="relative w-full overflow-hidden rounded-[20px] bg-[#F8FAFC]"
+              className="relative w-full overflow-hidden rounded-[21px] bg-[#F8FAFC]"
               style={{
                 aspectRatio: `${PHONE_VIRTUAL_W} / ${PHONE_VIRTUAL_H}`,
               }}
             >
               <div
-                className="flex origin-top-left flex-col justify-between select-none bg-[#F8FAFC] text-[#101828]"
+                className="relative flex origin-top-left flex-col justify-between select-none bg-[#F8FAFC] text-[#101828]"
                 style={{
                   width: `${PHONE_VIRTUAL_W}px`,
                   height: `${PHONE_VIRTUAL_H}px`,
                   transform: `scale(${phoneScale})`,
                 }}
               >
+                {/* Pixel Punch-Hole Camera & Android Status Bar Overlay */}
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-x-0 top-0 z-30 flex h-[28px] items-center justify-between px-5 text-[10.5px] font-semibold ${
+                    activeScreen === "dashboard"
+                      ? "text-white"
+                      : "text-[#101828]"
+                  }`}
+                >
+                  <span>9:41</span>
+                  {/* Centered Punch-Hole Front Camera Lens */}
+                  <span className="flex h-[12px] w-[12px] items-center justify-center rounded-full bg-[#06080E] ring-1 ring-black/40 shadow-inner">
+                    <span className="h-[4px] w-[4px] rounded-full bg-[#1E293B]" />
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <Signal className="h-3 w-3" />
+                    <Wifi className="h-3 w-3" />
+                    <Battery className="h-3.5 w-3.5" />
+                  </span>
+                </div>
+
                 {activeScreen === "dashboard" ? (
-                  /* Stitch Operational Dashboard (Mobile) — Full 360x740 Fill */
+                  /* Stitch Operational Dashboard (Mobile) — Full 360x776 Fill */
                   <>
                     <div>
-                      {/* Native-Style Tenant Header */}
-                      <header className="rounded-b-[24px] bg-[#4F46E5] px-4 pb-5 pt-5 text-white shadow-sm">
+                      {/* Native-Style Tenant Header (with clearance for Pixel status bar) */}
+                      <header className="rounded-b-[24px] bg-[#4F46E5] px-4 pb-5 pt-9 text-white shadow-sm">
                         <div className="mb-3.5 flex items-center justify-between">
                           <div className="flex items-center gap-2.5">
                             <div className="flex h-9 w-9 items-center justify-center rounded-[8px] bg-white text-[13px] font-bold text-[#4F46E5]">
@@ -1078,34 +1111,39 @@ export function ProductHardwareShowcase({
                       </div>
                     </div>
 
-                    {/* Bottom Navigation Bar */}
-                    <nav className="flex items-center justify-around border-t border-[#E2E8F0] bg-white px-2 py-2.5 text-[10px] text-[#464555]">
-                      <span className="flex flex-col items-center gap-0.5 font-semibold text-[#4F46E5]">
-                        <Home className="h-4 w-4" />
-                        <span>Home</span>
-                      </span>
-                      <span className="flex flex-col items-center gap-0.5">
-                        <ClipboardList className="h-4 w-4" />
-                        <span>Orders</span>
-                      </span>
-                      <span className="-mt-5 flex h-11 w-11 items-center justify-center rounded-full bg-[#4F46E5] text-white shadow-lg">
-                        <Plus className="h-5 w-5" />
-                      </span>
-                      <span className="flex flex-col items-center gap-0.5">
-                        <Users className="h-4 w-4" />
-                        <span>Customers</span>
-                      </span>
-                      <span className="flex flex-col items-center gap-0.5">
-                        <Menu className="h-4 w-4" />
-                        <span>More</span>
-                      </span>
-                    </nav>
+                    {/* Bottom Navigation Bar + Android Gesture Pill */}
+                    <div className="border-t border-[#E2E8F0] bg-white">
+                      <nav className="flex items-center justify-around px-2 pb-1.5 pt-2.5 text-[10px] text-[#464555]">
+                        <span className="flex flex-col items-center gap-0.5 font-semibold text-[#4F46E5]">
+                          <Home className="h-4 w-4" />
+                          <span>Home</span>
+                        </span>
+                        <span className="flex flex-col items-center gap-0.5">
+                          <ClipboardList className="h-4 w-4" />
+                          <span>Orders</span>
+                        </span>
+                        <span className="-mt-5 flex h-11 w-11 items-center justify-center rounded-full bg-[#4F46E5] text-white shadow-lg">
+                          <Plus className="h-5 w-5" />
+                        </span>
+                        <span className="flex flex-col items-center gap-0.5">
+                          <Users className="h-4 w-4" />
+                          <span>Customers</span>
+                        </span>
+                        <span className="flex flex-col items-center gap-0.5">
+                          <Menu className="h-4 w-4" />
+                          <span>More</span>
+                        </span>
+                      </nav>
+                      <div aria-hidden="true" className="pb-1.5 pt-0.5">
+                        <div className="mx-auto h-[3.5px] w-[96px] rounded-full bg-[#101828]/25" />
+                      </div>
+                    </div>
                   </>
                 ) : (
-                  /* Stitch Mobile Login — Full 360x740 Fill */
+                  /* Stitch Mobile Login — Full 360x776 Fill */
                   <div className="flex h-full flex-col justify-between bg-white text-[#101828]">
                     <div>
-                      <section className="relative overflow-hidden bg-gradient-to-b from-[#E9EDFF] to-white px-6 pb-4 pt-6">
+                      <section className="relative overflow-hidden bg-gradient-to-b from-[#E9EDFF] to-white px-6 pb-4 pt-9">
                         <svg
                           aria-hidden="true"
                           viewBox="0 0 342 176"
@@ -1206,8 +1244,11 @@ export function ProductHardwareShowcase({
                       </section>
                     </div>
 
-                    <div className="border-t border-[#E2E8F0] px-6 py-4 text-center text-[11px] text-[#777587]">
-                      Make better happen.
+                    <div className="border-t border-[#E2E8F0] px-6 pb-2.5 pt-3.5 text-center text-[11px] text-[#777587]">
+                      <p>Make better happen.</p>
+                      <div aria-hidden="true" className="mt-2">
+                        <div className="mx-auto h-[3.5px] w-[96px] rounded-full bg-[#101828]/25" />
+                      </div>
                     </div>
                   </div>
                 )}
