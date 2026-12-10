@@ -4,7 +4,6 @@ import React from "react";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { Reveal } from "@/components/ui/MotionPrimitives";
 import { ArchitecturalButton } from "@/components/ui/ArchitecturalButton";
-import { LightRibbonSculpture } from "./LightRibbonSculpture";
 
 export function WhoWeAreSection() {
   return (
@@ -25,18 +24,24 @@ export function WhoWeAreSection() {
               </h2>
             </Reveal>
 
-            {/* Dimensional 3D Folded Ribbon Sculpture */}
+            {/* Studio 3D Official Tevvit Symbol Visual */}
             <Reveal delay={0.14} className="mt-10 lg:mt-14">
-              <div className="relative overflow-hidden border border-[#E2E8F0] bg-gradient-to-br from-[#FFFFFF] via-[#F8FAFC] to-[#EEF2FF] p-5 sm:p-6">
-                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#667085]">
-                  <span>TEVVIT · DESIGN &amp; SYSTEMS</span>
+              <div className="overflow-hidden border border-[#E2E8F0] bg-white p-4 sm:p-5">
+                <div className="mb-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#667085]">
+                  <span>TEVVIT · BRAND IDENTITY</span>
                   <span className="text-[#4F46E5]">MAKE BETTER HAPPEN</span>
                 </div>
 
-                <LightRibbonSculpture />
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#4338CA]">
+                  <img
+                    src="/brand/tevvit-symbol-3d-indigo.png"
+                    alt="Dimensional 3D render of the official Tevvit folded-ribbon symbol"
+                    className="h-full w-full object-cover object-center"
+                  />
+                </div>
 
-                <div className="flex items-center justify-between border-t border-[#E2E8F0]/80 pt-3.5 text-[12px] text-[#475467]">
-                  <span>Sculpted around clarity and connected software</span>
+                <div className="mt-3.5 flex items-center justify-between border-t border-[#E2E8F0] pt-3 text-[12px] text-[#475467]">
+                  <span>Folded-ribbon geometry engineered for clarity</span>
                   <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#4F46E5]">
                     tevvit.com
                   </span>
