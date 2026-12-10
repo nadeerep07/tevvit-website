@@ -257,7 +257,7 @@ export function ProductShowcaseSection() {
 
           {/* Right Desktop Laptop + Mobile App Product Presentation Stage */}
           <div className="min-w-0 lg:col-span-8">
-            <ProductHardwareShowcase highlight={active.id as ShowcaseHighlight} compact />
+            <ProductHardwareShowcase highlight={active.id as ShowcaseHighlight} />
 
             {/* Expandable Ecosystem Roadmap Strip */}
             <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">

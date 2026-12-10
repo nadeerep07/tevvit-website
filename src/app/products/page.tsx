@@ -64,10 +64,10 @@ export default function ProductsPage() {
       <section className="border-t border-[#E2E8F0] bg-white py-20 text-[#101828] sm:py-28">
         <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
           <div className="overflow-hidden border border-[#E2E8F0] bg-[#101828] text-white">
-            <div className="grid grid-cols-1 lg:grid-cols-12">
-              {/* Left Product Summary */}
-              <div className="flex flex-col justify-between p-8 sm:p-12 lg:col-span-6">
-                <div>
+            <div className="flex flex-col">
+              {/* Top Product Summary + Capabilities */}
+              <div className="grid grid-cols-1 gap-10 p-8 sm:p-12 lg:grid-cols-12 lg:items-end">
+                <div className="lg:col-span-6">
                   <div className="flex flex-wrap items-center gap-3">
                     <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#818CF8]">
                       PRODUCT 01
@@ -88,42 +88,42 @@ export default function ProductsPage() {
                     into one coherent web and mobile workspace.
                   </p>
 
-                  {/* Capability Pills Grid */}
-                  <div className="mt-8 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                    {CORE_CAPABILITIES.map((cap) => {
-                      const Icon = cap.icon;
-                      return (
-                        <div
-                          key={cap.label}
-                          className="flex items-center gap-2.5 border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-[13px] text-white/85"
-                        >
-                          <Icon className="h-3.5 w-3.5 shrink-0 text-[#818CF8]" />
-                          <span>{cap.label}</span>
-                        </div>
-                      );
-                    })}
+                  <div className="mt-8 flex flex-wrap gap-3.5">
+                    <ArchitecturalButton
+                      href="/products/service-operations"
+                      variant="primary"
+                    >
+                      View platform details
+                    </ArchitecturalButton>
+                    <ArchitecturalButton
+                      href="/contact?enquiry=product"
+                      variant="secondary-dark"
+                    >
+                      Request information
+                    </ArchitecturalButton>
                   </div>
                 </div>
 
-                <div className="mt-10 flex flex-wrap gap-3.5 border-t border-white/10 pt-8">
-                  <ArchitecturalButton
-                    href="/products/service-operations"
-                    variant="primary"
-                  >
-                    View platform details
-                  </ArchitecturalButton>
-                  <ArchitecturalButton
-                    href="/contact?enquiry=product"
-                    variant="secondary-dark"
-                  >
-                    Request information
-                  </ArchitecturalButton>
+                {/* Capability Pills Grid */}
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:col-span-6">
+                  {CORE_CAPABILITIES.map((cap) => {
+                    const Icon = cap.icon;
+                    return (
+                      <div
+                        key={cap.label}
+                        className="flex items-center gap-2.5 border border-white/10 bg-white/[0.03] px-3.5 py-3 text-[13px] text-white/85"
+                      >
+                        <Icon className="h-3.5 w-3.5 shrink-0 text-[#818CF8]" />
+                        <span>{cap.label}</span>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
 
-              {/* Right Architectural Hardware & Interface Preview */}
-              <div className="relative flex flex-col justify-center border-t border-white/10 bg-[#0B111E] p-4 sm:p-6 lg:col-span-6 lg:border-l lg:border-t-0">
-                <ProductHardwareShowcase compact />
+              {/* Full-Width Laptop + Phone Hardware Stage */}
+              <div className="border-t border-white/10">
+                <ProductHardwareShowcase />
               </div>
             </div>
           </div>
