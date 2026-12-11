@@ -1,4 +1,5 @@
 import type { DemoIndustry } from "./demoSession";
+import { formatAed } from "./currency";
 
 export type DemoStatus =
   | "NEW"
@@ -230,7 +231,7 @@ const TEMPLATES: Record<DemoIndustry, IndustryTemplate> = {
         id: "act-2",
         orderId: "WO-1041",
         title: "Quotation sent via WhatsApp",
-        detail: "AED 490 estimate delivered to Nadia Al Hashimi (simulated).",
+        detail: `${formatAed(490)} estimate delivered to Nadia Al Hashimi (simulated).`,
         time: "08:52",
         channel: "whatsapp",
       },
@@ -246,7 +247,7 @@ const TEMPLATES: Record<DemoIndustry, IndustryTemplate> = {
         id: "act-4",
         orderId: "WO-1038",
         title: "Payment collected & handover",
-        detail: "AED 620 settled for MacBook Air M2.",
+        detail: `${formatAed(620)} settled for MacBook Air M2.`,
         time: "Yesterday",
         channel: "payment",
       },
@@ -417,7 +418,7 @@ const TEMPLATES: Record<DemoIndustry, IndustryTemplate> = {
         id: "act-2",
         orderId: "WO-1041",
         title: "Quotation sent via WhatsApp",
-        detail: "AED 450 estimate sent to Nadia Al Hashimi (simulated).",
+        detail: `${formatAed(450)} estimate sent to Nadia Al Hashimi (simulated).`,
         time: "08:45",
         channel: "whatsapp",
       },
@@ -433,7 +434,7 @@ const TEMPLATES: Record<DemoIndustry, IndustryTemplate> = {
         id: "act-4",
         orderId: "WO-1038",
         title: "Payment collected & closed",
-        detail: "AED 520 settled for LG Direct Drive 9kg.",
+        detail: `${formatAed(520)} settled for LG Direct Drive 9kg.`,
         time: "Yesterday",
         channel: "payment",
       },
@@ -604,7 +605,7 @@ const TEMPLATES: Record<DemoIndustry, IndustryTemplate> = {
         id: "act-2",
         orderId: "WO-1041",
         title: "Quotation delivered",
-        detail: "AED 390 estimate sent via WhatsApp to Nadia Al Hashimi.",
+        detail: `${formatAed(390)} estimate sent via WhatsApp to Nadia Al Hashimi.`,
         time: "08:50",
         channel: "whatsapp",
       },
@@ -620,7 +621,7 @@ const TEMPLATES: Record<DemoIndustry, IndustryTemplate> = {
         id: "act-4",
         orderId: "WO-1038",
         title: "Payment recorded & closed",
-        detail: "AED 490 collected for POS Thermal Printer Fleet.",
+        detail: `${formatAed(490)} collected for POS Thermal Printer Fleet.`,
         time: "Yesterday",
         channel: "payment",
       },

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import { AedAnimatedPrice, AedInput, AedPrice } from "@/components/currency/TevvitCurrency";
 import {
   Activity,
   ArrowRight,
@@ -893,7 +894,7 @@ function renderMainSection(props: {
           />
           <KpiCard
             label="Collected"
-            value={`AED ${metrics.revenue.toLocaleString()}`}
+            value={<AedAnimatedPrice amount={metrics.revenue} />}
             icon={Wallet}
             iconBg="bg-[#ECFDF3] text-[#067647]"
           />
@@ -919,7 +920,7 @@ function renderMainSection(props: {
                   <p className="text-[11px] text-[#667085]">
                     Live collected in demo:{" "}
                     <strong className="tabular-nums text-[#101828]">
-                      AED {metrics.revenue.toLocaleString()}
+                      <AedPrice amount={metrics.revenue} />
                     </strong>
                   </p>
                 </div>
@@ -1131,7 +1132,7 @@ function renderMainSection(props: {
                           </span>
                         </td>
                         <td className="px-3 py-2.5 text-right font-mono text-[11.5px] font-semibold tabular-nums text-[#101828]">
-                          AED {order.amount.toLocaleString()}
+                        <AedPrice amount={order.amount} />
                         </td>
                       </tr>
                     );
@@ -1229,7 +1230,7 @@ function renderMainSection(props: {
                     <div className="mt-1 flex items-center justify-between text-[11px] text-[#667085]">
                       <span className="truncate">{order.customer}</span>
                       <span className="shrink-0 font-mono font-semibold text-[#101828]">
-                        AED {order.amount.toLocaleString()}
+                        <AedPrice amount={order.amount} />
                       </span>
                     </div>
                   </button>
@@ -1342,16 +1343,14 @@ function renderMainSection(props: {
                   <div className="flex flex-wrap items-end gap-3">
                     <label className="min-w-[160px] flex-1 text-[11px] font-semibold text-[#101828]">
                       {selected.quoteState === "DECLINED"
-                        ? "Revised estimate (AED)"
-                        : "Service quotation amount (AED)"}
-                      <input
-                        type="number"
-                        min={50}
+                        ? "Revised estimate"
+                        : "Service quotation amount"}
+                      <AedInput
+                        minAmount={50}
                         value={quoteAmount}
-                        onChange={(e) =>
-                          setQuoteAmount(Number(e.target.value) || 0)
-                        }
+                        onValueChange={(value) => setQuoteAmount(value || 0)}
                         className="mt-1 block w-full rounded-[8px] border border-[#CBD5E1] bg-white px-3 py-2 font-mono text-[13px] font-semibold text-[#101828] outline-none focus:border-[#4F46E5]"
+                        inputClassName="w-full"
                       />
                     </label>
                     <button
@@ -1375,7 +1374,7 @@ function renderMainSection(props: {
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="min-w-0 flex-1">
                     <p className="text-[12.5px] font-semibold text-[#3730A3]">
-                      Quotation sent — AED {selected.amount.toLocaleString()}
+                      Quotation sent — <AedPrice amount={selected.amount} />
                     </p>
                     <p className="mt-0.5 text-[11.5px] text-[#475467]">
                       Waiting for {selected.customer.split(" ")[0]} to tap{" "}
@@ -1438,8 +1437,8 @@ function renderMainSection(props: {
                       <CreditCard className="h-4 w-4" />
                       <span>
                         {selected.paid
-                          ? `Paid (AED ${selected.amount.toLocaleString()})`
-                          : `Record Payment (AED ${selected.amount.toLocaleString()})`}
+                          ? <><span>Paid (</span><AedPrice amount={selected.amount} /><span>)</span></>
+                          : <><span>Record Payment (</span><AedPrice amount={selected.amount} /><span>)</span></>}
                       </span>
                     </button>
                     <button
@@ -1461,8 +1460,7 @@ function renderMainSection(props: {
                   <div className="flex items-center gap-2 text-[#067647]">
                     <CheckCircle2 className="h-4 w-4 shrink-0" />
                     <span className="text-[12.5px] font-semibold">
-                      Handover completed · AED{" "}
-                      {selected.amount.toLocaleString()} collected
+                      Handover completed · <AedPrice amount={selected.amount} /> collected
                     </span>
                   </div>
                   <button
@@ -1525,7 +1523,7 @@ function renderMainSection(props: {
               <div className="flex items-center gap-3">
                 <div className="text-right">
                   <p className="font-mono text-[12px] font-semibold text-[#101828]">
-                    AED {c.totalValue.toLocaleString()}
+                    <AedPrice amount={c.totalValue} />
                   </p>
                   <p className="text-[10.5px] text-[#667085]">
                     {c.count} {c.count === 1 ? "order" : "orders"}
@@ -1594,7 +1592,7 @@ function renderMainSection(props: {
               </div>
               <div className="flex items-center gap-2.5">
                 <span className="font-mono text-[12.5px] font-semibold text-[#101828]">
-                  AED {order.amount.toLocaleString()}
+                  <AedPrice amount={order.amount} />
                 </span>
                 <button
                   type="button"
@@ -1621,7 +1619,7 @@ function renderMainSection(props: {
               Collected in Session
             </p>
             <p className="mt-1 text-[22px] font-bold tabular-nums text-[#067647]">
-              AED {metrics.revenue.toLocaleString()}
+              <AedPrice amount={metrics.revenue} />
             </p>
           </div>
           <div className="rounded-[12px] border border-[#E2E8F0] bg-white p-4">
@@ -1629,7 +1627,7 @@ function renderMainSection(props: {
               Balance Due (Active)
             </p>
             <p className="mt-1 text-[22px] font-bold tabular-nums text-[#92400E]">
-              AED {metrics.outstanding.toLocaleString()}
+              <AedPrice amount={metrics.outstanding} />
             </p>
           </div>
           <div className="rounded-[12px] border border-[#E2E8F0] bg-white p-4">
@@ -1673,7 +1671,7 @@ function renderMainSection(props: {
                       {pm.label}
                     </span>
                     <span className="font-mono text-[12px] font-semibold text-[#101828]">
-                      AED {order.amount.toLocaleString()}
+                      <AedPrice amount={order.amount} />
                     </span>
                     {order.status === "READY" && !order.paid && (
                       <button
@@ -1827,7 +1825,7 @@ function KpiCard({
   iconBg,
 }: {
   label: string;
-  value: string | number;
+  value: React.ReactNode;
   badge?: string;
   icon: React.ComponentType<{ className?: string }>;
   iconBg: string;
@@ -1894,7 +1892,7 @@ function MobileOrderCard({
           {order.id}
         </span>
         <span className="font-mono text-[12px] font-semibold text-[#101828]">
-          AED {order.amount.toLocaleString()}
+          <AedPrice amount={order.amount} />
         </span>
       </div>
       <p className="mt-0.5 truncate text-[13px] font-semibold text-[#101828]">

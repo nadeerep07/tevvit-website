@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { AedPrice } from "@/components/currency/TevvitCurrency";
 import {
   Bell,
   CheckCircle2,
@@ -164,7 +165,7 @@ export function NativeFlutterPreview({
                 Good morning, {firstName}
               </p>
               <p className="text-[10px] text-[#E2DFFF]">
-                {metrics.active} active · AED {metrics.revenue.toLocaleString()}{" "}
+                {metrics.active} active · <AedPrice amount={metrics.revenue} />{" "}
                 collected
               </p>
             </div>
@@ -219,7 +220,7 @@ export function NativeFlutterPreview({
                           {order.id}
                         </span>
                         <span className="font-mono font-semibold text-[#101828]">
-                          AED {order.amount}
+                          <AedPrice amount={order.amount} />
                         </span>
                       </div>
                       <p className="mt-0.5 truncate text-[11.5px] font-semibold">

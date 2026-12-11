@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { AedPrice } from "@/components/currency/TevvitCurrency";
 import {
   Bell,
   Search,
@@ -441,7 +442,7 @@ export function ProductHardwareShowcase({
                             <Wallet className="h-3.5 w-3.5" />
                           </span>
                           <p className="text-[17px] font-semibold leading-tight text-[#101828] tabular-nums">
-                            AED 9,420
+                            <AedPrice amount={9420} />
                           </p>
                           <p className="text-[11px] text-[#464555]">
                             Outstanding Payments
@@ -464,7 +465,7 @@ export function ProductHardwareShowcase({
                               <p className="text-[11.5px] text-[#464555]">
                                 Total collected this week:{" "}
                                 <strong className="text-[#101828] tabular-nums">
-                                  AED 28,640.00
+                                  <AedPrice amount={28640} />
                                 </strong>{" "}
                                 (34 repairs)
                               </p>
@@ -575,7 +576,7 @@ export function ProductHardwareShowcase({
                                   <strong className="font-mono">
                                     WO-2026-0831
                                   </strong>{" "}
-                                  ready • AED 850.00 due
+                                  ready • <AedPrice amount={850} /> due
                                 </span>
                               </span>
                               <span className="shrink-0 font-medium text-[#4F46E5]">
@@ -632,7 +633,7 @@ export function ProductHardwareShowcase({
                                   statusStyle: "bg-[#FEF3C7] text-[#2F1500]",
                                   payment: "Unpaid",
                                   paymentStyle: "bg-[#F1F3FF] text-[#464555]",
-                                  estimate: "AED 1,240.00",
+                                  estimate: 1240,
                                 },
                                 {
                                   id: "WO-2026-0841",
@@ -644,7 +645,7 @@ export function ProductHardwareShowcase({
                                   statusStyle: "bg-[#E0F2FE] text-[#001D31]",
                                   payment: "Pending Quote",
                                   paymentStyle: "bg-[#F1F3FF] text-[#464555]",
-                                  estimate: "AED 680.00",
+                                  estimate: 680,
                                 },
                                 {
                                   id: "WO-2026-0831",
@@ -656,7 +657,7 @@ export function ProductHardwareShowcase({
                                   statusStyle: "bg-[#D1FAE5] text-[#002114]",
                                   payment: "Balance Due",
                                   paymentStyle: "bg-[#FEF3C7] text-[#2F1500]",
-                                  estimate: "AED 850.00",
+                                  estimate: 850,
                                 },
                               ].map((row) => {
                                 const ItemIcon = row.Icon;
@@ -696,7 +697,7 @@ export function ProductHardwareShowcase({
                                       </span>
                                     </td>
                                     <td className="px-3.5 py-2.5 text-right font-medium text-[#101828] tabular-nums">
-                                      {row.estimate}
+                                      <AedPrice amount={row.estimate} />
                                     </td>
                                   </tr>
                                 );
@@ -953,7 +954,7 @@ export function ProductHardwareShowcase({
                           Good morning, Rashid
                         </h4>
                         <p className="mt-0.5 text-[11.5px] text-[#E2DFFF]">
-                          48 active repairs • AED 9,420.00 outstanding
+                          48 active repairs • <AedPrice amount={9420} /> outstanding
                         </p>
                       </header>
 
@@ -1054,7 +1055,7 @@ export function ProductHardwareShowcase({
                                     WO-2026-0842
                                   </span>
                                   <span className="text-[12.5px] font-semibold text-[#101828] tabular-nums">
-                                    AED 1,240.00
+                                    <AedPrice amount={1240} />
                                   </span>
                                 </div>
                                 <p className="truncate text-[13px] font-semibold text-[#101828]">
@@ -1086,7 +1087,7 @@ export function ProductHardwareShowcase({
                                     WO-2026-0831
                                   </span>
                                   <span className="text-[12.5px] font-semibold text-[#101828] tabular-nums">
-                                    AED 850.00
+                                    <AedPrice amount={850} />
                                   </span>
                                 </div>
                                 <p className="truncate text-[13px] font-semibold text-[#101828]">

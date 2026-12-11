@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, MessageCircle, Monitor, X } from "lucide-react";
 import { TevvitLogo } from "@/components/brand/TevvitLogo";
+import { formatAed } from "@/lib/currency";
 import { getDemoConfig, type DemoConfig } from "@/lib/demoSession";
 import {
   getIndustryTemplate,
@@ -332,7 +333,7 @@ export function InteractiveDemoExperience() {
       status: "NEW",
       quoteState: "NONE",
       quoteVersion: 0,
-      amount: template.defaultQuoteAmount,
+      amount: draft.amount ?? template.defaultQuoteAmount,
       paid: false,
       whatsappEnabled: draft.whatsappEnabled,
       progressUpdatesEnabled: draft.progressUpdatesEnabled,
@@ -343,6 +344,7 @@ export function InteractiveDemoExperience() {
 
     setOrders((current) => [newOrder, ...current]);
     setSelectedId(nextId);
+    setQuoteAmount(newOrder.amount);
     setShowCreate(false);
     setDraft(template.sampleDraft);
     setStaffSection("orders");
@@ -402,13 +404,13 @@ export function InteractiveDemoExperience() {
       pushActivity(
         target.id,
         nextVersion > 1 ? `Revised quote v${nextVersion} sent` : "Quotation sent",
-        `AED ${amt.toLocaleString()} sent via WhatsApp to ${target.customer}.`,
+        `${formatAed(amt)} sent via WhatsApp to ${target.customer}.`,
         "whatsapp"
       );
       triggerWhatsAppPulse();
       setCompactStageTab("whatsapp");
       if (chapterId < 3) setChapterId(3);
-      notify(`Quotation (AED ${amt.toLocaleString()}) sent to ${target.customer}.`);
+      notify(`Quotation (${formatAed(amt)}) sent to ${target.customer}.`);
     } else if (action === "approve") {
       updateOrderById(target.id, {
         status: "IN_PROGRESS",
@@ -417,7 +419,7 @@ export function InteractiveDemoExperience() {
       pushActivity(
         target.id,
         "Customer approved quotation",
-        `${target.customer} approved AED ${target.amount.toLocaleString()} on WhatsApp.`,
+        `${target.customer} approved ${formatAed(target.amount)} on WhatsApp.`,
         "whatsapp"
       );
       triggerWhatsAppPulse();
@@ -460,10 +462,10 @@ export function InteractiveDemoExperience() {
       pushActivity(
         target.id,
         "Simulated payment recorded",
-        `AED ${target.amount.toLocaleString()} collected for ${target.item}.`,
+        `${formatAed(target.amount)} collected for ${target.item}.`,
         "payment"
       );
-      notify(`Simulated payment of AED ${target.amount.toLocaleString()} recorded.`);
+      notify(`Simulated payment of ${formatAed(target.amount)} recorded.`);
     } else if (action === "complete_handover") {
       updateOrderById(target.id, { status: "COMPLETED", paid: true });
       setDemoCompletedCount((c) => c + 1);

@@ -5,6 +5,7 @@ import { Check, CheckCheck, ShieldCheck, Sparkles } from "lucide-react";
 import type { DemoConfig } from "@/lib/demoSession";
 import type { DemoOrder } from "@/lib/demoTemplates";
 import { getInitials } from "./demoTypes";
+import { formatAed } from "@/lib/currency";
 import { Pixel8Frame } from "./Pixel8Frame";
 
 interface CustomerWhatsAppPanelProps {
@@ -134,7 +135,7 @@ export function CustomerWhatsAppPanel({
                       ? `Revised Quote v${order.quoteVersion}`
                       : "Quotation Ready"
                   }
-                  text={`Your service estimate for ${order.item} is ready:\n\nEstimated Total: AED ${order.amount.toLocaleString()}\n\nTap below to approve so our team can begin immediately.`}
+                  text={`Your service estimate for ${order.item} is ready:\n\nEstimated Total: ${formatAed(order.amount)}\n\nTap below to approve so our team can begin immediately.`}
                   actions={
                     <div className="mt-2.5 flex gap-2">
                       <button
@@ -179,7 +180,7 @@ export function CustomerWhatsAppPanel({
                   <Bubble
                     outgoing
                     time="Just now"
-                    text={`Approved — please proceed with ${order.item} (AED ${order.amount.toLocaleString()}).`}
+                    text={`Approved — please proceed with ${order.item} (${formatAed(order.amount)}).`}
                   />
                   {order.progressUpdatesEnabled ? (
                     <Bubble
@@ -199,7 +200,7 @@ export function CustomerWhatsAppPanel({
                 <Bubble
                   time="Now"
                   badge="Ready for Collection"
-                  text={`Good news ${firstName}! Your ${order.item} (${order.id}) has passed quality checks and is ready for pickup at ${config.business}.\n\nBalance: AED ${order.amount.toLocaleString()}`}
+                  text={`Good news ${firstName}! Your ${order.item} (${order.id}) has passed quality checks and is ready for pickup at ${config.business}.\n\nBalance: ${formatAed(order.amount)}`}
                 />
               )}
 
@@ -208,7 +209,7 @@ export function CustomerWhatsAppPanel({
                 <Bubble
                   time="Now"
                   badge="Handover Receipt"
-                  text={`Payment of AED ${order.amount.toLocaleString()} received and handover completed for ${order.id}. Thank you for choosing ${config.business}!`}
+                  text={`Payment of ${formatAed(order.amount)} received and handover completed for ${order.id}. Thank you for choosing ${config.business}!`}
                 />
               )}
             </>

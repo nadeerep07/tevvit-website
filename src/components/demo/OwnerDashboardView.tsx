@@ -1,6 +1,8 @@
 "use client";
 
 import React from "react";
+import { AedAnimatedPrice, AedPrice } from "@/components/currency/TevvitCurrency";
+import { formatAed } from "@/lib/currency";
 import {
   Activity,
   ArrowUpRight,
@@ -104,7 +106,7 @@ export function OwnerDashboardView({
           </h2>
           <p className="mt-0.5 text-[12px] text-[#475467]">
             {demoCompletedCount > 0
-              ? `Live impact: Your demo actions updated collected revenue to AED ${metrics.revenue.toLocaleString()} and active workflow metrics in real time.`
+              ? "Live impact: Your demo actions updated collected revenue and active workflow metrics in real time."
               : "Every work order, approval, and payment in Staff Web updates this overview automatically."}
           </p>
         </div>
@@ -132,8 +134,8 @@ export function OwnerDashboardView({
       >
         <OwnerKpiCard
           label="Weekly Revenue"
-          value={`AED ${totalWeeklyRevenue.toLocaleString()}`}
-          delta={`+AED ${metrics.revenue.toLocaleString()} live`}
+          value={<AedAnimatedPrice amount={totalWeeklyRevenue} />}
+          delta={<><span>+</span><AedPrice amount={metrics.revenue} /> <span>live</span></>}
           deltaPositive
           icon={CreditCard}
           iconTone="bg-[#EEF2FF] text-[#4F46E5]"
@@ -170,7 +172,7 @@ export function OwnerDashboardView({
         <OwnerKpiCard
           label="Collection Rate"
           value={`${collectionRate}%`}
-          delta={`AED ${metrics.outstanding.toLocaleString()} due`}
+          delta={<><AedPrice amount={metrics.outstanding} /> <span>due</span></>}
           icon={Wallet}
           iconTone="bg-[#FCE7F3] text-[#9D174D]"
         />
@@ -196,7 +198,7 @@ export function OwnerDashboardView({
               <p className="mt-0.5 text-[11.5px] text-[#667085]">
                 Collected this week:{" "}
                 <strong className="tabular-nums text-[#101828]">
-                  AED {totalWeeklyRevenue.toLocaleString()}
+                  <AedPrice amount={totalWeeklyRevenue} />
                 </strong>{" "}
                 across {totalWeeklyCompleted} completed jobs
               </p>
@@ -227,7 +229,7 @@ export function OwnerDashboardView({
                           : "bg-[#C7D2FE] hover:bg-[#818CF8]"
                       }`}
                       style={{ height: `${pct}%` }}
-                      title={`${bar.day}: AED ${bar.revenue.toLocaleString()} (${bar.completed} jobs)`}
+                      title={`${bar.day}: ${formatAed(bar.revenue)} (${bar.completed} jobs)`}
                     />
                   </div>
                   <span
@@ -420,7 +422,7 @@ export function OwnerDashboardView({
                       {statusMeta.label}
                     </span>
                     <span className="font-mono text-[11.5px] font-semibold tabular-nums text-[#101828]">
-                      AED {order.amount.toLocaleString()}
+                      <AedPrice amount={order.amount} />
                     </span>
                   </div>
                 </button>
@@ -442,8 +444,8 @@ function OwnerKpiCard({
   iconTone,
 }: {
   label: string;
-  value: string | number;
-  delta: string;
+  value: React.ReactNode;
+  delta: React.ReactNode;
   deltaPositive?: boolean;
   icon: React.ComponentType<{ className?: string }>;
   iconTone: string;
