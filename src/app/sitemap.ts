@@ -28,7 +28,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return ROUTES.map((route) => ({
     url: `${baseUrl}${route.path}`,
-    lastModified,
+    lastModified: ["/privacy-policy/", "/terms-of-service/"].includes(route.path)
+      ? new Date("2026-12-18")
+      : lastModified,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));

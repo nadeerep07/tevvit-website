@@ -1,13 +1,12 @@
 import React from "react";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
-import { TEVVIT_BRAND } from "@/lib/tokens";
-import { AlertCircle } from "lucide-react";
 
 export interface LegalSection {
   id: string;
   number: string;
   title: string;
-  paragraphs: string[];
+  paragraphs: React.ReactNode[];
+  steps?: React.ReactNode[];
 }
 
 interface LegalLayoutProps {
@@ -32,33 +31,13 @@ export function LegalLayout({
           <h1 className="mt-6 text-[clamp(2.4rem,5vw,4rem)] font-bold leading-[1.04] tracking-[-0.035em] text-[#101828]">
             {title}
           </h1>
+          <p className="mt-4 text-[14px] text-[#475467]">
+            Last updated: <time dateTime="2026-12-18">18 December 2026</time>
+          </p>
           <p className="mt-4 max-w-2xl text-[16.5px] leading-[1.65] text-[#475467]">
             {subtitle}
           </p>
 
-          {/* Explicit Draft / Unapproved Placeholder Notice */}
-          <div className="mt-8 flex items-start gap-3.5 border border-[#4F46E5]/30 bg-white p-5">
-            <AlertCircle
-              aria-hidden="true"
-              className="mt-0.5 h-5 w-5 shrink-0 text-[#4F46E5]"
-            />
-            <div className="text-[14px] leading-[1.6] text-[#475467]">
-              <strong className="font-semibold text-[#101828]">
-                Draft Structural Layout Notice:
-              </strong>{" "}
-              The sections below represent a structured placeholder template for
-              Tevvit&apos;s website architecture and have not yet been finalized
-              or legally approved. Final legal terms will be published prior to
-              public product availability. Questions can be directed to{" "}
-              <a
-                href={`mailto:${TEVVIT_BRAND.email}`}
-                className="font-medium text-[#4F46E5] underline"
-              >
-                {TEVVIT_BRAND.email}
-              </a>
-              .
-            </div>
-          </div>
         </div>
 
         {/* Sticky Section Navigation + Accessible Reading Column */}
@@ -93,19 +72,23 @@ export function LegalLayout({
               {sections.map((sec) => (
                 <article
                   key={sec.id}
-                  id={sec.id}
                   className="scroll-mt-28 border-b border-[#E2E8F0] pb-10 last:border-b-0"
                 >
                   <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#4F46E5]">
                     Section {sec.number}
                   </span>
-                  <h2 className="mt-2 text-[24px] font-bold tracking-[-0.025em] text-[#101828]">
+                  <h2 id={sec.id} className="mt-2 scroll-mt-28 text-[24px] font-bold tracking-[-0.025em] text-[#101828]">
                     {sec.title}
                   </h2>
                   <div className="mt-4 space-y-4 text-[15.5px] leading-[1.78] text-[#475467]">
                     {sec.paragraphs.map((p, i) => (
                       <p key={i}>{p}</p>
                     ))}
+                    {sec.steps && (
+                      <ol className="list-decimal space-y-3 pl-6">
+                        {sec.steps.map((step, i) => <li key={i}>{step}</li>)}
+                      </ol>
+                    )}
                   </div>
                 </article>
               ))}
