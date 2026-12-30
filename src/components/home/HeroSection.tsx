@@ -9,7 +9,7 @@ import { Reveal } from "@/components/ui/MotionPrimitives";
 
 export function HeroSection() {
   return (
-    <section className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-[#101828] pt-16 text-[#F8FAFC] sm:pt-20 bg-swiss-grid-dark">
+    <section className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#101828] pt-16 text-[#F8FAFC] sm:pt-20 bg-swiss-grid-dark">
       {/* 3D Architectural Folded Ribbon Sculpture */}
       <HeroRibbonSculpture />
 
@@ -20,20 +20,20 @@ export function HeroSection() {
       />
 
       {/* Main Editorial Composition */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1360px] flex-1 flex-col justify-center px-5 py-6 sm:px-8 sm:py-8 lg:px-12 lg:py-8">
-        <Reveal immediate delay={0.05} className="mb-5 flex items-center gap-4 sm:mb-6">
-          <div className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-[#101828]/80 px-4 py-1.5 backdrop-blur-sm">
-            <TevvitSymbol variant="white" size={19} animateAssembly />
+      <div className="relative z-10 mx-auto flex w-full max-w-[1360px] flex-1 flex-col justify-center px-5 py-4 sm:px-8 sm:py-5 lg:px-12 lg:py-6">
+        <Reveal immediate delay={0.05} className="mb-3.5 flex items-center gap-4 sm:mb-4">
+          <div className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-[#101828]/80 px-3.5 py-1.5 backdrop-blur-sm">
+            <TevvitSymbol variant="white" size={18} animateAssembly />
             <span className="h-3.5 w-px bg-white/20" aria-hidden="true" />
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#E0E7FF]">
+            <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-[#E0E7FF]">
               Product Technology Studio
             </span>
           </div>
         </Reveal>
 
-        {/* Expressive Asymmetric Oversized Typography (Height-aware so CTAs stay above the fold) */}
+        {/* Expressive Asymmetric Oversized Typography (Height-aware so full hero fits in one screen) */}
         <Reveal immediate delay={0.14}>
-          <h1 className="max-w-[1160px] font-bold tracking-[-0.04em] leading-[0.94] text-[clamp(2.85rem,min(10.5vw,11.5vh),6.5rem)]">
+          <h1 className="hero-display-title max-w-[1160px] font-bold tracking-[-0.04em] leading-[0.93]">
             <span className="block text-white">Make</span>
             <span className="block sm:ml-[10%] lg:ml-[14%] text-stroke-white">
               better
@@ -45,15 +45,16 @@ export function HeroSection() {
         </Reveal>
 
         {/* Supporting Copy + Asymmetric Actions */}
-        <div className="mt-6 grid grid-cols-1 gap-6 sm:mt-8 lg:mt-9 lg:grid-cols-12 lg:items-center">
+        <div className="mt-5 grid grid-cols-1 gap-5 sm:mt-6 lg:mt-7 lg:grid-cols-12 lg:items-center">
           <Reveal immediate delay={0.24} className="min-w-0 lg:col-span-6 lg:col-start-1 xl:col-start-2">
-            <p className="max-w-xl text-[15.5px] leading-[1.58] text-[#F8FAFC]/85 sm:text-[17px]">
-              Thoughtful software for modern businesses — starting with our live{" "}
+            <p className="max-w-lg text-[15px] leading-[1.55] text-[#F8FAFC]/85 sm:text-[16.5px]">
+              Live{" "}
               <strong className="font-semibold text-white">
                 Service Operations Platform
               </strong>{" "}
               for organized service orders, reliable job records, customer
-              history, estimate approvals, and WhatsApp updates.
+              history, digital estimate approvals, and automated WhatsApp
+              updates.
             </p>
           </Reveal>
 
@@ -78,7 +79,7 @@ export function HeroSection() {
 
       {/* Bottom Swiss Coordinate Bar */}
       <div className="relative z-10 border-t border-white/10 bg-[#0B111E]/60 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-[1360px] items-center justify-between px-5 py-3.5 sm:px-8 lg:px-12">
+        <div className="mx-auto flex max-w-[1360px] items-center justify-between px-5 py-3 sm:px-8 lg:px-12">
           <div className="flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.2em] text-white/55">
             <span className="text-[#818CF8]">tevvit.com</span>
             <span aria-hidden="true" className="hidden sm:inline text-white/20">

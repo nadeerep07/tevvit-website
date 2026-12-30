@@ -119,3 +119,14 @@ body {
 .clip-ribbon-60 {
   clip-path: polygon(18px 0%, 100% 0%, calc(100% - 18px) 100%, 0% 100%);
 }
+
+/* Viewport-height-aware hero headline so full hero + CTAs always fit above the fold */
+.hero-display-title {
+  font-size: clamp(2.55rem, 11vw, 4.25rem);
+}
+
+@media (min-width: 640px) {
+  .hero-display-title {
+    font-size: clamp(2.75rem, min(8.4vw, 9.8svh), 5.65rem);
+  }
+}
