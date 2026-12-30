@@ -152,7 +152,7 @@ export const SERVICE_OPERATIONS_FAQS = [
   {
     question: "Which devices can my team use to run Tevvit?",
     answer:
-      "Tevvit Staff Web is a fully responsive web application that adapts seamlessly across desktop computers, laptops, tablets, and mobile browsers. Teams can also use the dedicated native mobile app for fast counter and field updates.",
+      "Tevvit Staff Web is a fully responsive web application that works today across desktop computers, laptops, tablets, and mobile browsers with no app store installation required. A dedicated native mobile app is also planned as a future companion.",
   },
   {
     question: "What types of businesses is Tevvit built for?",
@@ -175,20 +175,19 @@ export function getServiceOperationsSchema() {
         "@id": `${SITE_URL}/products/service-operations/#software`,
         name: "Tevvit Service Operations Platform",
         applicationCategory: "BusinessApplication",
-        operatingSystem: "Web, iOS, Android",
+        operatingSystem: "Web (Desktop, Tablet, Mobile Browser)",
         url: `${SITE_URL}/products/service-operations/`,
         description:
-          "Connected service operations software for work order management, digital quotation approvals, automated customer WhatsApp updates, payment tracking, and real-time owner visibility.",
+          "Connected service operations software for organized service orders, reliable job records, customer history, digital quotation approvals, automated WhatsApp updates, payment tracking, and real-time owner visibility.",
         publisher: {
           "@id": `${SITE_URL}/#organization`,
         },
         featureList: [
-          "Structured work order intake and lifecycle tracking",
-          "One-click customer WhatsApp confirmations and pickup alerts",
+          "Organized work order intake, reliable job records, and lifecycle tracking",
+          "Searchable customer profiles and complete service history",
           "Digital quotations with instant customer Approve/Decline sync",
+          "Automated customer WhatsApp confirmations and pickup alerts",
           "Responsive Staff Web across desktop, tablet, and mobile browsers",
-          "Dedicated native mobile companion app for technicians",
-          "Customer profiles and linked service history",
           "Payment recording and handover tracking",
           "Real-time owner business overview and throughput analytics",
         ],

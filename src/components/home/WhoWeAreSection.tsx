@@ -28,16 +28,27 @@ export function WhoWeAreSection() {
             <Reveal delay={0.14} className="mt-10 lg:mt-14">
               <div className="overflow-hidden border border-[#E2E8F0] bg-[#101828] p-6 text-white sm:p-8">
                 <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-white/55">
-                  <span>THE PRODUCT PROMISE</span>
-                  <span className="text-[#818CF8]">ONE CLICK</span>
+                  <span>SERVICE OPERATIONS PLATFORM</span>
+                  <span className="text-[#818CF8]">LIVE NOW</span>
                 </div>
-                <p className="mt-10 max-w-md text-[clamp(1.8rem,3.5vw,2.8rem)] font-bold leading-[1.08] tracking-[-0.035em]">
-                  Update the job once. The customer knows immediately.
+                <p className="mt-8 max-w-md text-[clamp(1.65rem,3.2vw,2.45rem)] font-bold leading-[1.12] tracking-[-0.03em]">
+                  Organized service orders, reliable job records, and complete
+                  customer history.
                 </p>
-                <div className="mt-8 grid grid-cols-3 gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-white/70">
-                  <span className="border border-white/15 bg-white/5 px-3 py-3">Status changed</span>
-                  <span className="border border-[#818CF8]/50 bg-[#4F46E5]/30 px-3 py-3 text-white">Customer notified</span>
-                  <span className="border border-white/15 bg-white/5 px-3 py-3">No call needed</span>
+                <p className="mt-3 max-w-md text-[14px] leading-[1.65] text-white/70">
+                  Built for mobile, electronics, and appliance service shops —
+                  with clear estimate approvals and automated WhatsApp updates.
+                </p>
+                <div className="mt-7 grid grid-cols-1 gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-white/80 sm:grid-cols-3">
+                  <span className="border border-white/15 bg-white/5 px-3 py-3">
+                    Job records &amp; history
+                  </span>
+                  <span className="border border-[#818CF8]/50 bg-[#4F46E5]/30 px-3 py-3 text-white">
+                    Estimate approvals
+                  </span>
+                  <span className="border border-white/15 bg-white/5 px-3 py-3">
+                    WhatsApp updates
+                  </span>
                 </div>
               </div>
             </Reveal>

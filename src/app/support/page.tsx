@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { Reveal } from "@/components/ui/MotionPrimitives";
 import { ArchitecturalButton } from "@/components/ui/ArchitecturalButton";
+import { TrackedContactLink } from "@/components/ui/TrackedContactLink";
 import { TEVVIT_BRAND } from "@/lib/tokens";
 import {
   LifeBuoy,
@@ -144,21 +145,27 @@ export default function SupportPage() {
                 our team will respond via email.
               </p>
               <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2.5">
-                <a
+                <TrackedContactLink
+                  channel="email"
+                  location="support_banner"
                   href={`mailto:${TEVVIT_BRAND.email}`}
                   className="inline-flex items-center gap-2.5 font-mono text-[15px] text-[#818CF8] hover:text-white"
                 >
                   <Mail className="h-4 w-4" />
                   <span>{TEVVIT_BRAND.email}</span>
-                </a>
-                <a
+                </TrackedContactLink>
+                <TrackedContactLink
+                  channel="phone"
+                  location="support_banner"
                   href={TEVVIT_BRAND.phoneHref}
                   className="inline-flex items-center gap-2 font-mono text-[15px] text-white/85 hover:text-[#818CF8]"
                 >
                   <Phone className="h-4 w-4 text-[#818CF8]" />
                   <span>{TEVVIT_BRAND.phone}</span>
-                </a>
-                <a
+                </TrackedContactLink>
+                <TrackedContactLink
+                  channel="whatsapp"
+                  location="support_banner"
                   href={TEVVIT_BRAND.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -166,7 +173,7 @@ export default function SupportPage() {
                 >
                   <span>WhatsApp</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
+                </TrackedContactLink>
               </div>
             </div>
 

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { TevvitLogo } from "@/components/brand/TevvitLogo";
 import { SocialLinksRow } from "@/components/ui/SocialIcons";
+import { TrackedContactLink } from "@/components/ui/TrackedContactLink";
 import {
   FOOTER_COMPANY_LINKS,
   FOOTER_RESOURCE_LINKS,
@@ -108,7 +109,9 @@ export function SiteFooter() {
                 Contact
               </h2>
               <div className="mt-5 space-y-3.5">
-                <a
+                <TrackedContactLink
+                  channel="email"
+                  location="footer"
                   href={`mailto:${TEVVIT_BRAND.email}`}
                   className="group inline-flex items-center gap-1.5 break-all text-[14px] font-medium text-white transition-colors hover:text-[#818CF8] focus-visible:outline-none focus-visible:underline"
                 >
@@ -117,15 +120,19 @@ export function SiteFooter() {
                     aria-hidden="true"
                     className="h-3.5 w-3.5 shrink-0 text-white/50 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#818CF8]"
                   />
-                </a>
+                </TrackedContactLink>
                 <div>
-                  <a
+                  <TrackedContactLink
+                    channel="phone"
+                    location="footer"
                     href={TEVVIT_BRAND.phoneHref}
                     className="block font-mono text-[13.5px] text-white/85 transition-colors hover:text-[#818CF8]"
                   >
                     {TEVVIT_BRAND.phone}
-                  </a>
-                  <a
+                  </TrackedContactLink>
+                  <TrackedContactLink
+                    channel="whatsapp"
+                    location="footer"
                     href={TEVVIT_BRAND.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -133,7 +140,7 @@ export function SiteFooter() {
                   >
                     <span>WhatsApp</span>
                     <ArrowUpRight className="h-3 w-3" />
-                  </a>
+                  </TrackedContactLink>
                 </div>
                 <p className="text-[13px] leading-relaxed text-white/50">
                   Direct enquiries for products, partnerships and general

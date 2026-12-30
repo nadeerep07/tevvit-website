@@ -15,20 +15,24 @@
 
 ## Flagship Product: Tevvit Service Operations Platform
 
-Status: Live and available (curated interactive browser demo available at https://tevvit.com/demo/; request a personalized walkthrough at https://tevvit.com/contact/?enquiry=product).
+Status: Live and actively used by service and repair shops (try the curated interactive browser demo at https://tevvit.com/demo/register/ or request a personalized walkthrough at https://tevvit.com/contact/?enquiry=demo).
 
-Tevvit Service Operations Platform helps service and repair businesses update a job once and automatically keep customers informed — from intake through completion.
+Tevvit Service Operations Platform helps mobile, electronics, and appliance service shops replace paper registers and scattered chats with organized service orders, reliable job records, customer history, fast estimate approvals, and automated WhatsApp updates.
 
-### Core Capabilities
+### Currently Available Capabilities
 
-- Structured work order intake and lifecycle tracking
-- Automated customer WhatsApp confirmations, quotation requests, and ready-for-collection alerts
+- Organized work order intake, reliable job records, and lifecycle tracking
+- Searchable customer profiles and linked service history
 - Digital quotations with instant customer Approve / Decline synchronization
+- Automated customer WhatsApp confirmations, quotation requests, and ready-for-collection alerts
 - Responsive Staff Web application across desktop, tablet, and mobile browsers
-- Dedicated native mobile companion app for technicians and counter teams
-- Customer profiles and linked service history
 - Payment tracking and service handover completion
 - Live business owner overview (revenue, active operations, pending approvals, team workload)
+
+### Planned / Future Additions (Not Yet Released)
+
+- Dedicated native mobile companion app
+- Additional industry-specific workflow extensions
 
 ### Target Industries
 

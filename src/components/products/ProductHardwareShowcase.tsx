@@ -116,7 +116,7 @@ export function ProductHardwareShowcase({
       <div className="relative z-10 mb-6 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 font-mono text-[10.5px] uppercase tracking-[0.16em] text-white/75">
           <Monitor className="h-3.5 w-3.5 text-[#818CF8]" />
-          <span>Web Dashboard + Mobile App Preview</span>
+          <span>Desktop + Mobile Web Workspace</span>
         </div>
 
         <div className="flex items-center gap-2">

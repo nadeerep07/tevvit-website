@@ -97,29 +97,30 @@ export default function ProductsPage() {
                   </h2>
 
                   <p className="mt-5 text-[16px] leading-[1.7] text-white/75">
-                    Tevvit&apos;s service operations platform helps teams update a
-                    job once and automatically keep the customer informed—from
-                    intake through completion.
+                    Keep service orders, job records, and customer history
+                    organized across desktop and mobile browsers — with clear
+                    estimate approvals and automated WhatsApp updates from
+                    intake through handover.
                   </p>
 
                   <div className="mt-8 flex flex-wrap gap-3.5">
                     <ArchitecturalButton
-                      href="/demo"
+                      href="/demo/register"
                       variant="primary"
                     >
                       Try interactive demo
+                    </ArchitecturalButton>
+                    <ArchitecturalButton
+                      href="/contact?enquiry=demo"
+                      variant="secondary-dark"
+                    >
+                      Book a personalized demo
                     </ArchitecturalButton>
                     <ArchitecturalButton
                       href="/products/service-operations"
                       variant="secondary-dark"
                     >
                       View platform details
-                    </ArchitecturalButton>
-                    <ArchitecturalButton
-                      href="/contact?enquiry=product"
-                      variant="secondary-dark"
-                    >
-                      Request information
                     </ArchitecturalButton>
                   </div>
                 </div>
@@ -184,16 +185,16 @@ export default function ProductsPage() {
                 delay={0.08}
                 className="border border-dashed border-[#CBD5E1] bg-white p-7"
               >
-                <span className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#667085]">
-                  02 · Exploration
-                </span>
-                <h3 className="mt-3 text-[19px] font-semibold tracking-[-0.02em] text-[#101828]">
-                  Connected Workflow Extensions
-                </h3>
-                <p className="mt-2.5 text-[14.5px] leading-[1.65] text-[#475467]">
-                  Dedicated companion modules and automation tools extending how
-                  modern teams synchronize operations and customer touchpoints.
-                </p>
+                  <span className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#667085]">
+                    02 · Planned
+                  </span>
+                  <h3 className="mt-3 text-[19px] font-semibold tracking-[-0.02em] text-[#101828]">
+                    Native Mobile Companion &amp; Extensions
+                  </h3>
+                  <p className="mt-2.5 text-[14.5px] leading-[1.65] text-[#475467]">
+                    Planned companion mobile apps and additional industry
+                    workflow modules extending the core web platform.
+                  </p>
               </Reveal>
 
               <Reveal

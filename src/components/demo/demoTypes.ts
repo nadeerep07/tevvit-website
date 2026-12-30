@@ -56,7 +56,7 @@ export const DEMO_CHAPTERS: DemoChapter[] = [
     shortTitle: "Connect",
     title: "Keep your team connected",
     outcome:
-      "Staff Web adapts seamlessly across desktop, tablet, and mobile browsers — plus an optional native mobile app.",
+      "Staff Web works today across desktop, tablet, and mobile browsers — keeping your whole team synced without an app download.",
     defaultSection: "orders",
     focusTarget: "staff",
   },

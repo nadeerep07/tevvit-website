@@ -16,18 +16,18 @@ Tevvit is a product-focused technology company building thoughtful software, Saa
 ## Flagship Product: Tevvit Service Operations Platform
 
 - **URL:** https://tevvit.com/products/service-operations/
-- **Availability:** Live and available for service and repair businesses (curated interactive browser demo available at https://tevvit.com/demo/).
-- **Primary Value Proposition:** Update a service job once and automatically keep the customer informed — reducing manual status calls, accelerating quotation approvals, and giving business owners real-time operational visibility.
+- **Availability:** Live and actively used by service and repair businesses (try the interactive demo at https://tevvit.com/demo/register/ or request a personalized walkthrough at https://tevvit.com/contact/?enquiry=demo).
+- **Primary Value Proposition:** Replace notebooks, spreadsheets, and missed follow-ups with organized service orders, reliable job records, full customer history, fast digital estimate approvals, and automated WhatsApp updates.
 
-### Key Capabilities
+### Currently Available Capabilities
 
-1. **Service Operations Management:** Centralized active work order queue, priority visibility, and consistent stage tracking.
-2. **Work Order Lifecycle:** Structured progression from intake and diagnostics through quotation, execution, ready-for-collection, and handover.
-3. **Customer Management:** Clean customer profiles linked to service history, contact details, and past orders.
-4. **One-Click Customer WhatsApp Updates:** Automated registration confirmations, digital quotations with interactive Approve / Decline actions, optional progress updates, and ready-for-collection notifications.
-5. **Responsive Staff Web & Native Mobile App:** Staff Web adapts responsively across desktop, laptop, tablet, and mobile browsers, complemented by an optional native mobile app for counter and field updates.
-6. **Payments & Handover Tracking:** Clear tracking of collected revenue, outstanding balances, and completed customer handovers.
-7. **Owner Business Overview:** Live operational visibility into revenue, service volume, active operations, pending approvals, completed services, and team workload.
+1. **Organized Service Orders & Reliable Job Records:** Centralized active work order queue, clear intake details, and consistent stage tracking from drop-off to handover.
+2. **Customer Management & History:** Clean, searchable customer profiles linked to past repairs, contact numbers, and communication logs.
+3. **Digital Estimate Approvals:** Send clear estimates directly to customers for instant Approve / Decline replies without phone tag.
+4. **Automated Customer WhatsApp Updates:** Registration confirmations, quotation alerts, optional progress updates, and ready-for-collection notifications.
+5. **Responsive Staff Web (Desktop, Tablet & Mobile Browsers):** Staff Web works today across desktop, laptop, tablet, and mobile browsers with no app download required. (A dedicated native mobile companion app is planned for future release.)
+6. **Payments & Handover Tracking:** Clear tracking of agreed totals, collected payments, balances due, and completed customer handovers.
+7. **Owner Business Overview:** Live operational visibility into revenue, active operations, pending approvals, completed services, and team workload.
 
 ### Ideal Use Cases
 
@@ -54,10 +54,10 @@ A: An all-in-one web and mobile workspace for service and repair businesses that
 A: Updating a work order status triggers clear, timely WhatsApp notifications (registration confirmation, quotation ready for approval, ready for collection, and handover receipt) based on order communication preferences.
 
 **Q: Can staff use Tevvit on phones and tablets as well as desktops?**
-A: Yes. Tevvit Staff Web is a fully responsive web application usable in desktop, tablet, and mobile browsers, alongside a dedicated native mobile companion app.
+A: Yes. Tevvit Staff Web is a fully responsive web application usable today across desktop, tablet, and mobile browsers. A dedicated native mobile app is planned as a future companion.
 
 **Q: How can a business request a personalized product walkthrough?**
-A: Prospective customers can request a personalized demonstration at https://tevvit.com/contact/?enquiry=product or via email at info.tevvit@gmail.com.
+A: Prospective customers can book a personalized walkthrough at https://tevvit.com/contact/?enquiry=demo, message Tevvit on WhatsApp at +971 563088846, or email info.tevvit@gmail.com.
 
 ---
 

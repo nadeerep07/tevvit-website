@@ -67,8 +67,8 @@ const DIMENSIONS = [
     icon: Smartphone,
     activeLayerIndex: 2,
     highlights: [
-      "Unified data across desktop web and mobile app",
-      "Tailored ergonomics for office and field roles",
+      "Unified data across desktop, tablet, and mobile browsers",
+      "Tailored ergonomics for counter, workshop, and owner roles",
       "Shared design language across every touchpoint",
     ],
   },

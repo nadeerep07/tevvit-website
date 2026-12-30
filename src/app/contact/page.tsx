@@ -5,6 +5,7 @@ import { Reveal } from "@/components/ui/MotionPrimitives";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { TEVVIT_BRAND } from "@/lib/tokens";
 import { SocialLinksRow } from "@/components/ui/SocialIcons";
+import { TrackedContactLink } from "@/components/ui/TrackedContactLink";
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -51,14 +52,16 @@ export default function ContactPage() {
                 <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#4F46E5]">
                   Direct Email
                 </p>
-                <a
+                <TrackedContactLink
+                  channel="email"
+                  location="contact_sidebar"
                   href={`mailto:${TEVVIT_BRAND.email}`}
                   className="group mt-3 inline-flex items-center gap-2.5 text-[18px] font-semibold text-[#101828] transition-colors hover:text-[#4F46E5]"
                 >
                   <Mail className="h-4 w-4 text-[#4F46E5]" />
                   <span>{TEVVIT_BRAND.email}</span>
                   <ArrowUpRight className="h-4 w-4 text-[#667085] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
+                </TrackedContactLink>
                 <p className="mt-2 text-[13.5px] text-[#667085]">
                   For product enquiries, demo requests, onboarding, and official
                   company correspondence.
@@ -69,15 +72,19 @@ export default function ContactPage() {
                 <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#4F46E5]">
                   Phone &amp; WhatsApp
                 </p>
-                <a
+                <TrackedContactLink
+                  channel="phone"
+                  location="contact_sidebar"
                   href={TEVVIT_BRAND.phoneHref}
                   className="group mt-3 inline-flex items-center gap-2.5 font-mono text-[17px] font-semibold text-[#101828] transition-colors hover:text-[#4F46E5]"
                 >
                   <Phone className="h-4 w-4 text-[#4F46E5]" />
                   <span>{TEVVIT_BRAND.phone}</span>
-                </a>
+                </TrackedContactLink>
                 <div className="mt-3">
-                  <a
+                  <TrackedContactLink
+                    channel="whatsapp"
+                    location="contact_sidebar"
                     href={TEVVIT_BRAND.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -85,7 +92,7 @@ export default function ContactPage() {
                   >
                     <span>Message on WhatsApp</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
+                  </TrackedContactLink>
                 </div>
               </div>
 

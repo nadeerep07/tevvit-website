@@ -348,7 +348,7 @@ export function PresentationControlDock({
           </button>
 
           <DockIconButton
-            label="Preview Native Mobile App"
+            label="Planned Mobile App Preview"
             onClick={onOpenNativeApp}
             className="hidden sm:inline-flex"
           >

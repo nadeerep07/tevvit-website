@@ -44,9 +44,9 @@ export function NativeFlutterPreview({
   const [activeTab, setActiveTab] = useState<"home" | "jobs">("home");
 
   const firstName =
-    config.name && config.name !== "Demo visitor"
-      ? config.name.split(/\s+/)[0]
-      : "Rashid";
+    config.name && config.name.trim() && config.name !== "Demo visitor"
+      ? config.name.trim().split(/\s+/)[0]
+      : "Team";
 
   const visibleOrders = activeTab === "home" ? orders.slice(0, 4) : orders;
 
@@ -107,22 +107,23 @@ export function NativeFlutterPreview({
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C7D2FE] bg-[#EEF2FF] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#4F46E5]">
               <Smartphone className="h-3 w-3" />
-              Optional Native Companion
+              Planned Companion · Concept Preview
             </span>
             <h2
               id="native-app-preview-title"
               className="mt-4 text-[24px] font-bold leading-tight tracking-[-0.03em] text-[#101828]"
             >
-              Tevvit Native Mobile App
+              Planned Native Mobile Companion
             </h2>
             <p className="mt-2.5 text-[13.5px] leading-relaxed text-[#475467]">
-              While{" "}
+              Today,{" "}
               <strong className="font-semibold text-[#101828]">
                 Tevvit Staff Web
               </strong>{" "}
               already works responsively in any desktop, tablet, or mobile
-              browser, teams can also install the dedicated native mobile app
-              for fast counter and field updates.
+              browser with no download needed. A dedicated native mobile app is
+              planned as a future companion — preview how it will stay in sync
+              with your workspace.
             </p>
 
             <ul className="mt-5 space-y-2.5 text-[12.5px] text-[#334155]">
@@ -173,7 +174,7 @@ export function NativeFlutterPreview({
                       {config.business}
                     </p>
                     <p className="text-[9.5px] text-[#E2DFFF]">
-                      Native Mobile App
+                      Planned Mobile Preview
                     </p>
                   </div>
                 </div>

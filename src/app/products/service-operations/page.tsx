@@ -126,13 +126,13 @@ const PLATFORM_CAPABILITIES = [
   {
     code: "08",
     icon: Smartphone,
-    title: "Web and mobile experiences",
+    title: "Desktop & mobile browser access",
     summary:
-      "Designed simultaneously for deep desktop coordination and focused mobile execution on the move.",
+      "Works today across counter desktops, tablets, and staff phone browsers — with a dedicated native mobile app planned for future release.",
     highlights: [
-      "Full-screen operations workspace on web",
-      "Streamlined field companion on mobile",
-      "Synchronized real-time state across surfaces",
+      "Full-screen operations workspace on desktop",
+      "Touch-friendly responsive workflow on mobile browsers",
+      "Synchronized real-time state across every device",
     ],
   },
 ];
@@ -163,25 +163,25 @@ export default function ServiceOperationsPage() {
             </h1>
 
             <p className="mt-6 max-w-2xl text-[17.5px] leading-[1.65] text-white/75">
-              Update the service once and keep the customer informed automatically.
-              Tevvit connects work orders, teams, and customer communication in
-              one workspace—so staff spend less time making status calls.
+              Keep every service order organized with reliable job records and
+              complete customer history — then speed up estimate approvals and
+              keep customers informed automatically via WhatsApp.
             </p>
 
             <div className="mt-9 flex flex-wrap gap-3.5">
               <ArchitecturalButton
-                href="/demo"
+                href="/demo/register"
                 variant="primary"
                 size="lg"
               >
                 Try interactive demo
               </ArchitecturalButton>
               <ArchitecturalButton
-                href="/contact?enquiry=product"
+                href="/contact?enquiry=demo"
                 variant="secondary-dark"
                 size="lg"
               >
-                Request a personalized demo
+                Book a personalized demo
               </ArchitecturalButton>
               <ArchitecturalButton
                 href="#capabilities"
@@ -274,19 +274,21 @@ export default function ServiceOperationsPage() {
                   Ready to run your service operations on Tevvit?
                 </h3>
                 <p className="mt-2 text-[15px] leading-[1.65] text-[#475467]">
-                  The Service Operations Platform is live for repair and service
-                  businesses. Try the interactive demo or reach out to schedule
-                  a personalized walkthrough for your team.
+                  The Service Operations Platform is live and in use by repair
+                  and service shops today — responsive across desktop, tablet,
+                  and mobile browsers. Guided onboarding is available now;
+                  dedicated native mobile apps and additional industry modules
+                  are planned next.
                 </p>
               </div>
 
               <div className="shrink-0">
                 <ArchitecturalButton
-                  href="/contact?enquiry=product"
+                  href="/contact?enquiry=demo"
                   variant="primary"
                   size="lg"
                 >
-                  Request a walkthrough
+                  Book a personalized demo
                 </ArchitecturalButton>
               </div>
             </div>

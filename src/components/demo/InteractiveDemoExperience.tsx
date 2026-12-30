@@ -35,7 +35,7 @@ import { ConclusionOverlay } from "./ConclusionOverlay";
 import { PresentationControlDock } from "./PresentationControlDock";
 
 const DEFAULT_CONFIG: DemoConfig = {
-  name: "Demo visitor",
+  name: "",
   email: "",
   phone: "",
   business: "Al Madina Service Center",
@@ -48,15 +48,9 @@ type StageComposition =
   | "split"
   | "owner-hero";
 
-function buildDefaultDraft(
-  template: IndustryTemplate,
-  config: DemoConfig
-): IntakeDraft {
-  const registeredPhone = config.phone?.trim();
-  return {
-    ...template.sampleDraft,
-    customerPhone: registeredPhone || template.sampleDraft.customerPhone,
-  };
+function buildDefaultDraft(template: IndustryTemplate): IntakeDraft {
+  // Never expose personal visitor contact details inside simulated fictional customer records
+  return { ...template.sampleDraft };
 }
 
 export function InteractiveDemoExperience() {
@@ -69,10 +63,7 @@ export function InteractiveDemoExperience() {
     () => getIndustryTemplate(config.industry),
     [config.industry]
   );
-  const defaultDraft = useMemo(
-    () => buildDefaultDraft(template, config),
-    [template, config]
-  );
+  const defaultDraft = useMemo(() => buildDefaultDraft(template), [template]);
 
   // Player & Presentation State
   const [chapterId, setChapterId] = useState<DemoChapterId>(1);
@@ -108,16 +99,14 @@ export function InteractiveDemoExperience() {
   const [whatsappPulse, setWhatsappPulse] = useState(false);
   const [toast, setToast] = useState("");
   const [draft, setDraft] = useState<IntakeDraft>(() =>
-    buildDefaultDraft(
-      getIndustryTemplate(DEFAULT_CONFIG.industry),
-      DEFAULT_CONFIG
-    )
+    buildDefaultDraft(getIndustryTemplate(DEFAULT_CONFIG.industry))
   );
 
   const toastTimerRef = useRef<number | null>(null);
   const pulseTimerRef = useRef<number | null>(null);
+  const launchTrackedRef = useRef(false);
 
-  // Hydrate personalized visitor config from sessionStorage
+  // Hydrate personalized visitor config from sessionStorage & track demo_launch once
   useEffect(() => {
     const saved = getDemoConfig();
     if (saved) {
@@ -129,7 +118,14 @@ export function InteractiveDemoExperience() {
       setQuoteAmount(
         nextTemplate.seedOrders[0].amount || nextTemplate.defaultQuoteAmount
       );
-      setDraft(buildDefaultDraft(nextTemplate, saved));
+      setDraft(buildDefaultDraft(nextTemplate));
+    }
+    if (!launchTrackedRef.current) {
+      launchTrackedRef.current = true;
+      trackEvent("demo_launch", {
+        industry: saved?.industry ?? DEFAULT_CONFIG.industry,
+        entry_source: saved ? "registered" : "direct",
+      });
     }
   }, []);
 
@@ -692,7 +688,7 @@ export function InteractiveDemoExperience() {
 
   const restartExperience = () => {
     const fresh = getIndustryTemplate(config.industry);
-    const freshDraft = buildDefaultDraft(fresh, config);
+    const freshDraft = buildDefaultDraft(fresh);
     setOrders(fresh.seedOrders);
     setActivities(fresh.seedActivities);
     setSelectedId(fresh.seedOrders[0].id);

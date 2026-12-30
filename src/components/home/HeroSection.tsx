@@ -47,9 +47,15 @@ export function HeroSection() {
         {/* Supporting Copy + Asymmetric Actions */}
         <div className="mt-10 grid grid-cols-1 gap-8 sm:mt-14 lg:grid-cols-12 lg:items-end">
           <Reveal immediate delay={0.24} className="min-w-0 lg:col-span-6 lg:col-start-2">
-            <p className="max-w-xl text-[16px] leading-[1.6] text-[#F8FAFC]/80 sm:text-[19px]">
-              We build thoughtful technology that simplifies complexity,
-              empowers businesses and creates better digital experiences.
+            <p className="max-w-xl text-[16px] leading-[1.6] text-[#F8FAFC]/85 sm:text-[18.5px]">
+              We build thoughtful software for modern businesses — starting with
+              our live{" "}
+              <strong className="font-semibold text-white">
+                Service Operations Platform
+              </strong>{" "}
+              for organized service orders, reliable job records, customer
+              history, digital estimate approvals, and automated WhatsApp
+              updates.
             </p>
           </Reveal>
 
@@ -58,16 +64,15 @@ export function HeroSection() {
             delay={0.32}
             className="flex min-w-0 flex-wrap items-center gap-3 sm:gap-3.5 lg:col-span-5 lg:justify-end"
           >
-            <ArchitecturalButton href="/demo" variant="primary" size="md">
+            <ArchitecturalButton href="/demo/register" variant="primary" size="md">
               Try interactive demo
             </ArchitecturalButton>
             <ArchitecturalButton
-              href="/products"
+              href="/contact?enquiry=demo"
               variant="secondary-dark"
               size="md"
-              showArrow={false}
             >
-              Explore products
+              Book a demo
             </ArchitecturalButton>
           </Reveal>
         </div>

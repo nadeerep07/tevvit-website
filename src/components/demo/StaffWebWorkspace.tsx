@@ -116,9 +116,9 @@ export function StaffWebWorkspace({
   const isMobile = viewport === "mobile";
 
   const firstName =
-    config.name && config.name !== "Demo visitor"
-      ? config.name.split(/\s+/)[0]
-      : "Rashid";
+    config.name && config.name.trim() && config.name !== "Demo visitor"
+      ? config.name.trim().split(/\s+/)[0]
+      : "Team";
 
   const formattedToday = useMemo(() => {
     try {
@@ -434,7 +434,7 @@ export function StaffWebWorkspace({
                   className="flex items-center gap-2 rounded-[8px] border border-white/20 bg-white/10 px-3 py-2 text-left text-[11px] font-medium text-white hover:bg-white/20"
                 >
                   <Smartphone className="h-3.5 w-3.5 shrink-0" />
-                  <span>Preview Native Mobile App</span>
+                  <span>Mobile App Preview (Planned)</span>
                 </button>
               </div>
               <button
@@ -649,7 +649,7 @@ export function StaffWebWorkspace({
                 className="flex w-full items-center gap-2 rounded-[8px] bg-white/10 px-2.5 py-2 text-left text-[11px] font-medium text-[#E2DFFF] transition-colors hover:bg-white/20 hover:text-white"
               >
                 <Smartphone className="h-3.5 w-3.5 shrink-0" />
-                <span className="truncate">Native Mobile App</span>
+                <span className="truncate">Mobile App (Planned)</span>
               </button>
             </div>
           )}

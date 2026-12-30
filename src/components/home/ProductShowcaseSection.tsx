@@ -165,15 +165,16 @@ export function ProductShowcaseSection() {
             <Reveal delay={0.1}>
               <div className="inline-flex items-center gap-2 border border-[#4F46E5]/25 bg-[#4F46E5]/[0.06] px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#4F46E5]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#4F46E5]" />
-                <span>One workflow · Fewer follow-up calls</span>
+                <span>Live for repair &amp; service shops</span>
               </div>
               <p className="mt-4 text-[16px] leading-[1.65] text-[#475467]">
-                The{" "}
+                Our{" "}
                 <strong className="font-semibold text-[#101828]">
                   Service Operations Platform
                 </strong>{" "}
-                helps teams move work forward and keep customers informed
-                without calling or manually messaging for every update.
+                keeps service orders, job records, and customer history
+                organized in one place — with digital estimate approvals and
+                automated WhatsApp updates that cut out repeat status calls.
               </p>
             </Reveal>
           </div>
@@ -239,21 +240,21 @@ export function ProductShowcaseSection() {
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <ArchitecturalButton
-                href="/products/service-operations"
-                variant="primary"
-              >
-                Explore platform
-              </ArchitecturalButton>
-              <ArchitecturalButton href="/demo" variant="secondary-light">
+              <ArchitecturalButton href="/demo/register" variant="primary">
                 Try interactive demo
               </ArchitecturalButton>
               <ArchitecturalButton
-                href="/products"
+                href="/contact?enquiry=demo"
+                variant="secondary-light"
+              >
+                Book a demo
+              </ArchitecturalButton>
+              <ArchitecturalButton
+                href="/products/service-operations"
                 variant="secondary-light"
                 showArrow={false}
               >
-                Product ecosystem
+                Platform details
               </ArchitecturalButton>
             </div>
           </div>

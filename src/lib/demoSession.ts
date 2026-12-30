@@ -4,9 +4,9 @@ export type DemoIndustry =
   | "General service business";
 
 export type DemoConfig = {
-  name: string;
-  email: string;
-  phone?: string;
+  name?: string;
+  email?: string;
+  phone: string;
   business: string;
   industry: DemoIndustry;
 };
@@ -38,7 +38,7 @@ export function getDemoConfig(): DemoConfig | null {
           typeof parsed.industry === "string"
         ) {
           activeConfig = {
-            name: typeof parsed.name === "string" ? parsed.name : "Demo visitor",
+            name: typeof parsed.name === "string" ? parsed.name : "",
             email: typeof parsed.email === "string" ? parsed.email : "",
             phone: typeof parsed.phone === "string" ? parsed.phone : "",
             business: parsed.business,

@@ -1,5 +1,8 @@
+"use client";
+
 import React from "react";
 import { SOCIAL_LINKS, type SocialLinkItem } from "@/lib/tokens";
+import { trackEvent } from "@/lib/analytics";
 
 function SocialGlyph({ id }: { id: SocialLinkItem["id"] }) {
   switch (id) {
@@ -42,38 +45,33 @@ export function SocialLinksRow({
       ? "border-white/20 bg-white/[0.06] text-white hover:border-[#818CF8] hover:bg-[#4F46E5] hover:text-white"
       : "border-[#CBD5E1] bg-white text-[#101828] hover:border-[#4F46E5] hover:bg-[#4F46E5] hover:text-white";
 
-  const pendingStyle =
-    theme === "dark"
-      ? "border-white/15 bg-white/[0.03] text-white/65 cursor-default"
-      : "border-[#E2E8F0] bg-[#F8FAFC] text-[#475467] cursor-default";
+  const activeLinks = SOCIAL_LINKS.filter(
+    (item): item is SocialLinkItem & { href: string } => Boolean(item.href)
+  );
 
   return (
     <div className={`flex flex-wrap items-center gap-2.5 ${className}`}>
-      {SOCIAL_LINKS.map((item) =>
-        item.href ? (
-          <a
-            key={item.id}
-            href={item.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Tevvit on ${item.label}`}
-            title={item.label}
-            className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#818CF8] ${activeStyle}`}
-          >
-            <SocialGlyph id={item.id} />
-          </a>
-        ) : (
-          <span
-            key={item.id}
-            role="img"
-            aria-label={`${item.label} (link coming soon)`}
-            title={`${item.label} — link coming soon`}
-            className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${pendingStyle}`}
-          >
-            <SocialGlyph id={item.id} />
-          </span>
-        )
-      )}
+      {activeLinks.map((item) => (
+        <a
+          key={item.id}
+          href={item.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Tevvit on ${item.label}`}
+          title={item.label}
+          onClick={() => {
+            if (item.id === "whatsapp") {
+              trackEvent("contact_action", {
+                channel: "whatsapp",
+                location: "social_links",
+              });
+            }
+          }}
+          className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#818CF8] ${activeStyle}`}
+        >
+          <SocialGlyph id={item.id} />
+        </a>
+      ))}
     </div>
   );
 }

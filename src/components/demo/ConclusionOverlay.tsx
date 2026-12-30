@@ -39,7 +39,7 @@ const EXPERIENCED_CAPABILITIES = [
     icon: MonitorSmartphone,
     title: "Responsive Across Every Device",
     detail:
-      "Staff Web adapts to desktop, tablet, and mobile browsers — plus native mobile.",
+      "Staff Web works today across desktop, tablet, and mobile browsers.",
   },
   {
     icon: Wallet,
@@ -140,7 +140,7 @@ export function ConclusionOverlay({
         {/* Primary & Secondary CTAs */}
         <div className="mt-7 flex flex-col gap-3 sm:flex-row">
           <Link
-            href="/contact?enquiry=product&source=demo"
+            href="/contact?enquiry=demo&source=demo"
             className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#4F46E5] px-6 py-3.5 text-[14px] font-semibold text-white shadow-sm transition-colors hover:bg-[#4338CA]"
           >
             <span>Request a Personalized Demo</span>
