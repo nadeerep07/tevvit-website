@@ -2,7 +2,7 @@
 
 Official corporate website for **Tevvit** (`tevvit.com`) — *Make better happen.*
 
-Built with Next.js, TypeScript, Tailwind CSS, Framer Motion, and Three.js.
+Built with Next.js, TypeScript, Tailwind CSS, and Framer Motion.
 
 ## Development
 

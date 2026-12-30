@@ -2,7 +2,7 @@
 
 import React from "react";
 import { ArrowDown } from "lucide-react";
-import { HeroRibbonSculpture } from "./HeroRibbonSculpture";
+import { HeroAppPreview } from "./HeroAppPreview";
 import { TevvitSymbol } from "@/components/brand/TevvitSymbol";
 import { ArchitecturalButton } from "@/components/ui/ArchitecturalButton";
 import { Reveal } from "@/components/ui/MotionPrimitives";
@@ -10,43 +10,33 @@ import { Reveal } from "@/components/ui/MotionPrimitives";
 export function HeroSection() {
   return (
     <section className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#101828] pt-16 text-[#F8FAFC] sm:pt-20 bg-swiss-grid-dark">
-      {/* 3D Architectural Folded Ribbon Sculpture */}
-      <HeroRibbonSculpture />
+      {/* Main Editorial Composition: copy and actions left, product preview right */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1360px] flex-1 flex-col justify-center gap-8 px-5 py-4 sm:px-8 sm:py-5 lg:grid lg:grid-cols-[minmax(0,27rem)_minmax(0,1fr)] lg:items-center lg:gap-10 lg:px-12 lg:py-6 xl:grid-cols-[minmax(0,31rem)_minmax(0,1fr)]">
+        <div className="min-w-0">
+          <Reveal immediate delay={0.05} className="mb-3.5 flex items-center gap-4 sm:mb-4">
+            <div className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-[#101828]/80 px-3.5 py-1.5 backdrop-blur-sm">
+              <TevvitSymbol variant="white" size={18} animateAssembly />
+              <span className="h-3.5 w-px bg-white/20" aria-hidden="true" />
+              <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-[#E0E7FF]">
+                Product Technology Studio
+              </span>
+            </div>
+          </Reveal>
 
-      {/* Readability Vignette Behind Left Editorial Typography */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_24%_46%,rgba(16,24,40,0.88)_0%,rgba(16,24,40,0.45)_54%,rgba(11,17,30,0.65)_100%)]"
-      />
+          {/* Expressive Asymmetric Oversized Typography (Height-aware so full hero fits in one screen) */}
+          <Reveal immediate delay={0.14}>
+            <h1 className="hero-display-title font-bold tracking-[-0.04em] leading-[0.93]">
+              <span className="block text-white">Make</span>
+              <span className="block sm:ml-[10%] lg:ml-[33%] text-stroke-white">
+                better
+              </span>
+              <span className="block sm:ml-[4%] lg:ml-[14%] text-white">
+                happen<span className="text-[#818CF8]">.</span>
+              </span>
+            </h1>
+          </Reveal>
 
-      {/* Main Editorial Composition */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1360px] flex-1 flex-col justify-center px-5 py-4 sm:px-8 sm:py-5 lg:px-12 lg:py-6">
-        <Reveal immediate delay={0.05} className="mb-3.5 flex items-center gap-4 sm:mb-4">
-          <div className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-[#101828]/80 px-3.5 py-1.5 backdrop-blur-sm">
-            <TevvitSymbol variant="white" size={18} animateAssembly />
-            <span className="h-3.5 w-px bg-white/20" aria-hidden="true" />
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-[#E0E7FF]">
-              Product Technology Studio
-            </span>
-          </div>
-        </Reveal>
-
-        {/* Expressive Asymmetric Oversized Typography (Height-aware so full hero fits in one screen) */}
-        <Reveal immediate delay={0.14}>
-          <h1 className="hero-display-title max-w-[1160px] font-bold tracking-[-0.04em] leading-[0.93]">
-            <span className="block text-white">Make</span>
-            <span className="block sm:ml-[10%] lg:ml-[14%] text-stroke-white">
-              better
-            </span>
-            <span className="block sm:ml-[4%] lg:ml-[6%] text-white">
-              happen<span className="text-[#818CF8]">.</span>
-            </span>
-          </h1>
-        </Reveal>
-
-        {/* Supporting Copy + Asymmetric Actions */}
-        <div className="mt-5 grid grid-cols-1 gap-5 sm:mt-6 lg:mt-7 lg:grid-cols-12 lg:items-center">
-          <Reveal immediate delay={0.24} className="min-w-0 lg:col-span-6 lg:col-start-1 xl:col-start-2">
+          <Reveal immediate delay={0.24} className="mt-5 sm:mt-6 lg:mt-7">
             <p className="max-w-lg text-[15px] leading-[1.55] text-[#F8FAFC]/85 sm:text-[16.5px]">
               Live{" "}
               <strong className="font-semibold text-white">
@@ -61,7 +51,7 @@ export function HeroSection() {
           <Reveal
             immediate
             delay={0.32}
-            className="flex min-w-0 flex-wrap items-center gap-3 sm:gap-3.5 lg:col-span-6 lg:justify-end xl:col-span-5"
+            className="mt-5 flex flex-wrap items-center gap-3 sm:mt-6 sm:gap-3.5"
           >
             <ArchitecturalButton href="/demo/register" variant="primary" size="md">
               Try interactive demo
@@ -74,6 +64,10 @@ export function HeroSection() {
               Book a demo
             </ArchitecturalButton>
           </Reveal>
+        </div>
+
+        <div className="aspect-[470/400] w-full min-w-0 sm:mx-auto sm:aspect-[750/580] sm:max-w-[640px] lg:aspect-auto lg:h-full lg:max-w-none">
+          <HeroAppPreview />
         </div>
       </div>
 
