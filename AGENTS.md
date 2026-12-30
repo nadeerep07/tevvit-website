@@ -25,5 +25,5 @@ Whenever a new production feature is considered for the public demo, evaluate al
 - Never import production backend/application modules, internal API contracts, database schemas, auth/RBAC code, Super Admin screens, or real WhatsApp/payment integrations into `tevvit-web`.
 - Never commit secrets or private environment variables.
 - Never distribute production browser source maps (`productionBrowserSourceMaps: false`).
-- Never transmit simulated demo orders, messages, or payments to external services. Only the initial registration lead form submits to Web3Forms when configured.
+- Never transmit simulated demo orders, messages, payments, photos, or logos to external services. Only the initial registration lead form submits, to Web3Forms and to the leads Google Sheet (`src/lib/leadDelivery.ts`), when configured.
 - Do not automatically synchronize new production features into the public demo.

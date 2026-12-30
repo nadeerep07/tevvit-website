@@ -6,6 +6,8 @@ const ROUTES: {
   path: string;
   priority: number;
   changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
+  /** Only the legal pages show their own date. */
+  updated?: string;
 }[] = [
   { path: "/", priority: 1.0, changeFrequency: "weekly" },
   {
@@ -18,19 +20,26 @@ const ROUTES: {
   { path: "/about/", priority: 0.8, changeFrequency: "monthly" },
   { path: "/contact/", priority: 0.8, changeFrequency: "monthly" },
   { path: "/support/", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/privacy-policy/", priority: 0.4, changeFrequency: "yearly" },
-  { path: "/terms-of-service/", priority: 0.4, changeFrequency: "yearly" },
+  {
+    path: "/privacy-policy/",
+    priority: 0.4,
+    changeFrequency: "yearly",
+    updated: "2026-12-31",
+  },
+  {
+    path: "/terms-of-service/",
+    priority: 0.4,
+    changeFrequency: "yearly",
+    updated: "2026-12-18",
+  },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://tevvit.com";
-  const lastModified = new Date("2026-12-10");
 
   return ROUTES.map((route) => ({
     url: `${baseUrl}${route.path}`,
-    lastModified: ["/privacy-policy/", "/terms-of-service/"].includes(route.path)
-      ? new Date("2026-12-18")
-      : lastModified,
+    lastModified: new Date(route.updated ?? "2026-12-10"),
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));

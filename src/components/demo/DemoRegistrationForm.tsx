@@ -8,6 +8,7 @@ import { ArchitecturalButton } from "@/components/ui/ArchitecturalButton";
 import { TevvitSymbol } from "@/components/brand/TevvitSymbol";
 import { CustomSelect } from "@/components/ui/CustomSelect";
 import { setDemoConfig, type DemoIndustry } from "@/lib/demoSession";
+import { deliverLead } from "@/lib/leadDelivery";
 import { buildDemoLeadPayload } from "@/lib/leadPayloads";
 import { TEVVIT_BRAND } from "@/lib/tokens";
 import {
@@ -157,21 +158,7 @@ export function DemoRegistrationForm() {
     });
 
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
-      const result = (await response.json()) as {
-        success?: boolean;
-        message?: string;
-      };
-      if (!response.ok || !result.success) {
-        throw new Error(result.message || "Web3Forms submission failed.");
-      }
+      await deliverLead(payload);
       setSubmittedFingerprint(fingerprint);
       trackEvent("generate_lead", {
         lead_source: "demo_registration",

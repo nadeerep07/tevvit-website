@@ -108,5 +108,5 @@ const TERMS_SECTIONS: LegalSection[] = [
 ];
 
 export default function TermsOfServicePage() {
-  return <LegalLayout eyebrow="TERMS OF SERVICE" title="Terms of Service" subtitle="The terms for using our website and the Tevvit platform for your shop." sections={TERMS_SECTIONS} />;
+  return <LegalLayout eyebrow="TERMS OF SERVICE" title="Terms of Service" subtitle="The terms for using our website and the Tevvit platform for your shop." updated="2026-12-18" sections={TERMS_SECTIONS} />;
 }

@@ -13,6 +13,8 @@ interface LegalLayoutProps {
   eyebrow: string;
   title: string;
   subtitle: string;
+  /** Date of the last change, as YYYY-MM-DD. */
+  updated: string;
   sections: LegalSection[];
 }
 
@@ -20,6 +22,7 @@ export function LegalLayout({
   eyebrow,
   title,
   subtitle,
+  updated,
   sections,
 }: LegalLayoutProps) {
   return (
@@ -32,7 +35,15 @@ export function LegalLayout({
             {title}
           </h1>
           <p className="mt-4 text-[14px] text-[#475467]">
-            Last updated: <time dateTime="2026-12-18">18 December 2026</time>
+            Last updated:{" "}
+            <time dateTime={updated}>
+              {new Date(updated).toLocaleDateString("en-GB", {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+                timeZone: "UTC",
+              })}
+            </time>
           </p>
           <p className="mt-4 max-w-2xl text-[16.5px] leading-[1.65] text-[#475467]">
             {subtitle}

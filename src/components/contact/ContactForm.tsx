@@ -10,6 +10,7 @@ import {
   validateDemoPhone,
   validateOptionalEmail,
 } from "@/lib/demoValidation";
+import { deliverLead } from "@/lib/leadDelivery";
 import {
   buildGeneralContactPayload,
   buildPersonalizedDemoPayload,
@@ -247,27 +248,13 @@ export function ContactForm() {
           notes: message,
           timestamp: new Date().toISOString(),
         });
-        const response = await fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify(payload),
-        });
-        const result = (await response.json()) as {
-          success?: boolean;
-          message?: string;
-        };
-        if (!response.ok || !result.success) {
-          throw new Error(result.message || "Submission failed.");
-        }
+        const delivery = await deliverLead(payload);
         setSubmittedMode("demo");
         setSentViaWeb3Forms(true);
         setSubmitted(true);
         trackEvent("generate_lead", {
           lead_source: "personalized_demo",
-          delivery: "web3forms",
+          delivery,
           has_email: Boolean(emailCheck.value),
           has_preferred_date: Boolean(preferredDate),
         });
@@ -340,28 +327,14 @@ export function ContactForm() {
         message: trimmedMessage,
         timestamp: new Date().toISOString(),
       });
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
-      const result = (await response.json()) as {
-        success?: boolean;
-        message?: string;
-      };
-      if (!response.ok || !result.success) {
-        throw new Error(result.message || "Submission failed.");
-      }
+      const delivery = await deliverLead(payload);
       setSubmittedMode("general");
       setSentViaWeb3Forms(true);
       setSubmitted(true);
       trackEvent("generate_lead", {
         lead_source: "contact_form",
         enquiry_type: enquiryType,
-        delivery: "web3forms",
+        delivery,
       });
     } catch {
       setError(
