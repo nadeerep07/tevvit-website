@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { TEVVIT_BRAND } from "@/lib/tokens";
 import { getDemoConfig } from "@/lib/demoSession";
+import { trackEvent } from "@/lib/analytics";
 import { ArchitecturalButton } from "@/components/ui/ArchitecturalButton";
 import { CustomSelect } from "@/components/ui/CustomSelect";
 import { CheckCircle2, Mail } from "lucide-react";
@@ -85,6 +86,11 @@ export function ContactForm() {
     if (!accessKey) {
       setSentViaWeb3Forms(false);
       setSubmitted(true);
+      trackEvent("generate_lead", {
+        lead_source: "contact_form",
+        enquiry_type: enquiryType,
+        delivery: "mailto_fallback",
+      });
       return;
     }
 
@@ -120,6 +126,11 @@ export function ContactForm() {
       }
       setSentViaWeb3Forms(true);
       setSubmitted(true);
+      trackEvent("generate_lead", {
+        lead_source: "contact_form",
+        enquiry_type: enquiryType,
+        delivery: "web3forms",
+      });
     } catch {
       setError(
         "We could not send your message right now. Please try again or email us directly."

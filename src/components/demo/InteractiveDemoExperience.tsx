@@ -8,6 +8,7 @@ import { ArrowUpRight, MessageCircle, Monitor, X } from "lucide-react";
 import { TevvitLogo } from "@/components/brand/TevvitLogo";
 import { formatAed } from "@/lib/currency";
 import { getDemoConfig, type DemoConfig } from "@/lib/demoSession";
+import { trackEvent } from "@/lib/analytics";
 import {
   getIndustryTemplate,
   type DemoActivityEvent,
@@ -226,6 +227,10 @@ export function InteractiveDemoExperience() {
     setShowCreate(false);
     setShowConclusion(false);
     setStaffSection(ch.defaultSection);
+    trackEvent("demo_chapter_view", {
+      chapter_id: nextId,
+      chapter_name: ch.shortTitle,
+    });
 
     if (nextId === 2) {
       setCompactStageTab("whatsapp");
@@ -263,6 +268,9 @@ export function InteractiveDemoExperience() {
     if (chapterId >= 6) {
       setIsPlaying(false);
       setShowConclusion(true);
+      trackEvent("demo_complete", {
+        industry: config.industry,
+      });
     } else {
       goToChapter((chapterId + 1) as DemoChapterId);
     }

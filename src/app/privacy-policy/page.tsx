@@ -41,6 +41,7 @@ const PRIVACY_SECTIONS: LegalSection[] = [
       "Messages: the text of WhatsApp messages sent to customers, delivery status (sent, delivered, read or failed), and customer replies.",
       "Billing and audit records: Tevvit subscription invoices and payments for each shop, and audit logs of important actions. Billing records cannot be deleted while the law requires us to keep them.",
       "Emails and website enquiries: your name, email, contact details, optional company name and message contents. Website demo and enquiry forms use Web3Forms to deliver the details you submit to us.",
+      "Website analytics: on tevvit.com we use Google Analytics 4 to measure aggregated page views, traffic sources, search referrals and enquiry conversions (such as form submissions). We do not send your name, email, phone number or simulated demo entries to Google Analytics.",
       "The interactive demo runs only in your browser. Initial registration contact and business details are sent through Web3Forms and used to personalise the demo. Temporary personalisation details stay in session storage for your active tab. No account, production organisation or server-side demo session is created. Simulated customers, jobs, payments and WhatsApp conversations stay in your browser and are not sent through Web3Forms or to a Tevvit backend. Please do not enter real customer, payment or operational records.",
     ],
   },
@@ -64,7 +65,7 @@ const PRIVACY_SECTIONS: LegalSection[] = [
     id: "service-providers", number: "07", title: "Service providers and international transfers",
     paragraphs: [
       "We use service providers (also called sub-processors) to operate the service. Amazon Web Services hosts the platform and database in its Asia Pacific region in Mumbai, India. Cloudinary stores job photos. Meta Platforms provides customer messaging through the WhatsApp Business Platform.",
-      "Vercel hosts tevvit.com. Web3Forms delivers website demo and enquiry forms. An email delivery provider sends account emails.",
+      "Vercel hosts tevvit.com. Web3Forms delivers website demo and enquiry forms. Google Analytics 4 (Google LLC) provides website traffic and enquiry analytics on tevvit.com. An email delivery provider sends account emails.",
       "These providers may process data outside your country. Data is protected by the providers’ safeguards when processed internationally.",
     ],
   },

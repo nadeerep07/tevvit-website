@@ -8,6 +8,7 @@ import { ArchitecturalButton } from "@/components/ui/ArchitecturalButton";
 import { TevvitSymbol } from "@/components/brand/TevvitSymbol";
 import { CustomSelect } from "@/components/ui/CustomSelect";
 import { setDemoConfig, type DemoIndustry } from "@/lib/demoSession";
+import { trackEvent } from "@/lib/analytics";
 
 const INDUSTRIES: DemoIndustry[] = [
   "Electronics repair",
@@ -78,6 +79,10 @@ export function DemoRegistrationForm() {
 
     const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
     if (!accessKey) {
+      trackEvent("demo_register", {
+        industry: form.industry,
+        delivery: "local_only",
+      });
       launchDemo();
       return;
     }
@@ -113,6 +118,15 @@ export function DemoRegistrationForm() {
         throw new Error(result.message || "Web3Forms submission failed.");
       }
       setSubmittedFingerprint(fingerprint);
+      trackEvent("generate_lead", {
+        lead_source: "demo_registration",
+        industry: form.industry,
+        delivery: "web3forms",
+      });
+      trackEvent("demo_register", {
+        industry: form.industry,
+        delivery: "web3forms",
+      });
       launchDemo();
     } catch {
       setError("We could not send your demo details right now. You can retry or continue to the demo without sending them.");

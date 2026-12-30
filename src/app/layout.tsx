@@ -5,6 +5,7 @@ import "dirham-kit/styles.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import {
   DEFAULT_OG_IMAGE,
   SITE_URL,
@@ -96,6 +97,9 @@ export const metadata: Metadata = {
     icon: "/brand/tevvit-symbol-indigo.png",
     apple: "/brand/tevvit-symbol-indigo.png",
   },
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
 };
 
 export default function RootLayout({
@@ -109,6 +113,7 @@ export default function RootLayout({
       className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen bg-[#F8FAFC] text-[#101828] antialiased">
+        <GoogleAnalytics />
         <JsonLd data={getOrganizationSchema()} />
         <a
           href="#main-content"
