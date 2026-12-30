@@ -152,7 +152,7 @@ export function ProductHardwareShowcase({
           )}
 
           <span className="hidden border border-[#818CF8]/35 bg-[#4F46E5]/20 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#E0E7FF] sm:inline-block">
-            In Development
+            Live Platform
           </span>
         </div>
       </div>

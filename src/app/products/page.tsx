@@ -88,7 +88,7 @@ export default function ProductsPage() {
                       PRODUCT 01
                     </span>
                     <span className="border border-[#818CF8]/40 bg-[#4F46E5]/20 px-3 py-1 font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#E0E7FF]">
-                      In Development
+                      Live Platform
                     </span>
                   </div>
 
@@ -169,7 +169,7 @@ export default function ProductsPage() {
             <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
               <Reveal className="border border-[#4F46E5]/30 bg-[#F8FAFC] p-7">
                 <span className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#4F46E5]">
-                  01 · In Development
+                  01 · Live Now
                 </span>
                 <h3 className="mt-3 text-[19px] font-bold tracking-[-0.02em] text-[#101828]">
                   Service Operations Platform

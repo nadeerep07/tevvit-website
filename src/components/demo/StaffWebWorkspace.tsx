@@ -59,12 +59,13 @@ interface StaffWebWorkspaceProps {
   setSection: (s: StaffSection) => void;
   viewport: DeviceViewport;
   selectOrder: (id: string) => void;
-  quoteAmount: number;
-  setQuoteAmount: (val: number) => void;
+  quoteAmount: number | null;
+  setQuoteAmount: (val: number | null) => void;
   onOpenCreate: () => void;
   onPerformAction: (action: string, targetId?: string) => void;
+  onToggleWhatsappEnabled: (orderId: string) => void;
   onToggleProgressNotifications: (orderId: string) => void;
-  onFocusWhatsApp: () => void;
+  onFocusWhatsApp: (orderId?: string) => void;
   onOpenNativeApp: () => void;
   onRequestDemo: () => void;
   demoCompletedCount: number;
@@ -99,6 +100,7 @@ export function StaffWebWorkspace({
   setQuoteAmount,
   onOpenCreate,
   onPerformAction,
+  onToggleWhatsappEnabled,
   onToggleProgressNotifications,
   onFocusWhatsApp,
   onOpenNativeApp,
@@ -118,14 +120,32 @@ export function StaffWebWorkspace({
       ? config.name.split(/\s+/)[0]
       : "Rashid";
 
+  const formattedToday = useMemo(() => {
+    try {
+      return new Intl.DateTimeFormat("en-AE", {
+        weekday: "long",
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+      }).format(new Date());
+    } catch {
+      return "Today";
+    }
+  }, []);
+
   const filteredOrders = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
+    const qDigits = q.replace(/\D/g, "");
     return orders.filter((order) => {
       if (statusFilter !== "ALL" && order.status !== statusFilter) return false;
       if (!q) return true;
+      const phoneLower = order.customerPhone.toLowerCase();
+      const phoneDigits = order.customerPhone.replace(/\D/g, "");
       return (
         order.id.toLowerCase().includes(q) ||
         order.customer.toLowerCase().includes(q) ||
+        phoneLower.includes(q) ||
+        (qDigits.length >= 3 && phoneDigits.includes(qDigits)) ||
         order.item.toLowerCase().includes(q) ||
         order.brand.toLowerCase().includes(q) ||
         order.category.toLowerCase().includes(q)
@@ -137,6 +157,7 @@ export function StaffWebWorkspace({
     const map = new Map<
       string,
       {
+        key: string;
         name: string;
         phone: string;
         count: number;
@@ -145,13 +166,15 @@ export function StaffWebWorkspace({
       }
     >();
     for (const o of orders) {
-      const prev = map.get(o.customer);
+      const key = o.customer.trim().toLowerCase();
+      const prev = map.get(key);
       if (prev) {
         prev.count += 1;
         prev.totalValue += o.amount;
       } else {
-        map.set(o.customer, {
-          name: o.customer,
+        map.set(key, {
+          key,
+          name: o.customer.trim(),
           phone: o.customerPhone,
           count: 1,
           totalValue: o.amount,
@@ -181,14 +204,14 @@ export function StaffWebWorkspace({
         statusBarBg="#101828"
         statusBarText="light"
         gestureBarBg="#FFFFFF"
-        maxWidthClass="max-w-[372px]"
-        screenHeightClass="h-[700px]"
+        maxWidthClass="max-w-[368px]"
+        screenHeightClass="h-[610px]"
       >
         {/* Chrome Mobile Address Bar (Clearly indicates Responsive Staff Web / PWA) */}
         <div className="flex shrink-0 items-center justify-between bg-[#101828] px-3.5 pb-2 pt-0.5 text-[10px] text-white/75">
           <span className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-white/10 px-3 py-1 font-mono text-[10px] text-[#E0E7FF]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#34D399]" />
-            <span>app.tevvit.com</span>
+            <span>{section === "owner" ? "business.tevvit.com" : "web.tevvit.com"}</span>
             <span className="text-white/45">· Mobile Web</span>
           </span>
         </div>
@@ -220,7 +243,7 @@ export function StaffWebWorkspace({
               <div className="flex shrink-0 items-center gap-1.5">
                 <button
                   type="button"
-                  onClick={onFocusWhatsApp}
+                  onClick={() => onFocusWhatsApp()}
                   aria-label="Open customer notifications"
                   className="relative flex h-8 w-8 items-center justify-center rounded-[8px] bg-[#4338CA] text-white"
                 >
@@ -230,16 +253,6 @@ export function StaffWebWorkspace({
                       {metrics.pendingApprovals}
                     </span>
                   )}
-                </button>
-                <button
-                  type="button"
-                  data-coach="new-work-order"
-                  onClick={onOpenCreate}
-                  aria-label="New Work Order"
-                  className="inline-flex h-8 items-center gap-1 rounded-[8px] bg-white px-2.5 text-[11px] font-semibold text-[#4F46E5]"
-                >
-                  <Plus className="h-3.5 w-3.5" />
-                  <span>New</span>
                 </button>
               </div>
             </div>
@@ -282,6 +295,7 @@ export function StaffWebWorkspace({
               selectOrder,
               setSection,
               onPerformAction,
+              onToggleWhatsappEnabled,
               onToggleProgressNotifications,
               onFocusWhatsApp,
               onOpenNativeApp,
@@ -310,6 +324,7 @@ export function StaffWebWorkspace({
               />
               <button
                 type="button"
+                data-coach="new-work-order"
                 onClick={onOpenCreate}
                 aria-label="Create new work order"
                 className="-mt-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#4F46E5] text-white shadow-md hover:bg-[#4338CA]"
@@ -451,7 +466,7 @@ export function StaffWebWorkspace({
             Tablet Browser · 768px
           </span>
           <span className="rounded-full border border-[#E2E8F0] bg-white px-3 py-0.5 font-mono text-[10px] text-[#101828]">
-            app.tevvit.com/workspace
+            {section === "owner" ? "business.tevvit.com" : "web.tevvit.com"}
           </span>
           <span className="text-[10px] text-[#667085]">Responsive Web</span>
         </div>
@@ -646,7 +661,7 @@ export function StaffWebWorkspace({
           <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4">
             <div className="min-w-0">
               <p className="text-[11px] text-[#667085]">
-                Thursday, 10 Dec 2026 • {template.serviceCenterLabel}
+                {formattedToday} • {template.serviceCenterLabel}
               </p>
               <h1 className="truncate text-[20px] font-bold leading-tight tracking-[-0.025em] text-[#101828] sm:text-[22px]">
                 {section === "dashboard"
@@ -671,8 +686,8 @@ export function StaffWebWorkspace({
                       setSection("orders");
                     }
                   }}
-                  placeholder="Search WO ID, customer..."
-                  aria-label="Search work orders"
+                  placeholder="Search ID, name, phone..."
+                  aria-label="Search work orders by ID, customer name, or phone"
                   className="w-44 rounded-[8px] border border-[#E2E8F0] bg-[#F8FAFC] py-1.5 pl-8 pr-3 text-[12px] text-[#101828] outline-none placeholder:text-[#98A2B3] focus:border-[#4F46E5] focus:bg-white xl:w-52"
                 />
               </div>
@@ -680,7 +695,7 @@ export function StaffWebWorkspace({
               {/* Notification Bell */}
               <button
                 type="button"
-                onClick={onFocusWhatsApp}
+                onClick={() => onFocusWhatsApp()}
                 title="View customer WhatsApp updates"
                 className="relative flex h-9 w-9 items-center justify-center rounded-[8px] border border-[#E2E8F0] bg-[#F8FAFC] text-[#475467] transition-colors hover:border-[#4F46E5] hover:text-[#4F46E5]"
               >
@@ -743,6 +758,7 @@ export function StaffWebWorkspace({
               selectOrder,
               setSection,
               onPerformAction,
+              onToggleWhatsappEnabled,
               onToggleProgressNotifications,
               onFocusWhatsApp,
               onOpenNativeApp,
@@ -770,6 +786,7 @@ function renderMainSection(props: {
   selected: DemoOrder;
   metrics: DemoMetrics;
   customers: {
+    key: string;
     name: string;
     phone: string;
     count: number;
@@ -781,14 +798,15 @@ function renderMainSection(props: {
   setSearchQuery: (q: string) => void;
   statusFilter: DemoStatus | "ALL";
   setStatusFilter: (s: DemoStatus | "ALL") => void;
-  quoteAmount: number;
-  setQuoteAmount: (v: number) => void;
+  quoteAmount: number | null;
+  setQuoteAmount: (v: number | null) => void;
   handleOpenOrder: (id: string) => void;
   selectOrder: (id: string) => void;
   setSection: (s: StaffSection) => void;
   onPerformAction: (action: string, targetId?: string) => void;
+  onToggleWhatsappEnabled: (orderId: string) => void;
   onToggleProgressNotifications: (orderId: string) => void;
-  onFocusWhatsApp: () => void;
+  onFocusWhatsApp: (orderId?: string) => void;
   onOpenNativeApp: () => void;
   onRequestDemo: () => void;
   demoCompletedCount: number;
@@ -804,6 +822,8 @@ function renderMainSection(props: {
     metrics,
     customers,
     viewport,
+    searchQuery,
+    setSearchQuery,
     statusFilter,
     setStatusFilter,
     quoteAmount,
@@ -812,6 +832,7 @@ function renderMainSection(props: {
     selectOrder,
     setSection,
     onPerformAction,
+    onToggleWhatsappEnabled,
     onToggleProgressNotifications,
     onFocusWhatsApp,
     onRequestDemo,
@@ -840,11 +861,11 @@ function renderMainSection(props: {
   /* ------------------------------ DASHBOARD ------------------------------- */
   if (section === "dashboard") {
     const weeklyData = [
-      ...template.weeklyBaseline.slice(0, 5),
+      ...template.weeklyBaseline,
       {
         day: "Today",
-        revenue: Math.max(1200, metrics.revenue + 950),
-        completed: metrics.completed + 2,
+        revenue: metrics.revenue,
+        completed: metrics.completed,
       },
     ];
     const maxVal = Math.max(1, ...weeklyData.map((d) => d.revenue));
@@ -929,12 +950,12 @@ function renderMainSection(props: {
                 </span>
               </div>
 
-              <div className="mt-3 grid h-24 grid-cols-6 items-end gap-2.5 pt-2">
+              <div className="mt-3 grid h-24 grid-cols-7 items-end gap-2 pt-2">
                 {weeklyData.map((bar) => {
-                  const pct = Math.max(
-                    24,
-                    Math.round((bar.revenue / maxVal) * 100)
-                  );
+                  const pct =
+                    bar.revenue === 0
+                      ? 14
+                      : Math.max(20, Math.round((bar.revenue / maxVal) * 100));
                   const isToday = bar.day === "Today";
                   return (
                     <div
@@ -1112,7 +1133,12 @@ function renderMainSection(props: {
                           </p>
                         </td>
                         <td className="px-3 py-2.5 text-[#101828]">
-                          {order.customer}
+                          <p className="font-medium text-[#101828]">
+                            {order.customer}
+                          </p>
+                          <p className="font-mono text-[10px] text-[#667085]">
+                            {order.customerPhone}
+                          </p>
                         </td>
                         <td className="px-3 py-2.5 text-[#475467]">
                           {order.technician}
@@ -1132,7 +1158,13 @@ function renderMainSection(props: {
                           </span>
                         </td>
                         <td className="px-3 py-2.5 text-right font-mono text-[11.5px] font-semibold tabular-nums text-[#101828]">
-                        <AedPrice amount={order.amount} />
+                          {order.amount > 0 ? (
+                            <AedPrice amount={order.amount} />
+                          ) : (
+                            <span className="font-sans text-[11px] font-normal text-[#667085]">
+                              Pending quote
+                            </span>
+                          )}
                         </td>
                       </tr>
                     );
@@ -1149,33 +1181,58 @@ function renderMainSection(props: {
 
   /* ----------------------------- WORK ORDERS ------------------------------ */
   if (section === "orders") {
+    const agreedAmount =
+      selected.quoteState === "APPROVED" || selected.paid
+        ? selected.amount
+        : 0;
+    const paidAmount = selected.paid ? selected.amount : 0;
+    const balanceDue = Math.max(0, agreedAmount - paidAmount);
+    const paymentMeta = getPaymentMeta(selected);
+    const quoteBelowMin = quoteAmount !== null && quoteAmount < 50;
+
     return (
       <div className="space-y-3.5">
-        {/* Filter Pills */}
-        <div className="flex flex-wrap items-center gap-1.5">
-          {(
-            [
-              ["ALL", `All (${orders.length})`],
-              ["NEW", "New"],
-              ["QUOTED", "Awaiting Approval"],
-              ["IN_PROGRESS", "In Progress"],
-              ["READY", "Ready"],
-              ["COMPLETED", "Completed"],
-            ] as const
-          ).map(([val, label]) => (
-            <button
-              key={val}
-              type="button"
-              onClick={() => setStatusFilter(val)}
-              className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${
-                statusFilter === val
-                  ? "bg-[#4F46E5] text-white"
-                  : "border border-[#E2E8F0] bg-[#F8FAFC] text-[#475467] hover:border-[#4F46E5]"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
+        {/* Filter Pills + Compact Mobile Search */}
+        <div className="space-y-2">
+          <div className={isMobile ? "block" : "block sm:hidden"}>
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[#667085]" />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search ID, name, phone..."
+                aria-label="Search work orders"
+                className="w-full rounded-[8px] border border-[#E2E8F0] bg-[#F8FAFC] py-1.5 pl-8 pr-3 text-[12px] text-[#101828] outline-none placeholder:text-[#98A2B3] focus:border-[#4F46E5] focus:bg-white"
+              />
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            {(
+              [
+                ["ALL", `All (${orders.length})`],
+                ["NEW", "New"],
+                ["QUOTED", "Awaiting Approval"],
+                ["IN_PROGRESS", "In Progress"],
+                ["READY", "Ready"],
+                ["COMPLETED", "Completed"],
+              ] as const
+            ).map(([val, label]) => (
+              <button
+                key={val}
+                type="button"
+                onClick={() => setStatusFilter(val)}
+                className={`rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${
+                  statusFilter === val
+                    ? "bg-[#4F46E5] text-white"
+                    : "border border-[#E2E8F0] bg-[#F8FAFC] text-[#475467] hover:border-[#4F46E5]"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Split Queue + Active Order Workspace */}
@@ -1200,46 +1257,75 @@ function renderMainSection(props: {
             </div>
 
             <div className="max-h-[420px] space-y-2 overflow-y-auto pr-0.5">
-              {filteredOrders.map((order) => {
-                const st = getStatusMeta(order.status);
-                const isSelected = order.id === selected.id;
-                return (
+              {filteredOrders.length === 0 ? (
+                <div className="rounded-[10px] border border-dashed border-[#CBD5E1] bg-white px-4 py-8 text-center">
+                  <p className="text-[12.5px] font-semibold text-[#101828]">
+                    No matching work orders
+                  </p>
+                  <p className="mt-1 text-[11px] text-[#667085]">
+                    Try another customer name, phone number, or status filter.
+                  </p>
                   <button
-                    key={order.id}
                     type="button"
-                    onClick={() => selectOrder(order.id)}
-                    className={`w-full rounded-[10px] border p-3 text-left transition-all ${
-                      isSelected
-                        ? "border-[#4F46E5] bg-white shadow-sm ring-2 ring-[#4F46E5]/15"
-                        : "border-[#E2E8F0] bg-white hover:border-[#C7D2FE]"
-                    }`}
+                    onClick={() => {
+                      setSearchQuery("");
+                      setStatusFilter("ALL");
+                    }}
+                    className="mt-3 rounded-[8px] border border-[#CBD5E1] bg-[#F8FAFC] px-3 py-1.5 text-[11px] font-semibold text-[#4F46E5] hover:border-[#4F46E5]"
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[11px] font-semibold text-[#4F46E5]">
-                        {order.id}
-                      </span>
-                      <span
-                        className={`rounded-[6px] px-2 py-0.5 text-[10px] font-semibold ${st.badgeClass}`}
-                      >
-                        {st.label}
-                      </span>
-                    </div>
-                    <p className="mt-1 truncate text-[13px] font-semibold text-[#101828]">
-                      {order.item}
-                    </p>
-                    <div className="mt-1 flex items-center justify-between text-[11px] text-[#667085]">
-                      <span className="truncate">{order.customer}</span>
-                      <span className="shrink-0 font-mono font-semibold text-[#101828]">
-                        <AedPrice amount={order.amount} />
-                      </span>
-                    </div>
+                    Clear filters
                   </button>
-                );
-              })}
+                </div>
+              ) : (
+                filteredOrders.map((order) => {
+                  const st = getStatusMeta(order.status);
+                  const isSelected = order.id === selected.id;
+                  return (
+                    <button
+                      key={order.id}
+                      type="button"
+                      onClick={() => selectOrder(order.id)}
+                      className={`w-full rounded-[10px] border p-3 text-left transition-all ${
+                        isSelected
+                          ? "border-[#4F46E5] bg-white shadow-sm ring-2 ring-[#4F46E5]/15"
+                          : "border-[#E2E8F0] bg-white hover:border-[#C7D2FE]"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-[11px] font-semibold text-[#4F46E5]">
+                          {order.id}
+                        </span>
+                        <span
+                          className={`rounded-[6px] px-2 py-0.5 text-[10px] font-semibold ${st.badgeClass}`}
+                        >
+                          {st.label}
+                        </span>
+                      </div>
+                      <p className="mt-1 truncate text-[13px] font-semibold text-[#101828]">
+                        {order.item}
+                      </p>
+                      <div className="mt-1 flex items-center justify-between gap-2 text-[11px] text-[#667085]">
+                        <span className="truncate">
+                          {order.customer} · {order.customerPhone}
+                        </span>
+                        <span className="shrink-0 font-mono font-semibold text-[#101828]">
+                          {order.amount > 0 ? (
+                            <AedPrice amount={order.amount} />
+                          ) : (
+                            <span className="font-sans text-[10px] font-normal text-[#667085]">
+                              Pending
+                            </span>
+                          )}
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })
+              )}
             </div>
           </div>
 
-          {/* Active Order Detail & Action Workspace */}
+          {/* Active Order Detail & Action Workspace (Aligned with Current Tevvit App UI) */}
           <div
             data-coach="order-action-panel"
             className={`${
@@ -1264,21 +1350,65 @@ function renderMainSection(props: {
                 <h2 className="mt-1 text-[17px] font-bold text-[#101828]">
                   {selected.item}
                 </h2>
-                <p className="mt-0.5 text-[12px] text-[#667085]">
-                  {selected.customer} · {selected.customerPhone}
+                <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[12px] text-[#475467]">
+                  <span className="font-semibold text-[#101828]">
+                    {selected.customer}
+                  </span>
+                  <span>·</span>
+                  <span className="inline-flex items-center gap-1 font-mono text-[11.5px] text-[#475467]">
+                    <Phone className="h-3 w-3 text-[#4F46E5]" />
+                    <span>{selected.customerPhone}</span>
+                  </span>
                 </p>
               </div>
-              <span
-                className={`rounded-[6px] px-2.5 py-1 text-[11px] font-semibold ${
-                  getStatusMeta(selected.status).badgeClass
-                }`}
-              >
-                {getStatusMeta(selected.status).label}
-              </span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span
+                  className={`rounded-[6px] px-2.5 py-1 text-[11px] font-semibold ${
+                    getStatusMeta(selected.status).badgeClass
+                  }`}
+                >
+                  {getStatusMeta(selected.status).label}
+                </span>
+                <span
+                  className={`rounded-[6px] px-2.5 py-1 text-[11px] font-semibold ${paymentMeta.badgeClass}`}
+                >
+                  {paymentMeta.label}
+                </span>
+              </div>
+            </div>
+
+            {/* Tevvit Order Money Summary Strip (Agreed Total · Paid · Balance Due) */}
+            <div className="mt-3 grid grid-cols-3 gap-2 rounded-[10px] border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2.5">
+              <div>
+                <p className="text-[10px] font-medium text-[#667085]">
+                  Agreed total
+                </p>
+                <p className="mt-0.5 font-mono text-[12.5px] font-bold tabular-nums text-[#101828]">
+                  <AedPrice amount={agreedAmount} />
+                </p>
+              </div>
+              <div>
+                <p className="text-[10px] font-medium text-[#667085]">Paid</p>
+                <p className="mt-0.5 font-mono text-[12.5px] font-bold tabular-nums text-[#067647]">
+                  <AedPrice amount={paidAmount} />
+                </p>
+              </div>
+              <div>
+                <p className="text-[10px] font-medium text-[#667085]">
+                  Balance due
+                </p>
+                <p
+                  className={`mt-0.5 font-mono text-[12.5px] font-bold tabular-nums ${
+                    balanceDue > 0 ? "text-[#B42318]" : "text-[#101828]"
+                  }`}
+                >
+                  <AedPrice amount={balanceDue} />
+                </p>
+              </div>
             </div>
 
             {/* Issue & Assignment Summary */}
-            <div className="mt-3.5 grid gap-2.5 sm:grid-cols-2">
+            <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
               <div className="rounded-[8px] border border-[#E2E8F0] bg-[#F8FAFC] p-3">
                 <p className="text-[10px] font-semibold uppercase tracking-wider text-[#667085]">
                   Reported Issue
@@ -1294,14 +1424,33 @@ function renderMainSection(props: {
                 <p className="mt-1 text-[12px] font-semibold text-[#101828]">
                   {selected.technician}
                 </p>
-                <label className="mt-1.5 flex cursor-pointer items-center gap-2 text-[11px] text-[#475467]">
+                <label className="mt-1.5 flex cursor-pointer items-center gap-2 text-[11px] text-[#334155]">
                   <input
                     type="checkbox"
-                    checked={selected.progressUpdatesEnabled}
-                    onChange={() => onToggleProgressNotifications(selected.id)}
+                    checked={selected.whatsappEnabled}
+                    onChange={() => onToggleWhatsappEnabled(selected.id)}
                     className="h-3.5 w-3.5 rounded accent-[#4F46E5]"
                   />
-                  <span>WhatsApp progress updates enabled</span>
+                  <span>WhatsApp customer alerts enabled</span>
+                </label>
+                <label
+                  className={`mt-1 flex items-center gap-2 text-[11px] ${
+                    selected.whatsappEnabled
+                      ? "cursor-pointer text-[#475467]"
+                      : "cursor-not-allowed text-[#98A2B3]"
+                  }`}
+                >
+                  <input
+                    type="checkbox"
+                    disabled={!selected.whatsappEnabled}
+                    checked={
+                      selected.whatsappEnabled &&
+                      selected.progressUpdatesEnabled
+                    }
+                    onChange={() => onToggleProgressNotifications(selected.id)}
+                    className="h-3.5 w-3.5 rounded accent-[#4F46E5] disabled:opacity-50"
+                  />
+                  <span>Progress updates enabled</span>
                 </label>
               </div>
             </div>
@@ -1310,14 +1459,14 @@ function renderMainSection(props: {
             <div className="mt-4 grid grid-cols-4 gap-2 text-center text-[10px] font-medium text-[#667085]">
               <StagePill label="Intake" done />
               <StagePill
-                label="Quoted"
+                label="Estimate"
                 done={
                   selected.quoteState === "SENT" ||
                   selected.quoteState === "APPROVED"
                 }
               />
               <StagePill
-                label="In Service"
+                label="In Repair"
                 done={
                   selected.status === "IN_PROGRESS" ||
                   selected.status === "READY" ||
@@ -1344,13 +1493,15 @@ function renderMainSection(props: {
                     <label className="min-w-[160px] flex-1 text-[11px] font-semibold text-[#101828]">
                       {selected.quoteState === "DECLINED"
                         ? "Revised estimate"
-                        : "Service quotation amount"}
+                        : "Set the price"}
                       <AedInput
                         minAmount={50}
+                        invalid={quoteBelowMin}
                         value={quoteAmount}
-                        onValueChange={(value) => setQuoteAmount(value || 0)}
-                        className="mt-1 block w-full rounded-[8px] border border-[#CBD5E1] bg-white px-3 py-2 font-mono text-[13px] font-semibold text-[#101828] outline-none focus:border-[#4F46E5]"
-                        inputClassName="w-full"
+                        onValueChange={(value) => setQuoteAmount(value)}
+                        placeholder={`${template.defaultQuoteAmount}`}
+                        className="mt-1"
+                        inputClassName="w-full font-mono text-[13px] font-semibold text-[#101828]"
                       />
                     </label>
                     <button
@@ -1363,10 +1514,19 @@ function renderMainSection(props: {
                       <span>
                         {selected.quoteState === "DECLINED"
                           ? "Send Revised Quote"
-                          : "Send Quotation"}
+                          : selected.whatsappEnabled
+                          ? "Send Quotation"
+                          : "Save Estimate"}
                       </span>
                     </button>
                   </div>
+                  {quoteBelowMin && (
+                    <p className="text-[11px] font-medium text-[#B42318]">
+                      Minimum demo quotation is AED 50.00 (default{" "}
+                      <AedPrice amount={template.defaultQuoteAmount} /> will be
+                      used if left blank).
+                    </p>
+                  )}
                 </div>
               )}
 
@@ -1374,22 +1534,62 @@ function renderMainSection(props: {
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="min-w-0 flex-1">
                     <p className="text-[12.5px] font-semibold text-[#3730A3]">
-                      Quotation sent — <AedPrice amount={selected.amount} />
+                      {selected.whatsappEnabled ? "Quotation sent" : "Estimate prepared"} —{" "}
+                      <AedPrice amount={selected.amount} />
                     </p>
                     <p className="mt-0.5 text-[11.5px] text-[#475467]">
-                      Waiting for {selected.customer.split(" ")[0]} to tap{" "}
-                      <strong>Approve</strong> or <strong>Decline</strong> on
-                      the simulated WhatsApp phone.
+                      {selected.whatsappEnabled ? (
+                        <>
+                          Waiting for {selected.customer.split(" ")[0]} (
+                          <span className="font-mono">{selected.customerPhone}</span>
+                          ) to tap <strong>Approve</strong> or{" "}
+                          <strong>Decline</strong> on the simulated WhatsApp
+                          phone.
+                        </>
+                      ) : (
+                        <>
+                          WhatsApp alerts are off for this order. Record
+                          in-shop/phone approval directly or re-enable WhatsApp
+                          above.
+                        </>
+                      )}
                     </p>
                   </div>
-                  <button
-                    type="button"
-                    onClick={onFocusWhatsApp}
-                    className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#075E54] px-3.5 py-2 text-[12px] font-semibold text-white hover:bg-[#064E46]"
-                  >
-                    <MessageCircle className="h-3.5 w-3.5" />
-                    <span>Open Customer Phone</span>
-                  </button>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {selected.whatsappEnabled ? (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => onFocusWhatsApp(selected.id)}
+                          className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#075E54] px-3.5 py-2 text-[12px] font-semibold text-white hover:bg-[#064E46]"
+                        >
+                          <MessageCircle className="h-3.5 w-3.5" />
+                          <span>Open Customer Phone</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onPerformAction("approve_in_shop", selected.id)
+                          }
+                          className="inline-flex items-center gap-1.5 rounded-[8px] border border-[#CBD5E1] bg-white px-3 py-2 text-[12px] font-semibold text-[#101828] hover:border-[#4F46E5] hover:text-[#4F46E5]"
+                        >
+                          <span>Customer agreed, start work</span>
+                        </button>
+                      </>
+                    ) : (
+                      <button
+                        type="button"
+                        data-coach="whatsapp-approve-btn"
+                        onClick={() =>
+                          onPerformAction("approve_in_shop", selected.id)
+                        }
+                        className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#4F46E5] px-3.5 py-2 text-[12px] font-semibold text-white hover:bg-[#4338CA]"
+                      >
+                        <CheckCircle2 className="h-3.5 w-3.5" />
+                        <span>Customer agreed, start work</span>
+                      </button>
+                    )}
+                  </div>
                 </div>
               )}
 
@@ -1411,7 +1611,7 @@ function renderMainSection(props: {
                     className="inline-flex items-center gap-2 rounded-[8px] bg-[#4F46E5] px-4 py-2.5 text-[12.5px] font-semibold text-white shadow-sm hover:bg-[#4338CA]"
                   >
                     <CheckCircle2 className="h-4 w-4" />
-                    <span>Mark Ready for Collection</span>
+                    <span>Mark Ready for Pickup</span>
                   </button>
                 </div>
               )}
@@ -1419,8 +1619,9 @@ function renderMainSection(props: {
               {selected.status === "READY" && (
                 <div className="space-y-2.5">
                   <p className="text-[12px] font-medium text-[#065F46]">
-                    Customer has been notified that {selected.item} is ready
-                    for collection.
+                    {selected.whatsappEnabled
+                      ? `${selected.customer.split(" ")[0]} has been notified on WhatsApp that ${selected.item} is ready for pickup.`
+                      : `${selected.item} is ready for pickup (WhatsApp alerts off).`}
                   </p>
                   <div className="flex flex-wrap gap-2.5">
                     <button
@@ -1436,9 +1637,19 @@ function renderMainSection(props: {
                     >
                       <CreditCard className="h-4 w-4" />
                       <span>
-                        {selected.paid
-                          ? <><span>Paid (</span><AedPrice amount={selected.amount} /><span>)</span></>
-                          : <><span>Record Payment (</span><AedPrice amount={selected.amount} /><span>)</span></>}
+                        {selected.paid ? (
+                          <>
+                            <span>Paid (</span>
+                            <AedPrice amount={selected.amount} />
+                            <span>)</span>
+                          </>
+                        ) : (
+                          <>
+                            <span>Record Payment (</span>
+                            <AedPrice amount={selected.amount} />
+                            <span>)</span>
+                          </>
+                        )}
                       </span>
                     </button>
                     <button
@@ -1460,7 +1671,8 @@ function renderMainSection(props: {
                   <div className="flex items-center gap-2 text-[#067647]">
                     <CheckCircle2 className="h-4 w-4 shrink-0" />
                     <span className="text-[12.5px] font-semibold">
-                      Handover completed · <AedPrice amount={selected.amount} /> collected
+                      Handover completed · <AedPrice amount={selected.amount} />{" "}
+                      collected
                     </span>
                   </div>
                   <button
@@ -1501,7 +1713,7 @@ function renderMainSection(props: {
         <div className="mt-3 divide-y divide-[#E2E8F0]">
           {customers.map((c) => (
             <div
-              key={c.name}
+              key={c.key}
               className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-1 last:pb-0"
             >
               <div className="flex min-w-0 items-center gap-3">
@@ -1578,12 +1790,14 @@ function renderMainSection(props: {
                   </span>
                 </div>
                 <p className="mt-0.5 text-[11px] text-[#667085]">
-                  {order.customer} · Quote status:{" "}
+                  {order.customer} ({order.customerPhone}) · Quote status:{" "}
                   <strong className="text-[#101828]">
                     {order.quoteState === "NONE"
                       ? "Not sent yet"
                       : order.quoteState === "SENT"
-                      ? "Sent via WhatsApp"
+                      ? order.whatsappEnabled
+                        ? "Sent via WhatsApp"
+                        : "Prepared (WhatsApp off)"
                       : order.quoteState === "APPROVED"
                       ? "Approved by customer"
                       : "Declined — needs revision"}
@@ -1592,7 +1806,13 @@ function renderMainSection(props: {
               </div>
               <div className="flex items-center gap-2.5">
                 <span className="font-mono text-[12.5px] font-semibold text-[#101828]">
-                  <AedPrice amount={order.amount} />
+                  {order.amount > 0 ? (
+                    <AedPrice amount={order.amount} />
+                  ) : (
+                    <span className="font-sans text-[11px] font-normal text-[#667085]">
+                      Pending
+                    </span>
+                  )}
                 </span>
                 <button
                   type="button"
@@ -1892,14 +2112,20 @@ function MobileOrderCard({
           {order.id}
         </span>
         <span className="font-mono text-[12px] font-semibold text-[#101828]">
-          <AedPrice amount={order.amount} />
+          {order.amount > 0 ? (
+            <AedPrice amount={order.amount} />
+          ) : (
+            <span className="font-sans text-[10.5px] font-normal text-[#667085]">
+              Pending
+            </span>
+          )}
         </span>
       </div>
       <p className="mt-0.5 truncate text-[13px] font-semibold text-[#101828]">
         {order.item}
       </p>
       <p className="truncate text-[11px] text-[#667085]">
-        {order.customer} · {order.technician}
+        {order.customer} · {order.customerPhone}
       </p>
       <div className="mt-2 flex items-center justify-between border-t border-[#F1F5F9] pt-2">
         <span

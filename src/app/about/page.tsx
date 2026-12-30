@@ -270,15 +270,15 @@ export default function AboutPage() {
                 One brand, an expanding ecosystem of software.
               </h3>
               <p className="mt-4 text-[15.5px] leading-[1.75] text-[#475467]">
-                Our immediate priority is bringing the upcoming Service
-                Operations Platform through active development toward release. In
-                parallel, our architecture is intentionally structured to support
-                future Tevvit products across connected business software and
-                modern SaaS tooling.
+                Our flagship Service Operations Platform is live, helping repair
+                and service teams replace status-call friction with connected
+                work orders and automated customer updates. In parallel, our
+                architecture is structured to support future Tevvit products
+                across modern SaaS tooling.
               </p>
               <div className="mt-7">
                 <ArchitecturalButton href="/products" variant="primary">
-                  Explore our product roadmap
+                  Explore Tevvit products
                 </ArchitecturalButton>
               </div>
             </Reveal>

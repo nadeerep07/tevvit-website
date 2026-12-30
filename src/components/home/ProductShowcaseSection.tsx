@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { Reveal } from "@/components/ui/MotionPrimitives";
 import { ArchitecturalButton } from "@/components/ui/ArchitecturalButton";
@@ -167,12 +168,12 @@ export function ProductShowcaseSection() {
                 <span>One workflow · Fewer follow-up calls</span>
               </div>
               <p className="mt-4 text-[16px] leading-[1.65] text-[#475467]">
-                The Service Operations Platform helps teams{" "}
+                The{" "}
                 <strong className="font-semibold text-[#101828]">
                   Service Operations Platform
                 </strong>{" "}
-                move work forward and keep customers informed without calling
-                or manually messaging for every update.
+                helps teams move work forward and keep customers informed
+                without calling or manually messaging for every update.
               </p>
             </Reveal>
           </div>
@@ -263,17 +264,20 @@ export function ProductShowcaseSection() {
 
             {/* Expandable Ecosystem Roadmap Strip */}
             <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="flex items-center justify-between border border-[#E2E8F0] bg-[#F8FAFC] px-5 py-4">
+              <Link
+                href="/products/service-operations"
+                className="flex items-center justify-between border border-[#E2E8F0] bg-[#F8FAFC] px-5 py-4 transition-colors hover:border-[#4F46E5]/50 hover:bg-[#EEF2FF]/40"
+              >
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#4F46E5]">
-                    Product 01 · In Development
+                    Product 01 · Live Now
                   </p>
                   <p className="mt-1 text-[14px] font-semibold text-[#101828]">
                     Service Operations Platform
                   </p>
                 </div>
                 <ArrowUpRight className="h-4 w-4 text-[#4F46E5]" />
-              </div>
+              </Link>
 
               <div className="flex items-center justify-between border border-dashed border-[#CBD5E1] bg-white px-5 py-4">
                 <div>

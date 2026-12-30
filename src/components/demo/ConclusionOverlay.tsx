@@ -16,12 +16,10 @@ import {
 } from "lucide-react";
 import { TevvitLogo } from "@/components/brand/TevvitLogo";
 import type { DemoConfig } from "@/lib/demoSession";
-import type { DemoChapterId } from "./demoTypes";
 
 interface ConclusionOverlayProps {
   config: DemoConfig;
   onReplay: () => void;
-  onExploreChapter: (chapter: DemoChapterId) => void;
   onClose: () => void;
 }
 
@@ -58,7 +56,6 @@ const EXPERIENCED_CAPABILITIES = [
 export function ConclusionOverlay({
   config,
   onReplay,
-  onExploreChapter,
   onClose,
 }: ConclusionOverlayProps) {
   return (
@@ -97,9 +94,7 @@ export function ConclusionOverlay({
         <p className="mt-3 max-w-2xl text-[14.5px] leading-[1.68] text-[#475467]">
           You just experienced a curated preview of how{" "}
           <strong className="font-semibold text-[#101828]">
-            {config.business !== "Your business"
-              ? config.business
-              : "your team"}
+            {config.business.trim() || "your team"}
           </strong>{" "}
           can unify intake, customer communication, daily service work, and
           owner visibility. The complete Tevvit platform — including full
@@ -172,11 +167,11 @@ export function ConclusionOverlay({
             </button>
             <button
               type="button"
-              onClick={() => onExploreChapter(1)}
+              onClick={onClose}
               className="inline-flex items-center gap-1.5 font-medium text-[#475467] transition-colors hover:text-[#101828]"
             >
               <Compass className="h-3.5 w-3.5" />
-              <span>Explore Another Chapter</span>
+              <span>Return to Workspace</span>
             </button>
           </div>
           <Link

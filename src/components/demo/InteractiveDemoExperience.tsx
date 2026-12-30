@@ -13,6 +13,7 @@ import {
   getIndustryTemplate,
   type DemoActivityEvent,
   type DemoOrder,
+  type IndustryTemplate,
 } from "@/lib/demoTemplates";
 import {
   DEMO_CHAPTERS,
@@ -47,6 +48,17 @@ type StageComposition =
   | "split"
   | "owner-hero";
 
+function buildDefaultDraft(
+  template: IndustryTemplate,
+  config: DemoConfig
+): IntakeDraft {
+  const registeredPhone = config.phone?.trim();
+  return {
+    ...template.sampleDraft,
+    customerPhone: registeredPhone || template.sampleDraft.customerPhone,
+  };
+}
+
 export function InteractiveDemoExperience() {
   const router = useRouter();
   const playerRef = useRef<HTMLDivElement>(null);
@@ -56,6 +68,10 @@ export function InteractiveDemoExperience() {
   const template = useMemo(
     () => getIndustryTemplate(config.industry),
     [config.industry]
+  );
+  const defaultDraft = useMemo(
+    () => buildDefaultDraft(template, config),
+    [template, config]
   );
 
   // Player & Presentation State
@@ -68,6 +84,7 @@ export function InteractiveDemoExperience() {
   const [guideEnabled, setGuideEnabled] = useState(true);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isMobileScreen, setIsMobileScreen] = useState(false);
 
   // Operational Simulation State (Strictly browser-local)
   const [orders, setOrders] = useState<DemoOrder[]>(() =>
@@ -79,7 +96,7 @@ export function InteractiveDemoExperience() {
   const [selectedId, setSelectedId] = useState<string>(
     () => getIndustryTemplate(DEFAULT_CONFIG.industry).seedOrders[0].id
   );
-  const [quoteAmount, setQuoteAmount] = useState<number>(
+  const [quoteAmount, setQuoteAmount] = useState<number | null>(
     () => getIndustryTemplate(DEFAULT_CONFIG.industry).seedOrders[0].amount
   );
   const [demoCompletedCount, setDemoCompletedCount] = useState(0);
@@ -91,7 +108,10 @@ export function InteractiveDemoExperience() {
   const [whatsappPulse, setWhatsappPulse] = useState(false);
   const [toast, setToast] = useState("");
   const [draft, setDraft] = useState<IntakeDraft>(() =>
-    getIndustryTemplate(DEFAULT_CONFIG.industry).sampleDraft
+    buildDefaultDraft(
+      getIndustryTemplate(DEFAULT_CONFIG.industry),
+      DEFAULT_CONFIG
+    )
   );
 
   const toastTimerRef = useRef<number | null>(null);
@@ -109,8 +129,18 @@ export function InteractiveDemoExperience() {
       setQuoteAmount(
         nextTemplate.seedOrders[0].amount || nextTemplate.defaultQuoteAmount
       );
-      setDraft(nextTemplate.sampleDraft);
+      setDraft(buildDefaultDraft(nextTemplate, saved));
     }
+  }, []);
+
+  // Track responsive screen width so coach marks never target hidden dock controls
+  useEffect(() => {
+    const syncViewportWidth = () => {
+      setIsMobileScreen(window.innerWidth < 768);
+    };
+    syncViewportWidth();
+    window.addEventListener("resize", syncViewportWidth);
+    return () => window.removeEventListener("resize", syncViewportWidth);
   }, []);
 
   // Keyboard & fullscreen listener
@@ -119,6 +149,7 @@ export function InteractiveDemoExperience() {
       if (event.key === "Escape") {
         setShowCreate(false);
         setShowNativeApp(false);
+        setShowConclusion(false);
       }
     };
     const onFullscreenChange = () => {
@@ -144,7 +175,11 @@ export function InteractiveDemoExperience() {
   const selectedOrderId = selected?.id;
   useEffect(() => {
     if (selectedOrderId) {
-      setQuoteAmount(selectedAmount || template.defaultQuoteAmount);
+      setQuoteAmount(
+        selectedAmount && selectedAmount > 0
+          ? selectedAmount
+          : template.defaultQuoteAmount
+      );
     }
   }, [selectedOrderId, selectedAmount, template.defaultQuoteAmount]);
 
@@ -161,8 +196,14 @@ export function InteractiveDemoExperience() {
       revenue: orders
         .filter((o) => o.paid)
         .reduce((sum, o) => sum + o.amount, 0),
+      // Only approved active orders represent true balance due (matching real Tevvit Business)
       outstanding: orders
-        .filter((o) => !o.paid && o.status !== "COMPLETED")
+        .filter(
+          (o) =>
+            !o.paid &&
+            o.status !== "COMPLETED" &&
+            o.quoteState === "APPROVED"
+        )
         .reduce((sum, o) => sum + o.amount, 0),
     };
   }, [orders]);
@@ -216,6 +257,28 @@ export function InteractiveDemoExperience() {
     );
   };
 
+  /** Focus the Customer Phone panel safely from any section (including Owner Overview). */
+  const focusCustomerPhone = (targetOrderId?: string) => {
+    setIsPlaying(false);
+    if (staffSection === "owner") {
+      setStaffSection("orders");
+      if (chapterId === 6) setChapterId(3);
+    }
+
+    if (targetOrderId) {
+      setSelectedId(targetOrderId);
+    } else if (selected.quoteState !== "SENT") {
+      // Clicking the Bell / Customer Phone badge jumps directly to an order awaiting approval
+      const pending = orders.find((o) => o.quoteState === "SENT");
+      if (pending) {
+        setSelectedId(pending.id);
+      }
+    }
+
+    setCompactStageTab("whatsapp");
+    triggerWhatsAppPulse();
+  };
+
   /* ------------------------------------------------------------------------ */
   /* Chapter Navigation & Dynamic Story Composition                           */
   /* ------------------------------------------------------------------------ */
@@ -233,6 +296,12 @@ export function InteractiveDemoExperience() {
     });
 
     if (nextId === 2) {
+      // Ensure Chapter 2 highlights a newly received / intake order
+      const candidate =
+        selected.status === "NEW"
+          ? selected
+          : orders.find((o) => o.status === "NEW") ?? orders[0];
+      if (candidate) setSelectedId(candidate.id);
       setCompactStageTab("whatsapp");
       triggerWhatsAppPulse();
     } else if (nextId === 3) {
@@ -255,57 +324,8 @@ export function InteractiveDemoExperience() {
     }
   };
 
-  const handleNextChapter = () => {
-    // Chapter 1 follows the real 2-step intake flow: open dialog first, then create order -> Chapter 2
-    if (chapterId === 1 && !showCreate) {
-      setShowCreate(true);
-      return;
-    }
-    if (chapterId === 1 && showCreate) {
-      createOrderFromDraft();
-      return;
-    }
-    if (chapterId >= 6) {
-      setIsPlaying(false);
-      setShowConclusion(true);
-      trackEvent("demo_complete", {
-        industry: config.industry,
-      });
-    } else {
-      goToChapter((chapterId + 1) as DemoChapterId);
-    }
-  };
-
-  const handlePrevChapter = () => {
-    if (chapterId === 1 && showCreate) {
-      setShowCreate(false);
-      return;
-    }
-    if (chapterId > 1) {
-      goToChapter((chapterId - 1) as DemoChapterId);
-    }
-  };
-
-  // Auto-play walkthrough: steps smoothly through chapters (including the intake modal) every 3.8s
-  useEffect(() => {
-    if (!isPlaying || showNativeApp || showConclusion) return;
-    const timer = window.setTimeout(() => {
-      if (chapterId === 1 && !showCreate) {
-        setShowCreate(true);
-      } else if (chapterId === 1 && showCreate) {
-        createOrderFromDraft();
-      } else if (chapterId >= 6) {
-        setIsPlaying(false);
-        setShowConclusion(true);
-      } else {
-        goToChapter((chapterId + 1) as DemoChapterId);
-      }
-    }, 3800);
-    return () => window.clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isPlaying, chapterId, showCreate, showNativeApp, showConclusion]);
-
-  // Dynamic composition based on current chapter, order state, and viewport
+  // Dynamic composition based on current chapter, viewport, and user tab selection.
+  // Clicking "Staff Web" ALWAYS works and is never locked out by chapter state.
   const composition: StageComposition = useMemo(() => {
     if (staffSection === "owner" || chapterId === 6) return "owner-hero";
     if (viewport !== "desktop") {
@@ -313,26 +333,29 @@ export function InteractiveDemoExperience() {
     }
     if (compactStageTab === "whatsapp") return "phone-focus";
     if (chapterId === 1 || chapterId === 4) return "staff-hero";
-    if (chapterId === 2) return "split";
-    if (chapterId === 3 && selected.quoteState === "SENT") return "phone-focus";
     return "split";
-  }, [staffSection, chapterId, viewport, compactStageTab, selected.quoteState]);
+  }, [staffSection, chapterId, viewport, compactStageTab]);
 
   /* ------------------------------------------------------------------------ */
   /* Simulated Operational Actions                                            */
   /* ------------------------------------------------------------------------ */
 
   const createOrderFromDraft = () => {
-    const customer = draft.customer.trim() || template.sampleDraft.customer;
-    const item = draft.item.trim() || template.sampleDraft.item;
-    const issue = draft.issue.trim() || template.sampleDraft.issue;
+    const customer = draft.customer.trim() || defaultDraft.customer;
+    const customerPhone =
+      draft.customerPhone.trim() || defaultDraft.customerPhone;
+    const item = draft.item.trim() || defaultDraft.item;
+    const issue = draft.issue.trim() || defaultDraft.issue;
 
     const nextNumber = 1043 + (orders.length - template.seedOrders.length);
     const nextId = `WO-${nextNumber}`;
+    const initialAmount =
+      draft.amount !== undefined && draft.amount > 0 ? draft.amount : 0;
+
     const newOrder: DemoOrder = {
       id: nextId,
       customer,
-      customerPhone: draft.customerPhone.trim() || "+971 50 412 0198",
+      customerPhone,
       category: draft.category || template.categories[0],
       brand: draft.brand.trim() || "Standard",
       item,
@@ -341,7 +364,7 @@ export function InteractiveDemoExperience() {
       status: "NEW",
       quoteState: "NONE",
       quoteVersion: 0,
-      amount: draft.amount ?? template.defaultQuoteAmount,
+      amount: initialAmount,
       paid: false,
       whatsappEnabled: draft.whatsappEnabled,
       progressUpdatesEnabled: draft.progressUpdatesEnabled,
@@ -352,21 +375,21 @@ export function InteractiveDemoExperience() {
 
     setOrders((current) => [newOrder, ...current]);
     setSelectedId(nextId);
-    setQuoteAmount(newOrder.amount);
+    setQuoteAmount(initialAmount > 0 ? initialAmount : template.defaultQuoteAmount);
     setShowCreate(false);
-    setDraft(template.sampleDraft);
+    setDraft(defaultDraft);
     setStaffSection("orders");
     pushActivity(
       nextId,
       "New work order created",
-      `${customer} — ${item} assigned to ${newOrder.technician}.`,
+      `${customer} (${customerPhone}) — ${item} assigned to ${newOrder.technician}.`,
       "staff"
     );
     if (newOrder.whatsappEnabled) {
       pushActivity(
         nextId,
         "WhatsApp intake confirmation",
-        `Registration message delivered to ${customer} (simulated).`,
+        `Registration message delivered to ${customerPhone} (simulated).`,
         "whatsapp"
       );
       triggerWhatsAppPulse();
@@ -376,7 +399,11 @@ export function InteractiveDemoExperience() {
       setChapterId(2);
       setCompactStageTab("whatsapp");
     }
-    notify(`Order ${nextId} created — customer notification synced.`);
+    notify(
+      newOrder.whatsappEnabled
+        ? `Order ${nextId} created — customer WhatsApp synced.`
+        : `Order ${nextId} created (WhatsApp alerts paused).`
+    );
   };
 
   const handleCreateOrder = (event: React.FormEvent<HTMLFormElement>) => {
@@ -385,8 +412,14 @@ export function InteractiveDemoExperience() {
     createOrderFromDraft();
   };
 
-  const performAction = (action: string, targetId?: string) => {
-    setIsPlaying(false);
+  const performAction = (
+    action: string,
+    targetId?: string,
+    options?: { keepPlaying?: boolean }
+  ) => {
+    if (!options?.keepPlaying) {
+      setIsPlaying(false);
+    }
     const target = targetId
       ? orders.find((o) => o.id === targetId) ?? selected
       : selected;
@@ -396,13 +429,17 @@ export function InteractiveDemoExperience() {
     }
 
     if (action === "send_quote") {
-      const amt = Math.max(
-        50,
+      const rawAmount =
         targetId && targetId !== selectedId
-          ? target.amount || template.defaultQuoteAmount
-          : quoteAmount || template.defaultQuoteAmount
-      );
+          ? target.amount > 0
+            ? target.amount
+            : template.defaultQuoteAmount
+          : quoteAmount !== null && quoteAmount > 0
+          ? quoteAmount
+          : template.defaultQuoteAmount;
+      const amt = Math.max(50, rawAmount);
       const nextVersion = target.quoteVersion + 1;
+      setQuoteAmount(amt);
       updateOrderById(target.id, {
         status: "QUOTED",
         quoteState: "SENT",
@@ -412,31 +449,46 @@ export function InteractiveDemoExperience() {
       pushActivity(
         target.id,
         nextVersion > 1 ? `Revised quote v${nextVersion} sent` : "Quotation sent",
-        `${formatAed(amt)} sent via WhatsApp to ${target.customer}.`,
-        "whatsapp"
+        target.whatsappEnabled
+          ? `${formatAed(amt)} sent via WhatsApp to ${target.customer} (${target.customerPhone}).`
+          : `${formatAed(amt)} estimate prepared for ${target.customer} (WhatsApp alerts off).`,
+        target.whatsappEnabled ? "whatsapp" : "staff"
       );
-      triggerWhatsAppPulse();
-      setCompactStageTab("whatsapp");
+      if (target.whatsappEnabled) {
+        triggerWhatsAppPulse();
+        setCompactStageTab("whatsapp");
+      }
       if (chapterId < 3) setChapterId(3);
-      notify(`Quotation (${formatAed(amt)}) sent to ${target.customer}.`);
-    } else if (action === "approve") {
+      notify(
+        target.whatsappEnabled
+          ? `Quotation (${formatAed(amt)}) sent to ${target.customerPhone}.`
+          : `Estimate (${formatAed(amt)}) saved — record approval when customer agrees.`
+      );
+    } else if (action === "approve" || action === "approve_in_shop") {
+      const viaShop = action === "approve_in_shop";
       updateOrderById(target.id, {
         status: "IN_PROGRESS",
         quoteState: "APPROVED",
       });
       pushActivity(
         target.id,
-        "Customer approved quotation",
-        `${target.customer} approved ${formatAed(target.amount)} on WhatsApp.`,
-        "whatsapp"
+        viaShop ? "In-shop approval recorded" : "Customer approved quotation",
+        viaShop
+          ? `${target.customer} agreed to ${formatAed(target.amount)} — work started.`
+          : `${target.customer} approved ${formatAed(target.amount)} on WhatsApp.`,
+        viaShop ? "staff" : "whatsapp"
       );
-      triggerWhatsAppPulse();
+      if (target.whatsappEnabled) triggerWhatsAppPulse();
       setCompactStageTab("staff");
       setStaffSection("orders");
       if (chapterId === 3) {
         setChapterId(4);
       }
-      notify("Customer approved — Staff Web moved this order to In Progress.");
+      notify(
+        viaShop
+          ? "Approval recorded — work order moved to In Progress."
+          : "Customer approved — Staff Web moved this order to In Progress."
+      );
     } else if (action === "decline") {
       updateOrderById(target.id, {
         status: "NEW",
@@ -456,15 +508,23 @@ export function InteractiveDemoExperience() {
       updateOrderById(target.id, { status: "READY" });
       pushActivity(
         target.id,
-        "Ready for collection alert",
-        `Pickup notification sent to ${target.customer} (simulated).`,
-        "whatsapp"
+        target.whatsappEnabled
+          ? "Ready for collection alert"
+          : "Marked ready for collection",
+        target.whatsappEnabled
+          ? `Pickup notification sent to ${target.customer} (${target.customerPhone}).`
+          : `${target.item} marked ready for pickup (WhatsApp alerts off).`,
+        target.whatsappEnabled ? "whatsapp" : "staff"
       );
-      triggerWhatsAppPulse();
+      if (target.whatsappEnabled) triggerWhatsAppPulse();
       if (chapterId === 4) {
         setChapterId(5);
       }
-      notify(`Ready-for-collection alert sent to ${target.customer}.`);
+      notify(
+        target.whatsappEnabled
+          ? `Ready-for-pickup alert sent to ${target.customerPhone}.`
+          : `${target.id} marked ready for pickup.`
+      );
     } else if (action === "record_payment") {
       updateOrderById(target.id, { paid: true });
       pushActivity(
@@ -480,16 +540,144 @@ export function InteractiveDemoExperience() {
       pushActivity(
         target.id,
         "Service handover completed",
-        `${target.item} handed over to ${target.customer}. Receipt sent.`,
+        target.whatsappEnabled
+          ? `${target.item} handed over to ${target.customer}. WhatsApp receipt sent.`
+          : `${target.item} handed over to ${target.customer}.`,
         "payment"
       );
-      triggerWhatsAppPulse();
+      if (target.whatsappEnabled) triggerWhatsAppPulse();
       if (chapterId === 5) {
         setChapterId(6);
         setStaffSection("owner");
+        setCompactStageTab("staff");
       }
       notify("Handover complete — Owner Overview updated live.");
     }
+  };
+
+  /** Advance one logical storytelling step (used by both Next button and Auto-Play). */
+  const advanceStep = (options?: { keepPlaying?: boolean }) => {
+    const keep = options?.keepPlaying ?? false;
+
+    if (chapterId === 1 && !showCreate) {
+      setShowCreate(true);
+      return;
+    }
+    if (chapterId === 1 && showCreate) {
+      createOrderFromDraft();
+      return;
+    }
+    if (chapterId === 2) {
+      goToChapter(3);
+      return;
+    }
+    if (chapterId === 3) {
+      if (staffSection !== "orders") {
+        setStaffSection("orders");
+        setCompactStageTab("staff");
+        return;
+      }
+      if (selected.status === "NEW") {
+        performAction("send_quote", selected.id, { keepPlaying: keep });
+        return;
+      }
+      if (selected.status === "QUOTED" && selected.quoteState === "SENT") {
+        performAction(
+          selected.whatsappEnabled ? "approve" : "approve_in_shop",
+          selected.id,
+          { keepPlaying: keep }
+        );
+        return;
+      }
+      goToChapter(4);
+      return;
+    }
+    if (chapterId === 4) {
+      if (selected.status === "IN_PROGRESS") {
+        performAction("mark_ready", selected.id, { keepPlaying: keep });
+        return;
+      }
+      goToChapter(5);
+      return;
+    }
+    if (chapterId === 5) {
+      if (staffSection !== "orders") {
+        setStaffSection("orders");
+        setCompactStageTab("staff");
+        return;
+      }
+      if (selected.status === "READY" && !selected.paid) {
+        performAction("record_payment", selected.id, { keepPlaying: keep });
+        return;
+      }
+      if (selected.status === "READY" && selected.paid) {
+        performAction("complete_handover", selected.id, { keepPlaying: keep });
+        return;
+      }
+      goToChapter(6);
+      return;
+    }
+    setIsPlaying(false);
+    setShowConclusion(true);
+    trackEvent("demo_complete", {
+      industry: config.industry,
+    });
+  };
+
+  const handleNextChapter = () => advanceStep({ keepPlaying: false });
+
+  const handlePrevChapter = () => {
+    if (chapterId === 1 && showCreate) {
+      setShowCreate(false);
+      return;
+    }
+    if (chapterId > 1) {
+      goToChapter((chapterId - 1) as DemoChapterId);
+    }
+  };
+
+  const handleTogglePlay = () => {
+    if (isPlaying) {
+      setIsPlaying(false);
+      notify("Auto-play paused.");
+      return;
+    }
+    setIsPlaying(true);
+    notify("Auto-play started — stepping through the live workflow.");
+    if (chapterId >= 6) {
+      goToChapter(1);
+    } else {
+      advanceStep({ keepPlaying: true });
+    }
+  };
+
+  // Auto-play walkthrough: steps smoothly through real interactive milestones every 3.4s
+  useEffect(() => {
+    if (!isPlaying || showNativeApp || showConclusion) return;
+    const timer = window.setTimeout(() => {
+      advanceStep({ keepPlaying: true });
+    }, 3400);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    isPlaying,
+    chapterId,
+    showCreate,
+    showNativeApp,
+    showConclusion,
+    staffSection,
+    selected.id,
+    selected.status,
+    selected.quoteState,
+    selected.paid,
+  ]);
+
+  const toggleWhatsappEnabled = (orderId: string) => {
+    setOrders((current) =>
+      current.map((o) =>
+        o.id === orderId ? { ...o, whatsappEnabled: !o.whatsappEnabled } : o
+      )
+    );
   };
 
   const toggleProgressNotifications = (orderId: string) => {
@@ -504,11 +692,12 @@ export function InteractiveDemoExperience() {
 
   const restartExperience = () => {
     const fresh = getIndustryTemplate(config.industry);
+    const freshDraft = buildDefaultDraft(fresh, config);
     setOrders(fresh.seedOrders);
     setActivities(fresh.seedActivities);
     setSelectedId(fresh.seedOrders[0].id);
     setQuoteAmount(fresh.seedOrders[0].amount || fresh.defaultQuoteAmount);
-    setDraft(fresh.sampleDraft);
+    setDraft(freshDraft);
     setDemoCompletedCount(0);
     setViewport("desktop");
     setStaffSection("dashboard");
@@ -543,7 +732,6 @@ export function InteractiveDemoExperience() {
       return null;
     }
 
-    // Guide the visitor inside the open Work Order Intake modal before advancing to Chapter 2
     if (showCreate) {
       return {
         id: "ch1-submit-intake",
@@ -567,9 +755,12 @@ export function InteractiveDemoExperience() {
         stepLabel: "Chapter 01 · Step 1 of 2",
         canGoBack: false,
         title: "Register a new service request",
-        actionHint: 'Click "New Work Order" to open the pre-filled intake form.',
+        actionHint:
+          compactStageTab === "whatsapp" && isMobileScreen
+            ? 'Switch to "Staff Web" or tap Next to open the pre-filled intake form.'
+            : 'Click "New Work Order" to open the pre-filled intake form.',
         benefit:
-          "Capture customer, item, and issue details cleanly in seconds.",
+          "Capture customer, phone number, item, and issue details cleanly in seconds.",
         targetSelector: '[data-coach="new-work-order"]',
         placement: "bottom",
       };
@@ -582,23 +773,38 @@ export function InteractiveDemoExperience() {
         stepLabel: "Chapter 02 / 06",
         title: "Automatic customer confirmation",
         actionHint:
-          "Notice the simulated WhatsApp message arrive immediately on the customer's phone.",
+          "Notice the simulated WhatsApp message arrive immediately for the customer's phone number.",
         benefit:
-          "Customers receive a clear reference number without calling to check in.",
+          "Customers receive a clear reference number and status link without calling to check in.",
         targetSelector: '[data-coach="whatsapp-phone"]',
         placement: "left",
       };
     }
 
     if (chapterId === 3) {
+      if (staffSection !== "orders") {
+        return {
+          id: "ch3-open-orders",
+          chapterId: 3,
+          stepLabel: "Chapter 03 / 06",
+          title: "Open Work Orders to quote",
+          actionHint:
+            'Open "Work Orders" in the sidebar (or click Next) to send a quotation.',
+          benefit:
+            "Every estimate stays linked to the work order and syncs to WhatsApp.",
+          targetSelector: '[data-coach="nav-orders"]',
+          placement: "right",
+        };
+      }
       if (selected.status === "QUOTED" && selected.quoteState === "SENT") {
         return {
           id: "ch3-approve-quote",
           chapterId: 3,
           stepLabel: "Chapter 03 · Step 2 of 2",
           title: "Instant customer approval",
-          actionHint:
-            'Tap "Approve" (or "Decline") directly on the simulated customer phone.',
+          actionHint: selected.whatsappEnabled
+            ? 'Tap "Approve" (or "Decline") directly on the simulated customer phone.'
+            : 'Click "Customer agreed, start work" to record in-shop approval.',
           benefit:
             "Approvals sync back to Staff Web immediately so work begins faster.",
           targetSelector: '[data-coach="whatsapp-approve-btn"]',
@@ -620,6 +826,25 @@ export function InteractiveDemoExperience() {
     }
 
     if (chapterId === 4) {
+      if (isMobileScreen) {
+        return {
+          id: "ch4-mobile-progress",
+          chapterId: 4,
+          stepLabel: "Chapter 04 / 06",
+          title: "Update service progress anywhere",
+          actionHint:
+            selected.status === "IN_PROGRESS" && staffSection === "orders"
+              ? 'Tap "Mark Ready for Pickup" right from your mobile browser.'
+              : "Staff Web adapts automatically to your phone browser while keeping state live.",
+          benefit:
+            "Your team updates jobs from any browser without losing operational context.",
+          targetSelector:
+            selected.status === "IN_PROGRESS" && staffSection === "orders"
+              ? '[data-coach="mark-ready-btn"]'
+              : '[data-coach="order-action-panel"]',
+          placement: "top",
+        };
+      }
       return {
         id: "ch4-responsive-progress",
         chapterId: 4,
@@ -627,7 +852,7 @@ export function InteractiveDemoExperience() {
         title: "One Staff Web, every screen size",
         actionHint:
           selected.status === "IN_PROGRESS"
-            ? 'Switch between Desktop, Tablet, and Mobile views in the dock below — or click "Mark Ready for Collection".'
+            ? 'Switch between Desktop, Tablet, and Mobile views in the dock below — or click "Mark Ready for Pickup".'
             : "Try Desktop, Tablet, and Mobile views in the dock below to see Staff Web adapt live.",
         benefit:
           "Your team works from any browser without losing live operational state.",
@@ -637,6 +862,20 @@ export function InteractiveDemoExperience() {
     }
 
     if (chapterId === 5) {
+      if (staffSection !== "orders") {
+        return {
+          id: "ch5-open-orders",
+          chapterId: 5,
+          stepLabel: "Chapter 05 / 06",
+          title: "Return to Work Orders",
+          actionHint:
+            'Open "Work Orders" (or click Next) to record payment and complete handover.',
+          benefit:
+            "Payment settlement and handover stay tied directly to each job.",
+          targetSelector: '[data-coach="nav-orders"]',
+          placement: "right",
+        };
+      }
       if (selected.status === "READY" && !selected.paid) {
         return {
           id: "ch5-record-payment",
@@ -645,8 +884,7 @@ export function InteractiveDemoExperience() {
           title: "Record payment at pickup",
           actionHint:
             'Click "Record Payment" to log the simulated settlement.',
-          benefit:
-            "Keep collections accurate before handing the item back.",
+          benefit: "Keep collections accurate before handing the item back.",
           targetSelector: '[data-coach="record-payment-btn"]',
           placement: "top",
         };
@@ -697,9 +935,13 @@ export function InteractiveDemoExperience() {
     showNativeApp,
     showConclusion,
     chapterId,
+    staffSection,
+    compactStageTab,
+    isMobileScreen,
     selected.status,
     selected.quoteState,
     selected.paid,
+    selected.whatsappEnabled,
   ]);
 
   const showPhone =
@@ -803,8 +1045,8 @@ export function InteractiveDemoExperience() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            {/* Compact Perspective Peek Pill when Phone isn't dominant */}
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Perspective Switcher Pill (Consistent across Desktop, Laptop, Tablet & Mobile) */}
             {staffSection !== "owner" && (
               <div
                 className={`inline-flex rounded-full border border-[#E2E8F0] bg-white p-0.5 shadow-2xs ${
@@ -815,9 +1057,12 @@ export function InteractiveDemoExperience() {
               >
                 <button
                   type="button"
-                  onClick={() => setCompactStageTab("staff")}
+                  onClick={() => {
+                    setIsPlaying(false);
+                    setCompactStageTab("staff");
+                  }}
                   className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${
-                    compactStageTab === "staff" && composition !== "phone-focus"
+                    compactStageTab === "staff"
                       ? "bg-[#101828] text-white"
                       : "text-[#475467] hover:text-[#101828]"
                   }`}
@@ -827,13 +1072,9 @@ export function InteractiveDemoExperience() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => {
-                    setCompactStageTab("whatsapp");
-                    triggerWhatsAppPulse();
-                  }}
+                  onClick={() => focusCustomerPhone()}
                   className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${
-                    compactStageTab === "whatsapp" ||
-                    composition === "phone-focus"
+                    compactStageTab === "whatsapp"
                       ? "bg-[#075E54] text-white"
                       : "text-[#475467] hover:text-[#101828]"
                   }`}
@@ -868,10 +1109,9 @@ export function InteractiveDemoExperience() {
       <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-3 pb-28 pt-3 sm:px-6 sm:pb-24 sm:pt-4">
         <div
           className={`grid items-center gap-6 transition-all duration-300 ${
-            composition === "split"
-              ? "grid-cols-1 xl:grid-cols-[1fr_346px]"
-              : composition === "phone-focus" && viewport === "desktop"
-              ? "grid-cols-1 lg:grid-cols-[1fr_360px]"
+            (composition === "split" ||
+              (composition === "phone-focus" && viewport === "desktop"))
+              ? "grid-cols-1 xl:grid-cols-[1fr_348px]"
               : "grid-cols-1"
           }`}
         >
@@ -882,7 +1122,7 @@ export function InteractiveDemoExperience() {
               transition={transition}
               className={`min-w-0 transition-all duration-300 ${
                 composition === "phone-focus" && viewport === "desktop"
-                  ? "hidden opacity-75 lg:block lg:scale-[0.985]"
+                  ? "hidden opacity-80 xl:block xl:scale-[0.99]"
                   : composition === "staff-hero" || composition === "owner-hero"
                   ? "mx-auto w-full max-w-[1260px]"
                   : compactStageTab === "whatsapp" && composition === "split"
@@ -901,10 +1141,18 @@ export function InteractiveDemoExperience() {
                 setSection={(next) => {
                   setIsPlaying(false);
                   setStaffSection(next);
-                  if (next === "owner") setChapterId(6);
+                  if (next === "owner") {
+                    setChapterId(6);
+                    setCompactStageTab("staff");
+                  }
                 }}
                 viewport={viewport}
-                selectOrder={setSelectedId}
+                selectOrder={(id) => {
+                  setSelectedId(id);
+                  if (composition === "phone-focus" && viewport === "desktop") {
+                    setCompactStageTab("staff");
+                  }
+                }}
                 quoteAmount={quoteAmount}
                 setQuoteAmount={setQuoteAmount}
                 onOpenCreate={() => {
@@ -912,12 +1160,9 @@ export function InteractiveDemoExperience() {
                   setShowCreate(true);
                 }}
                 onPerformAction={performAction}
+                onToggleWhatsappEnabled={toggleWhatsappEnabled}
                 onToggleProgressNotifications={toggleProgressNotifications}
-                onFocusWhatsApp={() => {
-                  setIsPlaying(false);
-                  setCompactStageTab("whatsapp");
-                  triggerWhatsAppPulse();
-                }}
+                onFocusWhatsApp={focusCustomerPhone}
                 onOpenNativeApp={() => {
                   setIsPlaying(false);
                   setShowNativeApp(true);
@@ -981,26 +1226,7 @@ export function InteractiveDemoExperience() {
           setIsPlaying(false);
           handleNextChapter();
         }}
-        onTogglePlay={() => {
-          setIsPlaying((prev) => {
-            const next = !prev;
-            if (next) {
-              notify("Auto-play started — stepping through the experience.");
-              if (chapterId === 1 && !showCreate) {
-                setShowCreate(true);
-              } else if (chapterId === 1 && showCreate) {
-                createOrderFromDraft();
-              } else if (chapterId < 6) {
-                goToChapter((chapterId + 1) as DemoChapterId);
-              } else {
-                goToChapter(1);
-              }
-            } else {
-              notify("Auto-play paused.");
-            }
-            return next;
-          });
-        }}
+        onTogglePlay={handleTogglePlay}
         onRestart={restartExperience}
         onSelectChapter={(id) => {
           setIsPlaying(false);
@@ -1025,6 +1251,7 @@ export function InteractiveDemoExperience() {
       {showCreate && (
         <WorkOrderIntakeModal
           template={template}
+          defaultDraft={defaultDraft}
           businessName={config.business}
           draft={draft}
           setDraft={setDraft}
@@ -1041,6 +1268,7 @@ export function InteractiveDemoExperience() {
           metrics={metrics}
           onSelectOrder={setSelectedId}
           onPerformAction={performAction}
+          onFocusWhatsApp={focusCustomerPhone}
           onCreate={() => setShowCreate(true)}
           onClose={() => setShowNativeApp(false)}
         />
@@ -1050,7 +1278,6 @@ export function InteractiveDemoExperience() {
         <ConclusionOverlay
           config={config}
           onReplay={restartExperience}
-          onExploreChapter={(ch) => goToChapter(ch)}
           onClose={() => setShowConclusion(false)}
         />
       )}
@@ -1061,7 +1288,7 @@ export function InteractiveDemoExperience() {
           chapterIndex={chapterId}
           totalChapters={DEMO_CHAPTERS.length}
           viewport={viewport}
-          layoutKey={`${chapterId}-${composition}-${staffSection}-${showCreate}-${selected.status}-${selected.quoteState}-${selected.paid}`}
+          layoutKey={`${chapterId}-${composition}-${compactStageTab}-${staffSection}-${showCreate}-${selected.id}-${selected.status}-${selected.quoteState}-${selected.paid}-${isMobileScreen}`}
           onPrev={() => {
             setIsPlaying(false);
             handlePrevChapter();

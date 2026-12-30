@@ -29,17 +29,22 @@ export function AedAnimatedPrice(
   return <AnimatedDirhamPrice {...sharedCurrencyProps} {...props} />;
 }
 
-export function AedInput(
-  props: Omit<DirhamInputProps, "symbolType" | "locale" | "decimalDigits">,
-) {
-  // DirhamInput forwards unknown config props to the native input. Keep the
-  // input-specific adapter free of price-only options such as roundingMode.
+export function AedInput({
+  className,
+  wrapperClassName,
+  ...props
+}: Omit<DirhamInputProps, "symbolType" | "locale" | "decimalDigits">) {
+  // DirhamInput wraps its field in an inline-flex div; wrap in a full-width
+  // host so inputs cleanly fill form columns and use Tevvit's Electric Indigo focus ring.
   return (
-    <DirhamInput
-      symbolType={sharedCurrencyProps.symbolType}
-      locale={sharedCurrencyProps.locale}
-      decimalDigits={sharedCurrencyProps.decimalDigits}
-      {...props}
-    />
+    <span className={`tevvit-aed-input block w-full ${className ?? ""}`}>
+      <DirhamInput
+        symbolType={sharedCurrencyProps.symbolType}
+        locale={sharedCurrencyProps.locale}
+        decimalDigits={sharedCurrencyProps.decimalDigits}
+        wrapperClassName={wrapperClassName}
+        {...props}
+      />
+    </span>
   );
 }

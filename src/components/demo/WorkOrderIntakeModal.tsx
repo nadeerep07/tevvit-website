@@ -30,6 +30,7 @@ export type IntakeDraft = {
 
 interface WorkOrderIntakeModalProps {
   template: IndustryTemplate;
+  defaultDraft: IntakeDraft;
   businessName: string;
   draft: IntakeDraft;
   setDraft: React.Dispatch<React.SetStateAction<IntakeDraft>>;
@@ -39,6 +40,7 @@ interface WorkOrderIntakeModalProps {
 
 export function WorkOrderIntakeModal({
   template,
+  defaultDraft,
   businessName,
   draft,
   setDraft,
@@ -98,7 +100,7 @@ export function WorkOrderIntakeModal({
             </span>
             <button
               type="button"
-              onClick={() => setDraft(template.sampleDraft)}
+              onClick={() => setDraft(defaultDraft)}
               className="shrink-0 font-semibold text-[#4F46E5] hover:underline"
             >
               Reset sample
@@ -125,10 +127,11 @@ export function WorkOrderIntakeModal({
               </label>
 
               <label className="block text-[12px] font-semibold text-[#101828]">
-                WhatsApp / Contact number (fictional)
+                WhatsApp / Contact number
                 <span className="relative mt-1.5 block">
                   <Phone className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-[#667085]" />
                   <input
+                    required
                     value={draft.customerPhone}
                     onChange={(e) =>
                       setDraft((prev) => ({
@@ -136,7 +139,8 @@ export function WorkOrderIntakeModal({
                         customerPhone: e.target.value,
                       }))
                     }
-                    className="block w-full rounded-[8px] border border-[#CBD5E1] bg-[#F8FAFC] py-2 pl-9 pr-3 text-[13px] font-normal text-[#334155] outline-none focus:border-[#4F46E5] focus:bg-white"
+                    placeholder={defaultDraft.customerPhone}
+                    className="block w-full rounded-[8px] border border-[#CBD5E1] bg-white py-2 pl-9 pr-3 text-[13px] font-normal text-[#101828] outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/15"
                   />
                 </span>
               </label>
@@ -213,12 +217,12 @@ export function WorkOrderIntakeModal({
               onValueChange={(value) =>
                 setDraft((prev) => ({ ...prev, amount: value ?? undefined }))
               }
-              placeholder="Add now or quote later"
-              wrapperClassName="mt-1.5 w-full rounded-[8px] border border-[#CBD5E1] bg-white px-3 py-2 text-[13px] font-normal focus-within:border-[#4F46E5]"
-              inputClassName="w-full text-[13px] outline-none"
+              placeholder="Leave blank to quote later"
+              className="mt-1.5"
+              inputClassName="w-full text-[13px] font-normal text-[#101828] outline-none"
             />
             <span className="mt-1 block text-[10.5px] font-normal text-[#667085]">
-              Leave blank to send a quotation later from Staff Web.
+              Leave blank to keep the estimate pending until you send a quotation from Staff Web.
             </span>
           </label>
 

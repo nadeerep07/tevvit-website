@@ -99,9 +99,22 @@ export function PresentationControlDock({
             <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#4F46E5]">
               Interactive Chapters
             </span>
-            <span className="font-mono text-[10px] text-[#667085]">
-              0{chapterId} / 0{DEMO_CHAPTERS.length}
-            </span>
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  onRestart();
+                  setChaptersOpen(false);
+                }}
+                className="inline-flex items-center gap-1 rounded-full border border-[#E2E8F0] px-2 py-0.5 text-[10px] font-semibold text-[#475467] hover:border-[#4F46E5] hover:text-[#4F46E5]"
+              >
+                <RotateCcw className="h-2.5 w-2.5" />
+                <span>Restart</span>
+              </button>
+              <span className="font-mono text-[10px] text-[#667085]">
+                0{chapterId} / 0{DEMO_CHAPTERS.length}
+              </span>
+            </div>
           </div>
           <div className="space-y-0.5">
             {DEMO_CHAPTERS.map((ch) => {

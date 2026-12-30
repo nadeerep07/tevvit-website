@@ -27,15 +27,16 @@ export function setDemoConfig(config: DemoConfig) {
 }
 
 export function getDemoConfig(): DemoConfig | null {
-  if (activeConfig) {
-    return activeConfig;
-  }
   if (typeof window !== "undefined") {
     try {
       const raw = window.sessionStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as Partial<DemoConfig>;
-        if (parsed && typeof parsed.business === "string" && typeof parsed.industry === "string") {
+        if (
+          parsed &&
+          typeof parsed.business === "string" &&
+          typeof parsed.industry === "string"
+        ) {
           activeConfig = {
             name: typeof parsed.name === "string" ? parsed.name : "Demo visitor",
             email: typeof parsed.email === "string" ? parsed.email : "",
@@ -47,8 +48,8 @@ export function getDemoConfig(): DemoConfig | null {
         }
       }
     } catch {
-      // Ignore malformed storage data.
+      // Ignore malformed storage data and fall back to in-memory config.
     }
   }
-  return null;
+  return activeConfig;
 }

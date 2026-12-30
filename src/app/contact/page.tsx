@@ -40,9 +40,9 @@ export default function ContactPage() {
                 conversation<span className="text-[#4F46E5]">.</span>
               </h1>
               <p className="mt-5 max-w-md text-[16.5px] leading-[1.7] text-[#475467]">
-                Whether you want to learn more about our upcoming Service
-                Operations Platform, explore partnerships, or ask a general
-                question, our team is ready to listen.
+                Whether you want a personalized walkthrough of the Tevvit
+                Service Operations Platform, help onboarding your team, or
+                answers to a general question, we are ready to help.
               </p>
             </Reveal>
 
@@ -60,8 +60,8 @@ export default function ContactPage() {
                   <ArrowUpRight className="h-4 w-4 text-[#667085] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
                 <p className="mt-2 text-[13.5px] text-[#667085]">
-                  For product enquiries, early updates, and official company
-                  correspondence.
+                  For product enquiries, demo requests, onboarding, and official
+                  company correspondence.
                 </p>
               </div>
 

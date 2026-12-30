@@ -45,8 +45,8 @@ export function FinalCtaSection() {
                 Let&apos;s make better happen.
               </h2>
               <p className="mt-5 max-w-xl text-[18px] leading-[1.6] text-white/85">
-                Discover what we&apos;re building and be part of what&apos;s
-                next.
+                Experience the Tevvit Service Operations Platform in your
+                browser or talk with our team to get started.
               </p>
             </Reveal>
           </div>

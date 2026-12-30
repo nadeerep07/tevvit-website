@@ -15,7 +15,7 @@
 
 ## Flagship Product: Tevvit Service Operations Platform
 
-Status: In active development (curated interactive browser demo available now at https://tevvit.com/demo/).
+Status: Live and available (curated interactive browser demo available at https://tevvit.com/demo/; request a personalized walkthrough at https://tevvit.com/contact/?enquiry=product).
 
 Tevvit Service Operations Platform helps service and repair businesses update a job once and automatically keep customers informed — from intake through completion.
 

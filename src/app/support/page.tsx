@@ -31,7 +31,7 @@ const SUPPORT_CHANNELS = [
     icon: LifeBuoy,
     title: "Product support",
     description:
-      "Questions regarding Tevvit platforms, upcoming product capabilities, workflow guidance, or technical troubleshooting.",
+      "Questions regarding Tevvit Workspace, Business Overview, workflow guidance, or technical troubleshooting.",
     actionLabel: "Request product support",
     href: "/contact?enquiry=support",
   },
@@ -59,16 +59,16 @@ const FUTURE_DOCS = [
   {
     icon: BookOpen,
     title: "Platform Guides",
-    status: "Upcoming",
+    status: "In Preparation",
     summary:
       "Structured walkthroughs for service operations, work order lifecycles, customer workflows, and team coordination.",
   },
   {
     icon: FileCode2,
     title: "Release Notes & Architecture",
-    status: "Upcoming",
+    status: "In Preparation",
     summary:
-      "Transparent product changelogs, capability updates, and system reliability notes published as products ship.",
+      "Transparent product changelogs, capability updates, and system reliability notes for Tevvit customers.",
   },
 ];
 
@@ -83,9 +83,8 @@ export default function SupportPage() {
             How can we help<span className="text-[#4F46E5]">?</span>
           </h1>
           <p className="mt-5 max-w-2xl text-[17px] leading-[1.65] text-[#475467]">
-            Reach our team directly for product support, general enquiries, and
-            account assistance while we prepare our full self-service
-            documentation ahead of platform release.
+            Reach our team directly for product support, onboarding assistance,
+            general enquiries, and account help.
           </p>
         </Reveal>
 
@@ -192,7 +191,7 @@ export default function SupportPage() {
               theme="light"
             />
             <h2 className="mt-5 text-[28px] font-bold tracking-[-0.03em] text-[#101828]">
-              Structured knowledge base coming alongside product releases.
+              Self-service knowledge base &amp; onboarding resources.
             </h2>
           </Reveal>
 

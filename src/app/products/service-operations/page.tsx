@@ -152,7 +152,7 @@ export default function ServiceOperationsPage() {
                 theme="dark"
               />
               <span className="border border-[#818CF8]/40 bg-[#4F46E5]/25 px-3 py-1 font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#E0E7FF]">
-                Coming Soon · In Development
+                Live Platform · Available Now
               </span>
             </div>
 
@@ -181,7 +181,7 @@ export default function ServiceOperationsPage() {
                 variant="secondary-dark"
                 size="lg"
               >
-                Request early information
+                Request a personalized demo
               </ArchitecturalButton>
               <ArchitecturalButton
                 href="#capabilities"
@@ -263,21 +263,20 @@ export default function ServiceOperationsPage() {
             })}
           </div>
 
-          {/* Honest Coming Soon Notice */}
+          {/* Live Platform Availability CTA */}
           <Reveal className="mt-16 border border-[#4F46E5]/25 bg-white p-8 sm:p-10">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
               <div className="max-w-2xl">
                 <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#4F46E5]">
-                  DEVELOPMENT STATUS · COMING SOON
+                  LIVE PLATFORM · AVAILABLE NOW
                 </p>
                 <h3 className="mt-2 text-[24px] font-bold tracking-[-0.025em] text-[#101828]">
-                  Interested in learning more about the Service Operations
-                  Platform?
+                  Ready to run your service operations on Tevvit?
                 </h3>
                 <p className="mt-2 text-[15px] leading-[1.65] text-[#475467]">
-                  The platform is currently in active development. Reach out to
-                  see how one-click status updates can reduce customer calls and
-                  manual follow-up.
+                  The Service Operations Platform is live for repair and service
+                  businesses. Try the interactive demo or reach out to schedule
+                  a personalized walkthrough for your team.
                 </p>
               </div>
 
@@ -287,7 +286,7 @@ export default function ServiceOperationsPage() {
                   variant="primary"
                   size="lg"
                 >
-                  Request information
+                  Request a walkthrough
                 </ArchitecturalButton>
               </div>
             </div>

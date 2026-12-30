@@ -16,7 +16,7 @@ Tevvit is a product-focused technology company building thoughtful software, Saa
 ## Flagship Product: Tevvit Service Operations Platform
 
 - **URL:** https://tevvit.com/products/service-operations/
-- **Development Status:** In active development (curated interactive preview available at https://tevvit.com/demo/).
+- **Availability:** Live and available for service and repair businesses (curated interactive browser demo available at https://tevvit.com/demo/).
 - **Primary Value Proposition:** Update a service job once and automatically keep the customer informed — reducing manual status calls, accelerating quotation approvals, and giving business owners real-time operational visibility.
 
 ### Key Capabilities

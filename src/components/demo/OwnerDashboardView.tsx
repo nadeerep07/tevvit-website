@@ -72,17 +72,21 @@ export function OwnerDashboardView({
     ...template.weeklyBaseline,
     {
       day: "Today",
-      revenue: Math.max(900, metrics.revenue + 1150),
-      completed: metrics.completed + metrics.readyForCollection + 2,
+      revenue: metrics.revenue,
+      completed: metrics.completed,
       isToday: true,
     },
   ];
   const maxRev = Math.max(1, ...chartDays.map((d) => d.revenue));
 
+  const settledOrActiveApproved = orders.filter(
+    (o) => o.paid || o.quoteState === "APPROVED"
+  );
   const collectionRate =
-    metrics.total > 0
+    settledOrActiveApproved.length > 0
       ? Math.round(
-          ((orders.filter((o) => o.paid).length + 12) / (metrics.total + 12)) *
+          ((orders.filter((o) => o.paid).length + 12) /
+            (settledOrActiveApproved.length + 12)) *
             100
         )
       : 92;
@@ -98,7 +102,7 @@ export function OwnerDashboardView({
               Owner Business Overview
             </span>
             <span className="text-[11px] font-medium text-[#464555]">
-              Live Operational Snapshot
+              business.tevvit.com · Live Snapshot
             </span>
           </div>
           <h2 className="mt-1.5 text-[18px] font-bold tracking-[-0.025em] text-[#101828]">
@@ -170,9 +174,9 @@ export function OwnerDashboardView({
           iconTone="bg-[#D1FAE5] text-[#006C4A]"
         />
         <OwnerKpiCard
-          label="Collection Rate"
-          value={`${collectionRate}%`}
-          delta={<><AedPrice amount={metrics.outstanding} /> <span>due</span></>}
+          label="Still to Be Paid"
+          value={<AedAnimatedPrice amount={metrics.outstanding} />}
+          delta={`${collectionRate}% collected`}
           icon={Wallet}
           iconTone="bg-[#FCE7F3] text-[#9D174D]"
         />
@@ -211,15 +215,22 @@ export function OwnerDashboardView({
 
           <div className="mt-5 grid h-40 grid-cols-7 items-end gap-2 border-b border-[#E2E8F0] pb-2 pt-4 sm:gap-3">
             {chartDays.map((bar) => {
-              const pct = Math.max(22, Math.round((bar.revenue / maxRev) * 100));
+              const pct =
+                bar.revenue === 0
+                  ? 12
+                  : Math.max(20, Math.round((bar.revenue / maxRev) * 100));
               const isToday = "isToday" in bar && bar.isToday;
+              const compactLabel =
+                bar.revenue >= 1000
+                  ? `${(bar.revenue / 1000).toFixed(1)}k`
+                  : `${Math.round(bar.revenue)}`;
               return (
                 <div
                   key={bar.day}
                   className="flex h-full flex-col items-center justify-end gap-1.5"
                 >
                   <span className="hidden font-mono text-[9.5px] font-medium text-[#667085] sm:inline">
-                    {(bar.revenue / 1000).toFixed(1)}k
+                    {compactLabel}
                   </span>
                   <div className="flex w-full flex-1 items-end justify-center">
                     <div
@@ -393,7 +404,7 @@ export function OwnerDashboardView({
             </span>
           </div>
           <div className="mt-3.5 space-y-2">
-            {orders.slice(0, 4).map((order) => {
+            {orders.slice(0, 6).map((order) => {
               const statusMeta = getStatusMeta(order.status);
               return (
                 <button
@@ -411,7 +422,7 @@ export function OwnerDashboardView({
                         {order.item}
                       </p>
                       <p className="truncate text-[10.5px] text-[#667085]">
-                        {order.id} · {order.customer}
+                        {order.id} · {order.customer} · {order.customerPhone}
                       </p>
                     </div>
                   </div>
@@ -422,7 +433,13 @@ export function OwnerDashboardView({
                       {statusMeta.label}
                     </span>
                     <span className="font-mono text-[11.5px] font-semibold tabular-nums text-[#101828]">
-                      <AedPrice amount={order.amount} />
+                      {order.amount > 0 ? (
+                        <AedPrice amount={order.amount} />
+                      ) : (
+                        <span className="text-[10.5px] font-normal text-[#667085]">
+                          Pending
+                        </span>
+                      )}
                     </span>
                   </div>
                 </button>

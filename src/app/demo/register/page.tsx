@@ -3,7 +3,7 @@ import { DemoRegistrationForm } from "@/components/demo/DemoRegistrationForm";
 
 export const metadata: Metadata = {
   title: "Configure Your Demo",
-  description: "Tell Tevvit about your business and request early access to a personalized product demo.",
+  description: "Configure a personalized Tevvit Service Operations workspace and launch the interactive demo in your browser.",
   robots: { index: false, follow: true },
 };
 

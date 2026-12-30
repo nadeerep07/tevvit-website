@@ -24,6 +24,34 @@
   --tevvit-periwinkle: #818cf8;
   --tevvit-midnight: #101828;
   --tevvit-offwhite: #f8fafc;
+  --dirham-input-border: #cbd5e1;
+  --dirham-input-focus: #4f46e5;
+  --dirham-input-error: #dc2626;
+  --dirham-input-bg: #ffffff;
+}
+
+.tevvit-aed-input > div {
+  display: flex !important;
+  width: 100%;
+}
+
+.tevvit-aed-input .dirham-input-wrapper {
+  width: 100%;
+  background-color: #ffffff;
+  border-color: #cbd5e1 !important;
+  border-radius: 8px !important;
+  padding: 0.45rem 0.75rem !important;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.tevvit-aed-input .dirham-input-wrapper:focus-within {
+  border-color: #4f46e5 !important;
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.16) !important;
+}
+
+.tevvit-aed-input .dirham-input-wrapper[data-invalid="true"] {
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.14) !important;
 }
 
 html {
