@@ -1,321 +1,176 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { Check, CheckCheck, Phone, ShieldCheck, Sparkles } from "lucide-react";
+import { Check, CheckCheck } from "lucide-react";
 import type { DemoConfig } from "@/lib/demoSession";
 import type { DemoOrder } from "@/lib/demoTemplates";
-import { getInitials } from "./demoTypes";
 import { formatAed } from "@/lib/currency";
-import { Pixel8Frame } from "./Pixel8Frame";
+import { getInitials } from "./demoTypes";
+import { DemoPhone, PHONE_SHADOW } from "./demoUi";
 
 interface CustomerWhatsAppPanelProps {
   config: DemoConfig;
   itemTerm: string;
-  orders: DemoOrder[];
   order: DemoOrder;
-  onSelectOrder: (id: string) => void;
   onPerformAction: (action: string, targetId?: string) => void;
-  highlighted?: boolean;
+  /** True for a moment after a new message. */
   pulse?: boolean;
 }
 
+/** The customer's side of the open order. No real message is ever sent. */
 export function CustomerWhatsAppPanel({
   config,
   itemTerm,
-  orders,
   order,
-  onSelectOrder,
   onPerformAction,
-  highlighted = false,
   pulse = false,
 }: CustomerWhatsAppPanelProps) {
   const firstName = order.customer.split(" ")[0] || "Customer";
-  const chatScrollRef = useRef<HTMLDivElement>(null);
-  const activeChipRef = useRef<HTMLButtonElement>(null);
+  const chatRef = useRef<HTMLDivElement>(null);
+  const [day, time = "09:15"] = order.createdAt.split(", ");
+  const ready = order.status === "READY" || order.status === "COMPLETED";
+  const newest = order.changed ? "Just now" : "Earlier";
+  // Keeps "AED" and the number on one line
+  const price = formatAed(order.amount).replace(/\s/g, "\u00a0");
 
-  const createdParts = order.createdAt.split(", ");
-  const dateLabel = createdParts[0] || "Today";
-  const timeLabel = createdParts[1] ?? "09:15";
-  const hasQuoteHistory =
-    order.quoteState === "SENT" ||
-    order.quoteState === "APPROVED" ||
-    order.quoteState === "DECLINED";
-
-  // Keep newest incoming/outgoing WhatsApp message & Approve/Decline buttons in view
+  // Keep the newest message, and the buttons to answer it, in view
   useEffect(() => {
-    const el = chatScrollRef.current;
-    if (!el) return;
-    const raf = window.requestAnimationFrame(() => {
-      el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
-    });
-    return () => window.cancelAnimationFrame(raf);
-  }, [
-    order.id,
-    order.status,
-    order.quoteState,
-    order.quoteVersion,
-    order.paid,
-    order.whatsappEnabled,
-    order.progressUpdatesEnabled,
-  ]);
-
-  // Keep active conversation chip visible when switching to older/newer orders
-  useEffect(() => {
-    activeChipRef.current?.scrollIntoView({
-      behavior: "smooth",
-      inline: "nearest",
-      block: "nearest",
-    });
-  }, [order.id]);
+    const chat = chatRef.current;
+    if (!chat) return;
+    const frame = window.requestAnimationFrame(() =>
+      chat.scrollTo({ top: chat.scrollHeight, behavior: "smooth" })
+    );
+    return () => window.cancelAnimationFrame(frame);
+  }, [order.id, order.status, order.quoteState, order.paid]);
 
   return (
-    <div
-      data-coach="whatsapp-phone"
-      className="flex flex-col items-center transition-all duration-300"
+    <DemoPhone
+      caption={
+        <>
+          {firstName}&apos;s phone
+          {pulse && (
+            <span className="rounded-full bg-[#4F46E5] px-2 text-[11px] text-white">
+              New message
+            </span>
+          )}
+        </>
+      }
+      width={268}
+      statusBar="#075E54"
+      homeBar="#F0F2F5"
+      className={`transition-shadow duration-500 ${
+        pulse ? "shadow-[0_0_55px_-6px_rgba(79,70,229,0.55)]" : PHONE_SHADOW
+      }`}
     >
-      {/* Minimal Floating Conversation Switcher (shows all orders, scrollable) */}
-      <div className="mb-3 flex w-full max-w-[336px] items-center justify-between gap-2 px-1">
-        <div
-          role="tablist"
-          aria-label="Customer phone conversations"
-          className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          {orders.map((item) => {
-            const active = item.id === order.id;
-            return (
-              <button
-                key={item.id}
-                ref={active ? activeChipRef : null}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => onSelectOrder(item.id)}
-                title={`${item.customer} (${item.customerPhone}) — ${item.id}`}
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[10.5px] font-medium transition-colors ${
-                  active
-                    ? "bg-[#101828] text-white shadow-xs"
-                    : "border border-[#E2E8F0] bg-white text-[#475467] hover:border-[#101828] hover:text-[#101828]"
-                }`}
-              >
-                <span>{item.customer.split(" ")[0]}</span>
-                {item.quoteState === "SENT" && (
-                  <span
-                    aria-label="Quotation awaiting approval"
-                    className="h-1.5 w-1.5 rounded-full bg-amber-400"
-                  />
-                )}
-              </button>
-            );
-          })}
-        </div>
-
+      <div className="flex shrink-0 items-center gap-2.5 bg-[#075E54] px-3 pb-2.5 pt-1.5 text-white">
         <span
-          className={`shrink-0 rounded-full px-2 py-0.5 font-mono text-[9.5px] font-semibold transition-colors ${
-            pulse
-              ? "bg-[#4F46E5] text-white"
-              : "border border-[#E2E8F0] bg-white text-[#475467]"
-          }`}
+          aria-hidden="true"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/20 text-[12px] font-bold"
         >
-          {pulse ? "New update" : order.id}
+          {getInitials(config.business)}
         </span>
+        <div className="min-w-0">
+          <p className="truncate text-[13.5px] font-semibold leading-tight">
+            {config.business}
+          </p>
+          <p className="text-[11px] text-white/85">WhatsApp preview</p>
+        </div>
       </div>
 
-      {/* Bare Pixel 8 Hardware Frame with subtle ambient highlight on arrival */}
       <div
-        className={`w-full max-w-[336px] rounded-[48px] transition-shadow duration-500 ${
-          pulse || highlighted
-            ? "shadow-[0_0_55px_-10px_rgba(129,140,248,0.45)]"
-            : ""
-        }`}
+        ref={chatRef}
+        className="min-h-0 flex-1 space-y-2 overflow-y-auto bg-[#ECE5DD] p-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        <Pixel8Frame
-          statusBarBg="#075E54"
-          statusBarText="light"
-          gestureBarBg="#F0F2F5"
-          maxWidthClass="max-w-[336px]"
-          screenHeightClass="h-[560px]"
-        >
-          {/* WhatsApp Top Bar */}
-          <div className="flex shrink-0 items-center justify-between gap-2 bg-[#075E54] px-3.5 pb-2.5 pt-1 text-white">
-            <div className="flex min-w-0 items-center gap-2.5">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/20 text-[11px] font-bold text-white">
-                {getInitials(config.business)}
-              </span>
-              <div className="min-w-0">
-                <p className="flex items-center gap-1 truncate text-[12.5px] font-semibold leading-tight">
-                  <span className="truncate">{config.business}</span>
-                  <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#34D399]" />
-                </p>
-                <p className="truncate text-[10px] text-white/80">
-                  Official Business Account · Simulated
-                </p>
-              </div>
-            </div>
-          </div>
+        <p className="text-center text-[10.5px] text-[#475467]">
+          <span className="rounded-full bg-white/85 px-2.5 py-0.5">{day}</span>
+        </p>
 
-          {/* Synced Customer Phone Recipient Strip */}
-          <div className="flex shrink-0 items-center justify-between gap-2 border-b border-black/8 bg-[#E4DDD4] px-3 py-1.5 text-[10px] text-[#334155]">
-            <span className="flex min-w-0 items-center gap-1.5 font-medium">
-              <Phone className="h-3 w-3 shrink-0 text-[#075E54]" />
-              <span className="truncate font-semibold text-[#101828]">
-                {order.customer}
-              </span>
-            </span>
-            <span className="shrink-0 font-mono text-[10px] font-medium text-[#475467]">
-              {order.customerPhone}
-            </span>
-          </div>
+        <Bubble
+          time={time}
+          text={`Hello ${firstName}, we received your ${itemTerm} at ${config.business}.\n\nOrder: ${order.id}\nItem: ${order.item}\nProblem: ${order.issue}\n\nWe will message you here.`}
+        />
 
-          {/* Chat Thread (Auto-scrolls to newest message) */}
-          <div
-            ref={chatScrollRef}
-            className="min-h-0 flex-1 space-y-2.5 overflow-y-auto bg-[#ECE5DD] p-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        {order.quoteState !== "NONE" && (
+          <Bubble
+            time={order.quoteState === "SENT" ? newest : "Earlier"}
+            badge="Your estimate"
+            answer={
+              order.quoteState === "APPROVED"
+                ? "Approved"
+                : order.quoteState === "DECLINED"
+                  ? "Declined"
+                  : undefined
+            }
+            text={`The price for ${order.item} is ${price}.${
+              order.quoteState === "SENT" ? "\n\nDo you want us to start?" : ""
+            }`}
           >
-            <div className="flex justify-center">
-              <span className="rounded-full bg-white/85 px-2.5 py-0.5 text-[10px] font-medium text-[#475467] shadow-2xs">
-                {dateLabel} · {order.id}
-              </span>
-            </div>
-
-            {!order.whatsappEnabled ? (
-              <div className="rounded-[10px] border border-[#CBD5E1] bg-white/95 p-3.5 text-center text-[11.5px] leading-relaxed text-[#475467]">
-                <p className="font-semibold text-[#101828]">
-                  WhatsApp notifications paused
-                </p>
-                <p className="mt-1">
-                  Automated WhatsApp alerts are turned off for{" "}
-                  <span className="font-mono">{order.customerPhone}</span>. You
-                  can re-enable WhatsApp updates or record in-shop approval
-                  directly inside Staff Web.
-                </p>
+            {order.quoteState === "SENT" && (
+              <div className="mt-2 flex gap-2">
+                <button
+                  type="button"
+                  data-coach="whatsapp-approve-btn"
+                  onClick={() => onPerformAction("approve", order.id)}
+                  className="flex min-h-[36px] flex-1 items-center justify-center gap-1 rounded-[8px] bg-[#4F46E5] text-[12px] font-semibold text-white transition-colors hover:bg-[#4338CA]"
+                >
+                  <Check className="h-3.5 w-3.5" />
+                  Approve
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onPerformAction("decline", order.id)}
+                  className="min-h-[36px] flex-1 rounded-[8px] border border-[#CBD5E1] bg-white text-[12px] font-semibold text-[#101828] transition-colors hover:bg-[#F8FAFC]"
+                >
+                  Decline
+                </button>
               </div>
-            ) : (
-              <>
-                {/* 1. Registration Confirmation */}
-                <Bubble
-                  time={timeLabel}
-                  text={`Hello ${firstName}, your ${itemTerm} has been registered with ${config.business}.\n\nRef: ${order.id}\nItem: ${order.item}\nIssue: ${order.issue}\nTrack status: web.tevvit.com/t/${order.id.toLowerCase()}`}
-                />
-
-                {/* 2. Quotation Request (Persisted in chat history after reply) */}
-                {hasQuoteHistory && (
-                  <Bubble
-                    time={order.quoteState === "SENT" ? "Now" : "Earlier"}
-                    highlight={order.quoteState === "SENT"}
-                    badge={
-                      order.quoteVersion > 1
-                        ? `Revised Quote v${order.quoteVersion}`
-                        : "Quotation Ready"
-                    }
-                    statusPill={
-                      order.quoteState === "APPROVED"
-                        ? { label: "Approved", tone: "approved" }
-                        : order.quoteState === "DECLINED"
-                        ? { label: "Declined", tone: "declined" }
-                        : undefined
-                    }
-                    text={`Your service estimate for ${order.item} is ready:\n\nEstimated Total: ${formatAed(order.amount)}\n\n${
-                      order.quoteState === "SENT"
-                        ? "Tap below to approve so our team can begin immediately."
-                        : "Thank you for responding to this estimate."
-                    }`}
-                    actions={
-                      order.quoteState === "SENT" ? (
-                        <div className="mt-2.5 flex gap-2">
-                          <button
-                            type="button"
-                            data-coach="whatsapp-approve-btn"
-                            onClick={() => onPerformAction("approve", order.id)}
-                            className="flex flex-1 items-center justify-center gap-1.5 rounded-[8px] bg-[#4F46E5] px-3 py-2 text-[11.5px] font-semibold text-white shadow-xs transition-colors hover:bg-[#4338CA]"
-                          >
-                            <Check className="h-3.5 w-3.5" />
-                            <span>Approve</span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => onPerformAction("decline", order.id)}
-                            className="flex-1 rounded-[8px] border border-[#CBD5E1] bg-white px-3 py-2 text-[11.5px] font-semibold text-[#101828] transition-colors hover:bg-[#F8FAFC]"
-                          >
-                            Decline
-                          </button>
-                        </div>
-                      ) : undefined
-                    }
-                  />
-                )}
-
-                {/* 3a. Declined Response */}
-                {order.quoteState === "DECLINED" && (
-                  <>
-                    <Bubble
-                      outgoing
-                      time="Now"
-                      text="Declined — could you review and share a revised estimate?"
-                    />
-                    <Bubble
-                      time="Now"
-                      text={`Thank you ${firstName}. Our service team has been notified and will share an updated option shortly.`}
-                    />
-                  </>
-                )}
-
-                {/* 3b. Approved Response + Progress Update */}
-                {order.quoteState === "APPROVED" && (
-                  <>
-                    <Bubble
-                      outgoing
-                      time="Just now"
-                      text={`Approved — please proceed with ${order.item} (${formatAed(order.amount)}).`}
-                    />
-                    {order.progressUpdatesEnabled ? (
-                      <Bubble
-                        time="Just now"
-                        text={`Thank you! ${order.technician} has started working on your ${order.item}. We will message you as soon as it is ready.`}
-                      />
-                    ) : (
-                      <div className="rounded-[8px] bg-white/75 px-2.5 py-1.5 text-center text-[10px] text-[#667085]">
-                        Progress notifications paused per order preference
-                      </div>
-                    )}
-                  </>
-                )}
-
-                {/* 4. Ready for Collection */}
-                {(order.status === "READY" || order.status === "COMPLETED") && (
-                  <Bubble
-                    time="Now"
-                    badge="Ready for Collection"
-                    text={`Good news ${firstName}! Your ${order.item} (${order.id}) has passed quality checks and is ready for pickup at ${config.business}.\n\n${
-                      order.paid
-                        ? `Amount paid: ${formatAed(order.amount)}`
-                        : `Balance due: ${formatAed(order.amount)}`
-                    }`}
-                  />
-                )}
-
-                {/* 5. Completed Handover Receipt */}
-                {order.status === "COMPLETED" && (
-                  <Bubble
-                    time="Now"
-                    badge="Handover Receipt"
-                    text={`Payment of ${formatAed(order.amount)} received and handover completed for ${order.id}. Thank you for choosing ${config.business}!`}
-                  />
-                )}
-              </>
             )}
-          </div>
+          </Bubble>
+        )}
 
-          {/* Simulated Footer Bar */}
-          <div className="flex shrink-0 items-center justify-between border-t border-black/10 bg-[#F0F2F5] px-3.5 py-2 text-[10px] text-[#475467]">
-            <span className="flex items-center gap-1">
-              <Sparkles className="h-3 w-3 text-[#4F46E5]" />
-              <span>Simulated preview</span>
-            </span>
-            <span>No real messages sent</span>
-          </div>
-        </Pixel8Frame>
+        {order.quoteState === "DECLINED" && (
+          <>
+            <Bubble outgoing time={newest} text="Decline" />
+            <Bubble
+              time={newest}
+              text={`Thank you, ${firstName}. We told the team. They will contact you.`}
+            />
+          </>
+        )}
+
+        {order.quoteState === "APPROVED" && order.approvedVia !== "shop" && (
+          <>
+            <Bubble outgoing time={newest} text="Approve" />
+            <Bubble
+              time={newest}
+              text={`Thank you, ${firstName}. We are starting the work and will message you when it is ready.`}
+            />
+          </>
+        )}
+
+        {ready && (
+          <Bubble
+            time={newest}
+            badge="Ready for pickup"
+            text={`Good news, ${firstName}! Your ${order.item} is ready for pickup at ${config.business}.${
+              order.paid ? "" : `\n\nTo pay: ${price}`
+            }`}
+          />
+        )}
+
+        {order.status === "COMPLETED" && (
+          <Bubble
+            time={newest}
+            badge="Receipt"
+            text={`We received ${price} for order ${order.id}. Thank you for choosing ${config.business}!`}
+          />
+        )}
       </div>
-    </div>
+
+      <p className="shrink-0 border-t border-black/10 bg-[#F0F2F5] px-3 pt-2 text-center text-[10.5px] text-[#475467]">
+        Sample chat. No real message is sent.
+      </p>
+    </DemoPhone>
   );
 }
 
@@ -324,55 +179,48 @@ function Bubble({
   time,
   outgoing = false,
   badge,
-  statusPill,
-  highlight = false,
-  actions,
+  answer,
+  children,
 }: {
   text: string;
   time: string;
   outgoing?: boolean;
   badge?: string;
-  statusPill?: { label: string; tone: "approved" | "declined" };
-  highlight?: boolean;
-  actions?: React.ReactNode;
+  answer?: "Approved" | "Declined";
+  children?: React.ReactNode;
 }) {
   return (
     <div className={`flex ${outgoing ? "justify-end" : "justify-start"}`}>
       <div
-        className={`max-w-[90%] rounded-[12px] px-3 py-2 text-[11.5px] leading-[1.48] shadow-xs ${
-          outgoing
-            ? "rounded-tr-[2px] bg-[#DCF8C6] text-[#101828]"
-            : highlight
-            ? "rounded-tl-[2px] border border-[#4F46E5]/35 bg-white text-[#101828]"
-            : "rounded-tl-[2px] bg-white text-[#101828]"
+        data-coach={outgoing ? undefined : "whatsapp-message"}
+        className={`max-w-[93%] rounded-[12px] px-2.5 py-2 text-[12.5px] leading-[1.42] text-[#101828] shadow-xs [overflow-wrap:anywhere] ${
+          outgoing ? "rounded-tr-[2px] bg-[#DCF8C6]" : "rounded-tl-[2px] bg-white"
         }`}
       >
-        {(badge || statusPill) && (
-          <div className="mb-1 flex flex-wrap items-center gap-1.5">
-            {badge && (
-              <p className="inline-block rounded bg-[#EEF2FF] px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-[#4F46E5]">
-                {badge}
-              </p>
-            )}
-            {statusPill && (
+        {badge && (
+          <p className="mb-1 flex flex-wrap gap-1.5 text-[11px] font-semibold">
+            <span className="rounded bg-[#EEF2FF] px-1.5 text-[#4338CA]">
+              {badge}
+            </span>
+            {answer && (
               <span
-                className={`inline-block rounded px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-wider ${
-                  statusPill.tone === "approved"
+                className={`rounded px-1.5 ${
+                  answer === "Approved"
                     ? "bg-[#ECFDF3] text-[#067647]"
                     : "bg-[#FEF2F2] text-[#991B1B]"
                 }`}
               >
-                {statusPill.label}
+                {answer}
               </span>
             )}
-          </div>
+          </p>
         )}
         <p className="whitespace-pre-line">{text}</p>
-        {actions}
-        <div className="mt-1 flex items-center justify-end gap-1 text-[9.5px] text-[#667085]">
-          <span>{time}</span>
+        {children}
+        <p className="mt-0.5 flex items-center justify-end gap-1 text-[10px] text-[#667085]">
+          {time}
           {outgoing && <CheckCheck className="h-3 w-3 text-[#0284C7]" />}
-        </div>
+        </p>
       </div>
     </div>
   );

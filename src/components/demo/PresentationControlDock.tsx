@@ -6,7 +6,6 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronUp,
-  Layers,
   Maximize2,
   Minimize2,
   Monitor,
@@ -29,6 +28,7 @@ interface PresentationControlDockProps {
   guideEnabled: boolean;
   isPlaying: boolean;
   isFullscreen: boolean;
+  canGoBack: boolean;
   onPrev: () => void;
   onNext: () => void;
   onTogglePlay: () => void;
@@ -37,7 +37,6 @@ interface PresentationControlDockProps {
   onChangeViewport: (v: DeviceViewport) => void;
   onToggleGuide: () => void;
   onToggleFullscreen: () => void;
-  onOpenNativeApp: () => void;
 }
 
 export function PresentationControlDock({
@@ -46,6 +45,7 @@ export function PresentationControlDock({
   guideEnabled,
   isPlaying,
   isFullscreen,
+  canGoBack,
   onPrev,
   onNext,
   onTogglePlay,
@@ -54,7 +54,6 @@ export function PresentationControlDock({
   onChangeViewport,
   onToggleGuide,
   onToggleFullscreen,
-  onOpenNativeApp,
 }: PresentationControlDockProps) {
   const [chaptersOpen, setChaptersOpen] = useState(false);
   const popoverRef = useRef<HTMLDivElement>(null);
@@ -177,8 +176,8 @@ export function PresentationControlDock({
         {/* Group 1: Playback & Step Controls */}
         <div className="flex items-center gap-0.5">
           <DockIconButton
-            label="Previous chapter"
-            disabled={chapterId <= 1}
+            label="Back"
+            disabled={!canGoBack}
             onClick={onPrev}
           >
             <ChevronLeft className="h-4 w-4" />
@@ -209,7 +208,7 @@ export function PresentationControlDock({
           </button>
 
           <DockIconButton
-            label={chapterId >= 6 ? "Finish presentation" : "Next chapter"}
+            label={chapterId >= 6 ? "Finish" : "Next step"}
             onClick={onNext}
           >
             <ChevronRight className="h-4 w-4" />
@@ -279,28 +278,27 @@ export function PresentationControlDock({
 
         <Divider />
 
-        {/* Group 3: Responsive Staff Web Viewport Controls (Shown on Tablet/Desktop >= md) */}
+        {/* Group 3: Screen Size Controls (Shown on Tablet/Desktop >= md) */}
         <div
-          data-coach="viewport-switcher"
           role="group"
-          aria-label="Resize responsive Staff Web viewport"
+          aria-label="Screen size"
           className="hidden items-center gap-0.5 rounded-full bg-[#F1F5F9] p-0.5 md:flex"
         >
           {(
             [
               {
                 id: "desktop",
-                label: "Staff Web — Desktop view",
+                label: "See it on a computer",
                 icon: Monitor,
               },
               {
                 id: "tablet",
-                label: "Staff Web — Tablet view",
+                label: "See it on a tablet",
                 icon: Tablet,
               },
               {
                 id: "mobile",
-                label: "Staff Web — Mobile browser view",
+                label: "See it on a phone",
                 icon: Smartphone,
               },
             ] as const
@@ -329,13 +327,13 @@ export function PresentationControlDock({
 
         <Divider />
 
-        {/* Group 4: Presentation Utilities (Guide, Native App, Fullscreen) */}
+        {/* Group 4: Presentation Utilities (Guide, Fullscreen) */}
         <div className="flex items-center gap-0.5">
           <button
             type="button"
             onClick={onToggleGuide}
-            title={guideEnabled ? "Hide guided coach marks" : "Show guided coach marks"}
-            aria-label={guideEnabled ? "Hide coach marks" : "Show coach marks"}
+            title={guideEnabled ? "Close the guide" : "Open the guide"}
+            aria-label={guideEnabled ? "Close the guide" : "Open the guide"}
             aria-pressed={guideEnabled}
             className={`inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 text-[11px] font-semibold transition-colors ${
               guideEnabled
@@ -346,14 +344,6 @@ export function PresentationControlDock({
             <Sparkles className="h-3.5 w-3.5" />
             <span className="hidden lg:inline">Guide</span>
           </button>
-
-          <DockIconButton
-            label="Planned Mobile App Preview"
-            onClick={onOpenNativeApp}
-            className="hidden sm:inline-flex"
-          >
-            <Layers className="h-3.5 w-3.5" />
-          </DockIconButton>
 
           <DockIconButton
             label={isFullscreen ? "Exit full screen" : "Full screen mode"}

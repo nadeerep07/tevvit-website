@@ -1,5 +1,4 @@
 import type { DemoIndustry } from "./demoSession";
-import { formatAed } from "./currency";
 
 export type DemoStatus =
   | "NEW"
@@ -10,625 +9,361 @@ export type DemoStatus =
 
 export type DemoQuoteState = "NONE" | "SENT" | "APPROVED" | "DECLINED";
 
+export type DemoPromise = { label: string; late: boolean };
+
 export type DemoOrder = {
   id: string;
   customer: string;
   customerPhone: string;
   category: string;
-  brand: string;
   item: string;
   issue: string;
   technician: string;
   status: DemoStatus;
   quoteState: DemoQuoteState;
-  quoteVersion: number;
+  approvedVia?: "whatsapp" | "shop";
+  /** The estimate. It counts as agreed only after the customer said yes. */
   amount: number;
   paid: boolean;
-  whatsappEnabled: boolean;
-  progressUpdatesEnabled: boolean;
+  /** True once the visitor did something with it. Everything before that is older. */
+  changed?: boolean;
   createdAt: string;
-  updatedAt: string;
-  priority: "Standard" | "Priority";
+  promised: DemoPromise | null;
+  photos?: string[];
 };
 
 export type DemoActivityEvent = {
   id: string;
   orderId: string;
   title: string;
-  detail: string;
   time: string;
-  channel: "staff" | "whatsapp" | "payment" | "system";
+};
+
+export type DemoDraft = {
+  customer: string;
+  customerPhone: string;
+  category: string;
+  item: string;
+  issue: string;
+  promised: DemoPromise | null;
+  /** Addresses of pictures on the visitor's device. */
+  photos?: string[];
 };
 
 export type IndustryTemplate = {
   itemTerm: string;
-  serviceCenterLabel: string;
   categories: string[];
-  technicians: {
-    name: string;
-    role: string;
-    initials: string;
-    completedWeek: number;
-  }[];
-  sampleDraft: {
-    customer: string;
-    customerPhone: string;
-    category: string;
-    brand: string;
-    item: string;
-    issue: string;
-    technician: string;
-    whatsappEnabled: boolean;
-    progressUpdatesEnabled: boolean;
-  };
-  defaultQuoteAmount: number;
-  weeklyBaseline: {
-    day: string;
-    revenue: number;
-    completed: number;
-  }[];
-  seedOrders: DemoOrder[];
-  seedActivities: DemoActivityEvent[];
+  technicians: string[];
+  sampleDraft: DemoDraft;
+  suggestedPrice: number;
+  /** Sample money collected on the six days before today. */
+  previousDays: number[];
 };
 
-const TEMPLATES: Record<DemoIndustry, IndustryTemplate> = {
+type SampleJob = {
+  category: string;
+  item: string;
+  issue: string;
+  technician: string;
+  amount: number;
+};
+
+type IndustrySample = IndustryTemplate & {
+  /** One job per sample order below, in the same order. */
+  jobs: [SampleJob, SampleJob, SampleJob, SampleJob, SampleJob];
+};
+
+const TECHNICIANS = ["Bilal Ahmed", "Sana Kapoor", "Faisal Al Harbi"];
+
+/** Made-up customers. The phone numbers are placeholders, not real lines. */
+const SAMPLE_ORDERS: (Pick<
+  DemoOrder,
+  | "customer"
+  | "customerPhone"
+  | "status"
+  | "quoteState"
+  | "createdAt"
+  | "promised"
+> & { number: number })[] = [
+  {
+    number: 42,
+    customer: "Tariq Al Mansoori",
+    customerPhone: "+971 50 000 0142",
+    status: "NEW",
+    quoteState: "NONE",
+    createdAt: "Today, 09:15",
+    promised: { label: "Due tomorrow", late: false },
+  },
+  {
+    number: 41,
+    customer: "Nadia Al Hashimi",
+    customerPhone: "+971 50 000 0141",
+    status: "QUOTED",
+    quoteState: "SENT",
+    createdAt: "Today, 08:40",
+    promised: { label: "Due tomorrow", late: false },
+  },
+  {
+    number: 40,
+    customer: "Omar Al Suwaidi",
+    customerPhone: "+971 50 000 0140",
+    status: "IN_PROGRESS",
+    quoteState: "APPROVED",
+    createdAt: "3 days ago, 16:20",
+    promised: { label: "1 day late", late: true },
+  },
+  {
+    number: 39,
+    customer: "Maya Thomas",
+    customerPhone: "+971 50 000 0139",
+    status: "READY",
+    quoteState: "APPROVED",
+    createdAt: "Yesterday, 11:05",
+    promised: { label: "Due today", late: false },
+  },
+  {
+    number: 38,
+    customer: "Rami Haddad",
+    customerPhone: "+971 50 000 0138",
+    status: "COMPLETED",
+    quoteState: "APPROVED",
+    createdAt: "2 days ago, 14:10",
+    promised: null,
+  },
+];
+
+const NEXT_ORDER_NUMBER = 43;
+
+const SAMPLES: Record<DemoIndustry, IndustrySample> = {
   "Electronics repair": {
     itemTerm: "device",
-    serviceCenterLabel: "Main Service Center",
     categories: ["Smartphones", "Laptops", "Televisions", "Audio & Tablets"],
-    technicians: [
-      {
-        name: "Bilal Ahmed",
-        role: "Display & Board Specialist",
-        initials: "BA",
-        completedWeek: 14,
-      },
-      {
-        name: "Sana Kapoor",
-        role: "Diagnostics Technician",
-        initials: "SK",
-        completedWeek: 11,
-      },
-      {
-        name: "Faisal Al Harbi",
-        role: "Mobile & Audio Technician",
-        initials: "FH",
-        completedWeek: 9,
-      },
-    ],
+    technicians: TECHNICIANS,
     sampleDraft: {
       customer: "Khalid Al Nuaimi",
-      customerPhone: "+971 50 412 0198",
+      customerPhone: "+971 50 000 0143",
       category: "Smartphones",
-      brand: "Apple",
       item: "iPhone 15 Pro",
-      issue: "Cracked OLED display and touch response intermittent after drop",
-      technician: "Bilal Ahmed",
-      whatsappEnabled: true,
-      progressUpdatesEnabled: true,
+      issue: "Screen cracked after a fall, touch works only sometimes",
+      promised: { label: "Due tomorrow", late: false },
     },
-    defaultQuoteAmount: 640,
-    weeklyBaseline: [
-      { day: "Sat", revenue: 2850, completed: 5 },
-      { day: "Sun", revenue: 3620, completed: 7 },
-      { day: "Mon", revenue: 4480, completed: 8 },
-      { day: "Tue", revenue: 3290, completed: 6 },
-      { day: "Wed", revenue: 5120, completed: 9 },
-      { day: "Thu", revenue: 4190, completed: 7 },
-    ],
-    seedOrders: [
+    suggestedPrice: 640,
+    previousDays: [2850, 3620, 4480, 3290, 5120, 4190],
+    jobs: [
       {
-        id: "WO-1042",
-        customer: "Tariq Al Mansoori",
-        customerPhone: "+971 50 482 1930",
         category: "Televisions",
-        brand: "Samsung",
-        item: 'Samsung 65" QLED Q80C',
-        issue: "No picture after power surge; audio plays normally",
+        item: 'Samsung 65" QLED TV',
+        issue: "No picture after a power cut, sound works",
         technician: "Bilal Ahmed",
-        status: "NEW",
-        quoteState: "NONE",
-        quoteVersion: 0,
         amount: 780,
-        paid: false,
-        whatsappEnabled: true,
-        progressUpdatesEnabled: true,
-        createdAt: "Today, 09:15",
-        updatedAt: "12 mins ago",
-        priority: "Priority",
       },
       {
-        id: "WO-1041",
-        customer: "Nadia Al Hashimi",
-        customerPhone: "+971 55 319 4820",
         category: "Smartphones",
-        brand: "Apple",
         item: "iPhone 14 Pro Max",
-        issue: "Display glass replacement & True Tone calibration",
+        issue: "Screen glass is broken",
         technician: "Sana Kapoor",
-        status: "QUOTED",
-        quoteState: "SENT",
-        quoteVersion: 1,
         amount: 490,
-        paid: false,
-        whatsappEnabled: true,
-        progressUpdatesEnabled: true,
-        createdAt: "Today, 08:40",
-        updatedAt: "28 mins ago",
-        priority: "Standard",
       },
       {
-        id: "WO-1040",
-        customer: "Omar Al Suwaidi",
-        customerPhone: "+971 52 910 3342",
         category: "Laptops",
-        brand: "Dell",
-        item: "Dell XPS 15 9530",
-        issue: "USB-C charging port repair and thermal repaste",
+        item: "Dell XPS 15",
+        issue: "Does not charge, gets hot",
         technician: "Faisal Al Harbi",
-        status: "IN_PROGRESS",
-        quoteState: "APPROVED",
-        quoteVersion: 1,
         amount: 540,
-        paid: false,
-        whatsappEnabled: true,
-        progressUpdatesEnabled: true,
-        createdAt: "Yesterday, 16:20",
-        updatedAt: "1 hr ago",
-        priority: "Standard",
       },
       {
-        id: "WO-1039",
-        customer: "Maya Thomas",
-        customerPhone: "+971 56 774 1209",
         category: "Audio & Tablets",
-        brand: "Apple",
-        item: 'iPad Pro 12.9" M2',
-        issue: "Battery replacement & diagnostics check",
+        item: 'iPad Pro 12.9"',
+        issue: "Battery empties quickly",
         technician: "Sana Kapoor",
-        status: "READY",
-        quoteState: "APPROVED",
-        quoteVersion: 1,
         amount: 460,
-        paid: false,
-        whatsappEnabled: true,
-        progressUpdatesEnabled: true,
-        createdAt: "Yesterday, 11:05",
-        updatedAt: "2 hrs ago",
-        priority: "Standard",
       },
       {
-        id: "WO-1038",
-        customer: "Rami Haddad",
-        customerPhone: "+971 50 661 8432",
         category: "Laptops",
-        brand: "Apple",
         item: "MacBook Air M2",
-        issue: "Trackpad module replacement & full cleaning",
+        issue: "Trackpad does not click",
         technician: "Bilal Ahmed",
-        status: "COMPLETED",
-        quoteState: "APPROVED",
-        quoteVersion: 1,
         amount: 620,
-        paid: true,
-        whatsappEnabled: true,
-        progressUpdatesEnabled: true,
-        createdAt: "08 Dec, 14:10",
-        updatedAt: "Yesterday",
-        priority: "Standard",
-      },
-    ],
-    seedActivities: [
-      {
-        id: "act-1",
-        orderId: "WO-1042",
-        title: "Work order registered",
-        detail: 'Tariq Al Mansoori — Samsung 65" QLED Q80C logged at intake.',
-        time: "09:15",
-        channel: "staff",
-      },
-      {
-        id: "act-2",
-        orderId: "WO-1041",
-        title: "Quotation sent via WhatsApp",
-        detail: `${formatAed(490)} estimate delivered to Nadia Al Hashimi (simulated).`,
-        time: "08:52",
-        channel: "whatsapp",
-      },
-      {
-        id: "act-3",
-        orderId: "WO-1039",
-        title: "Ready for collection alert",
-        detail: "Maya Thomas notified that iPad Pro M2 is ready for pickup.",
-        time: "Yesterday",
-        channel: "whatsapp",
-      },
-      {
-        id: "act-4",
-        orderId: "WO-1038",
-        title: "Payment collected & handover",
-        detail: `${formatAed(620)} settled for MacBook Air M2.`,
-        time: "Yesterday",
-        channel: "payment",
       },
     ],
   },
 
   "Home appliance services": {
     itemTerm: "appliance",
-    serviceCenterLabel: "Service Operations Desk",
     categories: [
       "Air Conditioning",
       "Washing Machines",
       "Refrigerators",
       "Kitchen Appliances",
     ],
-    technicians: [
-      {
-        name: "Sana Kapoor",
-        role: "HVAC & Cooling Specialist",
-        initials: "SK",
-        completedWeek: 15,
-      },
-      {
-        name: "Bilal Ahmed",
-        role: "Senior Appliance Technician",
-        initials: "BA",
-        completedWeek: 12,
-      },
-      {
-        name: "Faisal Al Harbi",
-        role: "Electrical & Motor Specialist",
-        initials: "FH",
-        completedWeek: 8,
-      },
-    ],
+    technicians: TECHNICIANS,
     sampleDraft: {
       customer: "Layla Al Mazrouei",
-      customerPhone: "+971 50 823 4410",
+      customerPhone: "+971 50 000 0143",
       category: "Air Conditioning",
-      brand: "Daikin",
-      item: "Daikin Split AC 2.0T",
-      issue: "Weak cooling performance and condensation dripping indoors",
-      technician: "Sana Kapoor",
-      whatsappEnabled: true,
-      progressUpdatesEnabled: true,
+      item: "Daikin split AC",
+      issue: "Not cooling well, water drips inside",
+      promised: { label: "Due tomorrow", late: false },
     },
-    defaultQuoteAmount: 380,
-    weeklyBaseline: [
-      { day: "Sat", revenue: 2420, completed: 5 },
-      { day: "Sun", revenue: 3180, completed: 6 },
-      { day: "Mon", revenue: 3960, completed: 8 },
-      { day: "Tue", revenue: 2890, completed: 6 },
-      { day: "Wed", revenue: 4640, completed: 9 },
-      { day: "Thu", revenue: 3740, completed: 7 },
-    ],
-    seedOrders: [
+    suggestedPrice: 380,
+    previousDays: [2420, 3180, 3960, 2890, 4640, 3740],
+    jobs: [
       {
-        id: "WO-1042",
-        customer: "Omar Al Suwaidi",
-        customerPhone: "+971 55 910 3342",
         category: "Air Conditioning",
-        brand: "LG",
-        item: "LG Dual Inverter Split AC",
-        issue: "Low airflow and intermittent compressor cycling",
+        item: "LG split AC",
+        issue: "Weak air, compressor keeps stopping",
         technician: "Sana Kapoor",
-        status: "NEW",
-        quoteState: "NONE",
-        quoteVersion: 0,
         amount: 420,
-        paid: false,
-        whatsappEnabled: true,
-        progressUpdatesEnabled: true,
-        createdAt: "Today, 09:10",
-        updatedAt: "15 mins ago",
-        priority: "Priority",
       },
       {
-        id: "WO-1041",
-        customer: "Nadia Al Hashimi",
-        customerPhone: "+971 50 319 4820",
         category: "Washing Machines",
-        brand: "Bosch",
-        item: "Bosch Serie 6 Front Load",
-        issue: "Drain pump error E18 during final spin cycle",
+        item: "Bosch front load washer",
+        issue: "Stops before the last spin, error E18",
         technician: "Bilal Ahmed",
-        status: "QUOTED",
-        quoteState: "SENT",
-        quoteVersion: 1,
         amount: 450,
-        paid: false,
-        whatsappEnabled: true,
-        progressUpdatesEnabled: true,
-        createdAt: "Today, 08:30",
-        updatedAt: "35 mins ago",
-        priority: "Standard",
       },
       {
-        id: "WO-1040",
-        customer: "Tariq Al Mansoori",
-        customerPhone: "+971 52 482 1930",
         category: "Refrigerators",
-        brand: "Samsung",
-        item: "Samsung Twin Cooling Plus",
-        issue: "Evaporator fan noise and freezer thermostat calibration",
+        item: "Samsung fridge",
+        issue: "Loud fan, freezer not cold enough",
         technician: "Sana Kapoor",
-        status: "IN_PROGRESS",
-        quoteState: "APPROVED",
-        quoteVersion: 1,
         amount: 510,
-        paid: false,
-        whatsappEnabled: true,
-        progressUpdatesEnabled: true,
-        createdAt: "Yesterday, 15:40",
-        updatedAt: "1 hr ago",
-        priority: "Standard",
       },
       {
-        id: "WO-1039",
-        customer: "Maya Thomas",
-        customerPhone: "+971 56 774 1209",
         category: "Kitchen Appliances",
-        brand: "Siemens",
-        item: "Siemens iQ500 Built-in Oven",
-        issue: "Heating element replacement and temperature check",
+        item: "Siemens built-in oven",
+        issue: "Does not heat up",
         technician: "Faisal Al Harbi",
-        status: "READY",
-        quoteState: "APPROVED",
-        quoteVersion: 1,
         amount: 390,
-        paid: false,
-        whatsappEnabled: true,
-        progressUpdatesEnabled: true,
-        createdAt: "Yesterday, 10:15",
-        updatedAt: "2 hrs ago",
-        priority: "Standard",
       },
       {
-        id: "WO-1038",
-        customer: "Rami Haddad",
-        customerPhone: "+971 50 661 8432",
         category: "Washing Machines",
-        brand: "LG",
-        item: "LG Direct Drive 9kg",
-        issue: "Door seal gasket replacement & balance test",
+        item: "LG washer 9 kg",
+        issue: "Water leaks from the door",
         technician: "Bilal Ahmed",
-        status: "COMPLETED",
-        quoteState: "APPROVED",
-        quoteVersion: 1,
         amount: 520,
-        paid: true,
-        whatsappEnabled: true,
-        progressUpdatesEnabled: true,
-        createdAt: "08 Dec, 13:20",
-        updatedAt: "Yesterday",
-        priority: "Standard",
-      },
-    ],
-    seedActivities: [
-      {
-        id: "act-1",
-        orderId: "WO-1042",
-        title: "Service request logged",
-        detail: "Omar Al Suwaidi — LG Dual Inverter Split AC registered.",
-        time: "09:10",
-        channel: "staff",
-      },
-      {
-        id: "act-2",
-        orderId: "WO-1041",
-        title: "Quotation sent via WhatsApp",
-        detail: `${formatAed(450)} estimate sent to Nadia Al Hashimi (simulated).`,
-        time: "08:45",
-        channel: "whatsapp",
-      },
-      {
-        id: "act-3",
-        orderId: "WO-1039",
-        title: "Service ready notification",
-        detail: "Maya Thomas notified that Siemens Oven is ready for handover.",
-        time: "Yesterday",
-        channel: "whatsapp",
-      },
-      {
-        id: "act-4",
-        orderId: "WO-1038",
-        title: "Payment collected & closed",
-        detail: `${formatAed(520)} settled for LG Direct Drive 9kg.`,
-        time: "Yesterday",
-        channel: "payment",
       },
     ],
   },
 
   "General service business": {
-    itemTerm: "service item",
-    serviceCenterLabel: "Operations Workspace",
-    categories: [
-      "Equipment Servicing",
-      "Diagnostics & Repair",
-      "Preventive Maintenance",
-      "Component Replacement",
-    ],
-    technicians: [
-      {
-        name: "Bilal Ahmed",
-        role: "Lead Service Technician",
-        initials: "BA",
-        completedWeek: 13,
-      },
-      {
-        name: "Sana Kapoor",
-        role: "Operations Specialist",
-        initials: "SK",
-        completedWeek: 11,
-      },
-      {
-        name: "Faisal Al Harbi",
-        role: "Field Service Engineer",
-        initials: "FH",
-        completedWeek: 10,
-      },
-    ],
+    itemTerm: "item",
+    categories: ["Equipment Service", "Repair", "Maintenance", "Parts"],
+    technicians: TECHNICIANS,
     sampleDraft: {
       customer: "Khalid Al Nuaimi",
-      customerPhone: "+971 50 412 0198",
-      category: "Equipment Servicing",
-      brand: "La Marzocco",
-      item: "Commercial Espresso Unit",
-      issue: "Boiler pressure drop and steam valve seal inspection required",
-      technician: "Bilal Ahmed",
-      whatsappEnabled: true,
-      progressUpdatesEnabled: true,
+      customerPhone: "+971 50 000 0143",
+      category: "Equipment Service",
+      item: "Espresso machine",
+      issue: "Low pressure, steam valve leaks",
+      promised: { label: "Due tomorrow", late: false },
     },
-    defaultQuoteAmount: 480,
-    weeklyBaseline: [
-      { day: "Sat", revenue: 2640, completed: 5 },
-      { day: "Sun", revenue: 3410, completed: 6 },
-      { day: "Mon", revenue: 4220, completed: 8 },
-      { day: "Tue", revenue: 3150, completed: 6 },
-      { day: "Wed", revenue: 4890, completed: 9 },
-      { day: "Thu", revenue: 3980, completed: 7 },
-    ],
-    seedOrders: [
+    suggestedPrice: 480,
+    previousDays: [2640, 3410, 4220, 3150, 4890, 3980],
+    jobs: [
       {
-        id: "WO-1042",
-        customer: "Tariq Al Mansoori",
-        customerPhone: "+971 50 482 1930",
-        category: "Diagnostics & Repair",
-        brand: "Samsung",
-        item: "Commercial Display Unit 55\"",
-        issue: "Power supply module inspection and backlight diagnostics",
+        category: "Repair",
+        item: '55" display screen',
+        issue: "Turns off after a few minutes",
         technician: "Bilal Ahmed",
-        status: "NEW",
-        quoteState: "NONE",
-        quoteVersion: 0,
         amount: 460,
-        paid: false,
-        whatsappEnabled: true,
-        progressUpdatesEnabled: true,
-        createdAt: "Today, 09:20",
-        updatedAt: "10 mins ago",
-        priority: "Priority",
       },
       {
-        id: "WO-1041",
-        customer: "Nadia Al Hashimi",
-        customerPhone: "+971 55 319 4820",
-        category: "Preventive Maintenance",
-        brand: "Daikin",
-        item: "Split Cooling Unit",
-        issue: "Seasonal servicing, filter replacement and airflow calibration",
+        category: "Maintenance",
+        item: "Office cooling unit",
+        issue: "Yearly service and new filters",
         technician: "Sana Kapoor",
-        status: "QUOTED",
-        quoteState: "SENT",
-        quoteVersion: 1,
         amount: 390,
-        paid: false,
-        whatsappEnabled: true,
-        progressUpdatesEnabled: true,
-        createdAt: "Today, 08:35",
-        updatedAt: "30 mins ago",
-        priority: "Standard",
       },
       {
-        id: "WO-1040",
-        customer: "Omar Al Suwaidi",
-        customerPhone: "+971 52 910 3342",
-        category: "Component Replacement",
-        brand: "Bosch",
-        item: "Industrial Vacuum System",
-        issue: "Motor carbon brush replacement and suction test",
+        category: "Parts",
+        item: "Industrial vacuum",
+        issue: "Motor is weak and noisy",
         technician: "Faisal Al Harbi",
-        status: "IN_PROGRESS",
-        quoteState: "APPROVED",
-        quoteVersion: 1,
         amount: 510,
-        paid: false,
-        whatsappEnabled: true,
-        progressUpdatesEnabled: true,
-        createdAt: "Yesterday, 16:00",
-        updatedAt: "1 hr ago",
-        priority: "Standard",
       },
       {
-        id: "WO-1039",
-        customer: "Maya Thomas",
-        customerPhone: "+971 56 774 1209",
-        category: "Component Replacement",
-        brand: "Apple",
-        item: "Portable Workstation",
-        issue: "Battery replacement and thermal servicing",
+        category: "Parts",
+        item: "Portable workstation",
+        issue: "Battery replacement",
         technician: "Bilal Ahmed",
-        status: "READY",
-        quoteState: "APPROVED",
-        quoteVersion: 1,
         amount: 550,
-        paid: false,
-        whatsappEnabled: true,
-        progressUpdatesEnabled: true,
-        createdAt: "Yesterday, 11:30",
-        updatedAt: "2 hrs ago",
-        priority: "Standard",
       },
       {
-        id: "WO-1038",
-        customer: "Rami Haddad",
-        customerPhone: "+971 50 661 8432",
-        category: "Equipment Servicing",
-        brand: "Epson",
-        item: "POS Thermal Printer Fleet (x3)",
-        issue: "Cutter blade servicing and printhead calibration",
+        category: "Equipment Service",
+        item: "Receipt printer",
+        issue: "Paper cutter gets stuck",
         technician: "Sana Kapoor",
-        status: "COMPLETED",
-        quoteState: "APPROVED",
-        quoteVersion: 1,
         amount: 490,
-        paid: true,
-        whatsappEnabled: true,
-        progressUpdatesEnabled: true,
-        createdAt: "08 Dec, 14:45",
-        updatedAt: "Yesterday",
-        priority: "Standard",
-      },
-    ],
-    seedActivities: [
-      {
-        id: "act-1",
-        orderId: "WO-1042",
-        title: "Work order created",
-        detail: "Tariq Al Mansoori — Commercial Display Unit logged.",
-        time: "09:20",
-        channel: "staff",
-      },
-      {
-        id: "act-2",
-        orderId: "WO-1041",
-        title: "Quotation delivered",
-        detail: `${formatAed(390)} estimate sent via WhatsApp to Nadia Al Hashimi.`,
-        time: "08:50",
-        channel: "whatsapp",
-      },
-      {
-        id: "act-3",
-        orderId: "WO-1039",
-        title: "Ready for collection",
-        detail: "Maya Thomas notified that Portable Workstation is ready.",
-        time: "Yesterday",
-        channel: "whatsapp",
-      },
-      {
-        id: "act-4",
-        orderId: "WO-1038",
-        title: "Payment recorded & closed",
-        detail: `${formatAed(490)} collected for POS Thermal Printer Fleet.`,
-        time: "Yesterday",
-        channel: "payment",
       },
     ],
   },
 };
 
 export function getIndustryTemplate(industry: DemoIndustry): IndustryTemplate {
-  return TEMPLATES[industry] ?? TEMPLATES["General service business"];
+  return SAMPLES[industry] ?? SAMPLES["General service business"];
+}
+
+/** Order numbers start with the first three letters of the shop, e.g. ALM-000042. */
+export function orderReference(business: string, number: number): string {
+  const letters = business
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, "")
+    .slice(0, 3);
+  const prefix = letters.length < 2 ? "WO" : letters;
+  return `${prefix}-${String(number).padStart(6, "0")}`;
+}
+
+export function nextOrderReference(business: string, orderCount: number) {
+  return orderReference(
+    business,
+    NEXT_ORDER_NUMBER + (orderCount - SAMPLE_ORDERS.length)
+  );
+}
+
+function sampleTimeline(order: DemoOrder): DemoActivityEvent[] {
+  const firstName = order.customer.split(" ")[0];
+  const day = order.createdAt.split(", ")[0];
+  const steps: [boolean, string, string][] = [
+    [true, "Order received", order.createdAt],
+    [order.quoteState !== "NONE", "Estimate sent on WhatsApp", day],
+    [
+      order.quoteState === "APPROVED",
+      `${firstName} approved the estimate on WhatsApp`,
+      day,
+    ],
+    [
+      order.status === "READY" || order.status === "COMPLETED",
+      "Ready for pickup, customer informed",
+      order.status === "READY" ? "Today" : "Yesterday",
+    ],
+    [order.status === "COMPLETED", "Paid and handed over", "Yesterday"],
+  ];
+  return steps
+    .filter(([happened]) => happened)
+    .map(([, title, time], index) => ({
+      id: `${order.id}-${index}`,
+      orderId: order.id,
+      title,
+      time,
+    }))
+    .reverse();
+}
+
+/** A fresh set of sample orders for one shop. */
+export function buildSampleOrders(
+  industry: DemoIndustry,
+  business: string
+): { orders: DemoOrder[]; activities: DemoActivityEvent[] } {
+  const { jobs } = SAMPLES[industry] ?? SAMPLES["General service business"];
+  const orders = SAMPLE_ORDERS.map(
+    ({ number, ...order }, index): DemoOrder => ({
+      ...order,
+      ...jobs[index],
+      id: orderReference(business, number),
+      approvedVia: order.quoteState === "APPROVED" ? "whatsapp" : undefined,
+      paid: order.status === "COMPLETED",
+    })
+  );
+  return { orders, activities: orders.flatMap(sampleTimeline) };
 }

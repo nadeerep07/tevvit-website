@@ -10,7 +10,7 @@ import { buildPageMetadata, getBreadcrumbSchema } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Try the Interactive Demo",
   description:
-    "Experience Tevvit Service Operations tailored to your business in an interactive browser demo — test work orders, WhatsApp approvals, responsive Staff Web, and live owner metrics.",
+    "Experience Tevvit Service Operations tailored to your business in an interactive browser demo — test work orders, WhatsApp approvals, the responsive Tevvit Workspace, and live owner metrics.",
   path: "/demo/",
   keywords: [
     "Tevvit interactive demo",

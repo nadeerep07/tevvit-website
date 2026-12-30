@@ -2,15 +2,80 @@ import type { DemoOrder, DemoStatus } from "@/lib/demoTemplates";
 
 export type DeviceViewport = "desktop" | "tablet" | "mobile";
 
+/** Pages of Tevvit Workspace, and of the separate owner app, Tevvit Business. */
 export type StaffSection =
   | "dashboard"
   | "orders"
   | "customers"
-  | "quotations"
+  | "owner"
+  | "owner-team"
+  | "owner-customers"
+  | "owner-branding";
+
+export const isOwnerSection = (section: StaffSection) =>
+  section.startsWith("owner");
+
+/** Colors to try for the shop. White text is easy to read on each "main" color. */
+export const SHOP_COLORS = [
+  {
+    name: "Indigo",
+    main: "#4F46E5",
+    dark: "#4338CA",
+    soft: "#EEF2FF",
+    light: "#C7D2FE",
+  },
+  {
+    name: "Blue",
+    main: "#1D4ED8",
+    dark: "#1E40AF",
+    soft: "#EFF6FF",
+    light: "#BFDBFE",
+  },
+  {
+    name: "Teal",
+    main: "#0F766E",
+    dark: "#115E59",
+    soft: "#F0FDFA",
+    light: "#99F6E4",
+  },
+  {
+    name: "Orange",
+    main: "#C2410C",
+    dark: "#9A3412",
+    soft: "#FFF7ED",
+    light: "#FED7AA",
+  },
+  {
+    name: "Red",
+    main: "#BE123C",
+    dark: "#9F1239",
+    soft: "#FFF1F2",
+    light: "#FECDD3",
+  },
+  {
+    name: "Gray",
+    main: "#334155",
+    dark: "#1E293B",
+    soft: "#F1F5F9",
+    light: "#CBD5E1",
+  },
+];
+
+/** The look of the shop's apps. It lives only in this browser tab. */
+export type ShopBrand = {
+  color: (typeof SHOP_COLORS)[number];
+  /** Address of a picture on the visitor's device. */
+  logo: string | null;
+};
+
+export const DEFAULT_BRAND: ShopBrand = { color: SHOP_COLORS[0], logo: null };
+
+export type OrderTab =
+  | "overview"
+  | "estimate"
   | "payments"
-  | "team"
-  | "activity"
-  | "owner";
+  | "handover"
+  | "timeline";
 
 export type DemoChapterId = 1 | 2 | 3 | 4 | 5 | 6;
 
@@ -19,8 +84,6 @@ export type DemoChapter = {
   shortTitle: string;
   title: string;
   outcome: string;
-  defaultSection: StaffSection;
-  focusTarget: "staff" | "whatsapp" | "split" | "owner";
 };
 
 export const DEMO_CHAPTERS: DemoChapter[] = [
@@ -28,80 +91,66 @@ export const DEMO_CHAPTERS: DemoChapter[] = [
     id: 1,
     shortTitle: "Receive",
     title: "A better way to receive service requests",
-    outcome:
-      "Log incoming work orders in seconds with structured customer, item, and intake details.",
-    defaultSection: "dashboard",
-    focusTarget: "staff",
+    outcome: "Book in an item in four short steps.",
   },
   {
     id: 2,
     shortTitle: "Inform",
     title: "Keep every customer informed",
-    outcome:
-      "Customers receive an automatic, branded WhatsApp confirmation the moment their request is logged.",
-    defaultSection: "orders",
-    focusTarget: "whatsapp",
+    outcome: "The customer gets a WhatsApp message as soon as the order is saved.",
   },
   {
     id: 3,
     shortTitle: "Approve",
     title: "Get approvals faster",
-    outcome:
-      "Send clear estimates directly to WhatsApp and receive instant approvals without phone tag.",
-    defaultSection: "orders",
-    focusTarget: "split",
+    outcome: "Send the price and get a yes on WhatsApp, without a phone call.",
   },
   {
     id: 4,
     shortTitle: "Connect",
     title: "Keep your team connected",
-    outcome:
-      "Staff Web works today across desktop, tablet, and mobile browsers — keeping your whole team synced without an app download.",
-    defaultSection: "orders",
-    focusTarget: "staff",
+    outcome: "The same order on a computer, tablet or phone, in the browser.",
   },
   {
     id: 5,
     shortTitle: "Complete",
     title: "Complete services with confidence",
-    outcome:
-      "Notify customers when items are ready, record payment, and close the handover cleanly.",
-    defaultSection: "orders",
-    focusTarget: "split",
+    outcome: "Take the payment and hand the item over with one tap.",
   },
   {
     id: 6,
     shortTitle: "Insights",
     title: "Understand your business",
-    outcome:
-      "Every completed order updates revenue, service volume, and team visibility in real time.",
-    defaultSection: "owner",
-    focusTarget: "owner",
+    outcome: "Owners see money collected and open orders at any time.",
   },
 ];
 
-export type DemoMetrics = {
-  total: number;
-  active: number;
-  newlyReceived: number;
-  inProgress: number;
-  pendingApprovals: number;
-  readyForCollection: number;
-  completed: number;
-  revenue: number;
-  outstanding: number;
+/** The part of the story an existing order is in. */
+export const CHAPTER_OF_STATUS: Record<DemoStatus, DemoChapterId> = {
+  NEW: 3,
+  QUOTED: 3,
+  IN_PROGRESS: 4,
+  READY: 5,
+  COMPLETED: 5,
 };
 
-export type CoachMarkConfig = {
-  id: string;
-  chapterId: DemoChapterId;
-  stepLabel?: string;
-  canGoBack?: boolean;
-  title: string;
-  actionHint: string;
-  benefit: string;
+export type DemoMetrics = {
+  active: number;
+  pendingApprovals: number;
+  readyForCollection: number;
+  late: number;
+  collectedToday: number;
+  paymentsToday: number;
+  outstanding: number;
+  outstandingOrders: number;
+};
+
+export type GuideStep = {
+  /** What to do now, in one short sentence. */
+  hint: string;
   targetSelector: string;
-  placement: "right" | "left" | "bottom" | "top";
+  /** Shows a small "Tap here" next to the target. Leave out when there is nothing to tap. */
+  tap?: boolean;
 };
 
 export function getInitials(name: string): string {
@@ -112,69 +161,39 @@ export function getInitials(name: string): string {
   return `${parts[0][0] ?? ""}${parts[1][0] ?? ""}`.toUpperCase();
 }
 
-export function getStatusMeta(status: DemoStatus): {
-  label: string;
-  badgeClass: string;
-  dotClass: string;
-} {
-  switch (status) {
-    case "NEW":
-      return {
-        label: "Newly Received",
-        badgeClass: "bg-[#EEF2FF] text-[#3730A3] border border-[#C7D2FE]",
-        dotClass: "bg-[#4F46E5]",
-      };
-    case "QUOTED":
-      return {
-        label: "Awaiting Approval",
-        badgeClass: "bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A]",
-        dotClass: "bg-[#D97706]",
-      };
-    case "IN_PROGRESS":
-      return {
-        label: "In Progress",
-        badgeClass: "bg-[#E0F2FE] text-[#075985] border border-[#BAE6FD]",
-        dotClass: "bg-[#0284C7]",
-      };
-    case "READY":
-      return {
-        label: "Ready for Collection",
-        badgeClass: "bg-[#D1FAE5] text-[#065F46] border border-[#A7F3D0]",
-        dotClass: "bg-[#059669]",
-      };
-    case "COMPLETED":
-      return {
-        label: "Completed",
-        badgeClass: "bg-[#F1F5F9] text-[#334155] border border-[#CBD5E1]",
-        dotClass: "bg-[#475569]",
-      };
-  }
-}
+export type Tone =
+  | "info"
+  | "warning"
+  | "success"
+  | "danger"
+  | "neutral"
+  | "indigo";
+
+export const STATUS_META: Record<DemoStatus, { label: string; tone: Tone }> = {
+  NEW: { label: "Received", tone: "info" },
+  QUOTED: { label: "Awaiting Approval", tone: "warning" },
+  IN_PROGRESS: { label: "In Progress", tone: "indigo" },
+  READY: { label: "Ready for Collection", tone: "success" },
+  COMPLETED: { label: "Delivered", tone: "success" },
+};
 
 export function getPaymentMeta(order: DemoOrder): {
   label: string;
-  badgeClass: string;
+  tone: Tone;
 } {
-  if (order.paid) {
-    return {
-      label: "Paid",
-      badgeClass: "bg-[#ECFDF3] text-[#067647] border border-[#ABEFC6]",
-    };
-  }
-  if (order.status === "READY") {
-    return {
-      label: "Balance Due",
-      badgeClass: "bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A]",
-    };
-  }
-  if (order.quoteState === "SENT" || order.quoteState === "APPROVED") {
-    return {
-      label: "Unpaid",
-      badgeClass: "bg-[#F8FAFC] text-[#475467] border border-[#E2E8F0]",
-    };
-  }
-  return {
-    label: "Pending Quote",
-    badgeClass: "bg-[#F8FAFC] text-[#667085] border border-[#E2E8F0]",
-  };
+  return order.paid
+    ? { label: "Paid", tone: "success" }
+    : { label: "Unpaid", tone: "danger" };
+}
+
+/** The price the customer said yes to, or 0 while nothing is agreed. */
+export function agreedAmount(order: DemoOrder): number {
+  return order.quoteState === "APPROVED" ? order.amount : 0;
+}
+
+/** The part of the order a person most likely wants to see first. */
+export function openingTab(order: DemoOrder): OrderTab {
+  if (order.status === "QUOTED") return "estimate";
+  if (order.status === "READY") return "handover";
+  return "overview";
 }

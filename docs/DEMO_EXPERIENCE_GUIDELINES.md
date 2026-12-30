@@ -16,22 +16,25 @@ Speak in **business outcomes**, never internal software jargon:
 
 Every visitor can experience the complete story in either **Guided Experience** or **Explore Freely** mode:
 
-1. **Register a service request** — Quick fictional work order creation (customer, category, item, issue).
+1. **Register a service request** — Quick fictional work order creation in four short steps (customer, item, issue, check), in a side panel like the real app. Photos of the item are optional.
 2. **Customer notification** — Simulated WhatsApp registration confirmation appears immediately on the customer phone.
 3. **Quotation** — Staff sends a simplified service quotation in one click.
-4. **Customer approval** — Visitor taps **Approve** (or **Decline**) directly on the simulated WhatsApp phone; Staff Web updates instantaneously.
+4. **Customer approval** — Visitor taps **Approve** (or **Decline**) directly on the simulated WhatsApp phone; Tevvit Workspace updates instantaneously.
 5. **Service progress** — Representative single-click progression while work is underway.
 6. **Ready for collection** — Simulated WhatsApp collection alert appears on the customer phone.
 7. **Payment & handover** — One-click simulated payment recording and customer handover completion.
-8. **Business overview** — Owner Overview recalculates collected revenue and completed work live.
+8. **Business overview** — Owner Overview recalculates collected revenue and completed work live. The owner can also look at Team Members and Customers, and try the shop's own logo and color on the Branding page.
 
 ---
 
 ## 3. Synchronized Storytelling
 
-- On desktop (`lg+`), display **Staff Web** and the **Customer WhatsApp Phone** side-by-side so visitors witness cause-and-effect in real time without hunting between tabs.
-- On mobile (`< lg`), provide clean perspective tabs (`Staff Web`, `Customer WhatsApp`, `Owner Overview`, `Mobile App`) with live unread badges so state is never lost.
+- On desktop (`lg+`), display **Tevvit Workspace** and the **Customer WhatsApp Phone** side-by-side so visitors witness cause-and-effect in real time without hunting between tabs.
+- On mobile (`< lg`), provide clean perspective tabs (`Shop team`, `Customer`, `Owner`) with live unread badges so state is never lost.
 - Highlight newly arrived WhatsApp messages and updated owner metrics with subtle, reduced-motion-safe visual cues.
+- Draw every phone with `src/components/ui/PhoneFrame.tsx`, the phone from the home page. It is scaled to the free height and never made wider.
+- Open the guide by itself on the first visit only. After that, visitors open it with the **Guide** button.
+- Keep the app, the phone and the next button above the control dock at every window size.
 
 ---
 

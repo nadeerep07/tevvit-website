@@ -27,7 +27,7 @@ Every product capability must be classified before it is ever considered for `te
 
 ### PUBLIC (Approved for Public Demo)
 - Simplified operational dashboard (queue + live KPIs).
-- Simplified work order registration (fictional customer, item, issue, category).
+- Simplified work order registration (fictional customer, item, issue, category, optional ready date, optional item photos that never leave the browser).
 - Representative 5-step service workflow (`New` → `Quotation Sent` → `In Progress` → `Ready` → `Completed`).
 - Synchronized simulated customer WhatsApp notifications (registration, quotation approval/decline, ready for collection, completion).
 - Simplified quotation sending and customer approval/decline interaction.
@@ -37,15 +37,17 @@ Every product capability must be classified before it is ever considered for `te
 
 ### LIMITED (Preview Only — No Full Admin Controls)
 - Industry personalization (lightweight static demo templates for Electronics repair, Home appliance services, and General service business).
-- Customer list preview (read-only summary derived from fictional demo orders).
+- Customer list preview (read-only summary derived from fictional demo orders), for the team and for the owner.
+- Team Members list for the owner (fictional names and staff codes, read-only).
+- Branding preview for the owner (logo and color, applied only in the visitor's browser).
 - Technician assignment display (static representative names, no scheduling/HR controls).
 - Basic throughput bar chart (no BI/export/custom report builder).
 
 ### PRIVATE (Reserved for Controlled Sales Demonstrations)
-- Full production intake form (multi-section custom fields, serial tracking, intake photography, accessory checklists).
+- Full production intake form (multi-section custom fields, serial tracking, accessory checklists).
 - Multi-version quotation engines, itemized parts/labour pricing calculators, tax/discount rules.
 - Edge-case operational state machines (`Repair Not Possible`, cancellations, manual override policies, communication mode matrices).
-- Multi-branch filtering, staff management, role-based permissions, custom workflow builders.
+- Multi-branch filtering, staff management (adding, editing, logins, history), role-based permissions, custom workflow builders.
 - Advanced analytics, accounting exports, and subscription/commercial configuration.
 
 ### INTERNAL (Strictly Prohibited)

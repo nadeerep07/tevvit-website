@@ -26,30 +26,28 @@ interface ConclusionOverlayProps {
 const EXPERIENCED_CAPABILITIES = [
   {
     icon: ClipboardList,
-    title: "Structured Service Intake",
-    detail:
-      "Fast, organized work orders with customer, item, and issue clarity.",
+    title: "Orders in Four Short Steps",
+    detail: "Every item booked in with its customer and its problem.",
   },
   {
     icon: MessageCircle,
-    title: "Connected WhatsApp Updates",
-    detail: "Automatic confirmations, quotation approvals, and pickup alerts.",
+    title: "Customers Informed on WhatsApp",
+    detail: "Order received, price to approve, ready for pickup.",
   },
   {
     icon: MonitorSmartphone,
-    title: "Responsive Across Every Device",
-    detail:
-      "Staff Web works today across desktop, tablet, and mobile browsers.",
+    title: "Works on Every Screen",
+    detail: "In the browser on a computer, tablet or phone.",
   },
   {
     icon: Wallet,
-    title: "Clean Payment & Handover",
-    detail: "Record payments and close completed jobs with full traceability.",
+    title: "Payment and Handover Together",
+    detail: "Take the money and hand the item over with one tap.",
   },
   {
     icon: BarChart3,
-    title: "Live Owner Visibility",
-    detail: "Revenue, active operations, and team workload updated in real time.",
+    title: "A Clear View for the Owner",
+    detail: "Money collected, open orders and what is still to be paid.",
   },
 ];
 
@@ -87,19 +85,17 @@ export function ConclusionOverlay({
           id="conclusion-headline"
           className="mt-4 text-[clamp(1.85rem,4vw,2.85rem)] font-bold leading-[1.05] tracking-[-0.04em] text-[#101828]"
         >
-          Your business. Connected differently
+          Imagine this working for your business
           <span className="text-[#4F46E5]">.</span>
         </h2>
 
         <p className="mt-3 max-w-2xl text-[14.5px] leading-[1.68] text-[#475467]">
-          You just experienced a curated preview of how{" "}
+          This was a short preview with sample data. In a personalized demo we
+          show you the complete platform, set up the way{" "}
           <strong className="font-semibold text-[#101828]">
             {config.business.trim() || "your team"}
           </strong>{" "}
-          can unify intake, customer communication, daily service work, and
-          owner visibility. The complete Tevvit platform — including full
-          reporting, multi-user permissions, and custom workflows — is available
-          in a personalized walkthrough.
+          works, and answer your questions.
         </p>
 
         {/* Capability Summary Grid */}
@@ -131,8 +127,8 @@ export function ConclusionOverlay({
               </span>
             </div>
             <p className="mt-1.5 text-[11.5px] leading-relaxed text-[#3730A3]">
-              See the full production platform configured for your service
-              workflow in a live session.
+              See the full product in a live session, with your own services
+              and way of working.
             </p>
           </div>
         </div>
@@ -163,7 +159,7 @@ export function ConclusionOverlay({
               className="inline-flex items-center gap-1.5 font-semibold text-[#4F46E5] transition-colors hover:text-[#3730A3]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              <span>Replay Experience</span>
+              <span>Explore Again</span>
             </button>
             <button
               type="button"
@@ -171,7 +167,7 @@ export function ConclusionOverlay({
               className="inline-flex items-center gap-1.5 font-medium text-[#475467] transition-colors hover:text-[#101828]"
             >
               <Compass className="h-3.5 w-3.5" />
-              <span>Return to Workspace</span>
+              <span>Back to the Preview</span>
             </button>
           </div>
           <Link
