@@ -40,6 +40,7 @@ Every product capability must be classified before it is ever considered for `te
 - Customer list preview (read-only summary derived from fictional demo orders), for the team and for the owner.
 - Team Members list for the owner (fictional names and staff codes, read-only).
 - Branding preview for the owner (logo and color, applied only in the visitor's browser).
+- More page, a short list of links that lead only to pages of this demo. It has no entries for accounts, billing, categories, message settings or reports.
 - Technician assignment display (static representative names, no scheduling/HR controls).
 - Basic throughput bar chart (no BI/export/custom report builder).
 

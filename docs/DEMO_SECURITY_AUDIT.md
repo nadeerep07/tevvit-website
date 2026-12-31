@@ -58,14 +58,14 @@ The demo was compared with the released Tevvit apps and its screens were redrawn
 | Area | Before | Now | Classification |
 | :--- | :--- | :--- | :--- |
 | Create work order | Dialog box | Side panel with four short steps, like the app. Same four fields plus an optional ready date and up to four optional item photos | **PUBLIC** |
-| Workspace pages | Dashboard, Work Orders, Customers, Quotations, Payments, Team, Activity. The app does not have the last four | Dashboard, Work Orders, Customers (read-only) | **PUBLIC** |
+| Workspace pages | Dashboard, Work Orders, Customers, Quotations, Payments, Team, Activity. The app does not have the last four | Dashboard, Work Orders, Customers (read-only), More (links to pages of this demo) | **PUBLIC** |
 | Team workload and assignments | Shown on the Team page | Removed. An order shows only the technician's name | **PRIVATE** |
 | WhatsApp switches, estimate versions, tracking link | Shown | Removed | **PRIVATE** |
 | Owner overview | Part of the staff app | Separate Tevvit Business app with four pages: Overview, Team Members (names and staff codes, read-only), Customers (read-only) and Branding (logo and color) | **LIMITED** |
 | Native mobile app concept | Shown as planned | Removed. Tevvit Workspace is shown at phone size instead | **PUBLIC** |
 | Guide | Opened on every visit | Opens on the first visit only | Not a feature |
 
-The additions are the ready date, the count of late orders, the item photos, and the owner's Team Members, Customers and Branding pages. They passed the six-point gate: they show a clear benefit, take a few taps, reveal no internal rules, and are part of the released apps. Adding or editing staff, logins, roles, permissions, staff history and plan settings stay private. Owners find the customer list in Tevvit Workspace and the mobile app; the released Business web app has no Customers page.
+The additions are the ready date, the count of late orders, the item photos, the More page, and the owner's Team Members, Customers and Branding pages. They passed the six-point gate: they show a clear benefit, take a few taps, reveal no internal rules, and are part of the released apps. Adding or editing staff, logins, roles, permissions, staff history and plan settings stay private. Owners find the customer list in Tevvit Workspace and the mobile app; the released Business web app has no Customers page.
 
 Photos, the logo and the color stay in the memory of the browser tab. They are never sent or saved, and they are gone when the page is closed or reloaded.
 

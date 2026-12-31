@@ -33,7 +33,9 @@ Every visitor can experience the complete story in either **Guided Experience** 
 - On mobile (`< lg`), provide clean perspective tabs (`Shop team`, `Customer`, `Owner`) with live unread badges so state is never lost.
 - Highlight newly arrived WhatsApp messages and updated owner metrics with subtle, reduced-motion-safe visual cues.
 - Draw every phone with `src/components/ui/PhoneFrame.tsx`, the phone from the home page. It is scaled to the free height and never made wider.
+- At phone size, the bottom bar has the five entries of the app: Home, Orders, New (floating in the middle), Customers and More.
 - Open the guide by itself on the first visit only. After that, visitors open it with the **Guide** button.
+- The guide's ring belongs to its target. Where the app cuts the target off while scrolling, the ring is cut off too, so it never covers the rest of the page.
 - Keep the app, the phone and the next button above the control dock at every window size.
 
 ---

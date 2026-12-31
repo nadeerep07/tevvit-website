@@ -4,10 +4,15 @@ import React, { useEffect, useMemo, useState } from "react";
 import {
   BarChart3,
   Bell,
+  ChevronRight,
+  ClipboardCheck,
   ClipboardList,
   Home,
   IdCard,
   LayoutGrid,
+  Menu,
+  MessageCircle,
+  PackageCheck,
   Palette,
   Plus,
   Search,
@@ -76,6 +81,7 @@ const WORKSPACE_NAV: NavItem[] = [
   { id: "dashboard", label: "Dashboard", icon: LayoutGrid },
   { id: "orders", label: "Work Orders", icon: ClipboardList },
   { id: "customers", label: "Customers", icon: Users },
+  { id: "more", label: "More", icon: Menu },
 ];
 
 const BUSINESS_NAV: NavItem[] = [
@@ -173,6 +179,10 @@ function App({
     customers: {
       title: "Customers",
       subtitle: "Everyone you have worked for",
+    },
+    more: {
+      title: "More",
+      subtitle: "Lists, messages and your business",
     },
     owner: {
       title: "Overview",
@@ -319,10 +329,13 @@ function App({
             )}
           </header>
 
-          {/* The key starts every page at the top */}
+          {/* The key starts every page at the top. On a phone the page ends above
+              the floating button. */}
           <div
             key={section}
-            className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 @min-[640px]/app:px-5"
+            className={`min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-4 @min-[640px]/app:px-5 @min-[640px]/app:pb-4 ${
+              isOwner ? "pb-4" : "pb-11"
+            }`}
           >
             {section === "dashboard" && (
               <Dashboard
@@ -344,6 +357,14 @@ function App({
             )}
             {section === "customers" && (
               <CustomerList orders={orders} onOpenOrder={onOpenOrder} />
+            )}
+            {section === "more" && (
+              <MorePage
+                metrics={metrics}
+                onFilter={showOrders}
+                onShowMessages={onShowMessages}
+                onOpen={setSection}
+              />
             )}
             {section === "owner" && (
               <OwnerDashboardView
@@ -371,7 +392,9 @@ function App({
 
           <nav
             aria-label={`Tevvit ${isOwner ? "Business" : "Workspace"} on a phone`}
-            className="grid shrink-0 grid-cols-4 items-end border-t border-[#E2E8F0] bg-white px-2 pb-1.5 pt-1.5 @min-[640px]/app:hidden"
+            className={`grid shrink-0 items-end border-t border-[#E2E8F0] bg-white px-1 py-1.5 @min-[640px]/app:hidden ${
+              isOwner ? "grid-cols-4" : "grid-cols-5"
+            }`}
           >
             {isOwner ? (
               BUSINESS_NAV.map((item) => (
@@ -399,20 +422,32 @@ function App({
                 />
                 <button
                   type="button"
-                  data-coach="new-order"
                   onClick={onNewOrder}
-                  className="flex flex-col items-center gap-0.5 text-[11px] font-semibold text-(--brand)"
+                  aria-label="New Order"
+                  className="group relative flex min-h-[46px] flex-col items-center justify-end text-[11px] font-semibold text-(--brand) outline-none"
                 >
-                  <span className="-mt-5 flex h-11 w-11 items-center justify-center rounded-full bg-(--brand) text-white shadow-[0_6px_14px_-2px_color-mix(in_srgb,var(--brand)_50%,transparent)]">
-                    <Plus className="h-5 w-5" />
+                  <span className="absolute bottom-[19px] rounded-full bg-white p-[5px] shadow-[0_6px_16px_rgba(16,24,40,0.2)] outline-(--brand) transition-transform group-focus-visible:outline-2 group-active:scale-95">
+                    <span
+                      data-coach="new-order"
+                      data-coach-hand="above"
+                      className="flex h-12 w-12 items-center justify-center rounded-full bg-(--brand) text-white"
+                    >
+                      <Plus className="h-6 w-6" strokeWidth={2.4} />
+                    </span>
                   </span>
-                  New Order
+                  New
                 </button>
                 <PhoneTab
                   icon={Users}
                   label="Customers"
                   active={section === "customers"}
                   onClick={() => setSection("customers")}
+                />
+                <PhoneTab
+                  icon={Menu}
+                  label="More"
+                  active={section === "more"}
+                  onClick={() => setSection("more")}
                 />
               </>
             )}
@@ -748,6 +783,111 @@ function CustomerList({
   );
 }
 
+/** Leads only to pages of this demo. Settings are shown in a personalized demo. */
+function MorePage({
+  metrics,
+  onFilter,
+  onShowMessages,
+  onOpen,
+}: {
+  metrics: DemoMetrics;
+  onFilter: (filter: OrderFilter) => void;
+  onShowMessages: () => void;
+  onOpen: (section: StaffSection) => void;
+}) {
+  const ready = metrics.readyForCollection;
+  const waiting = metrics.pendingApprovals;
+  const groups: {
+    title: string;
+    rows: { icon: Icon; title: string; subtitle: string; onClick: () => void }[];
+  }[] = [
+    {
+      title: "Operations",
+      rows: [
+        {
+          icon: PackageCheck,
+          title: "Ready for Collection",
+          subtitle: `${ready} ${ready === 1 ? "order" : "orders"} to pick up`,
+          onClick: () => onFilter("READY"),
+        },
+        {
+          icon: ClipboardCheck,
+          title: "Awaiting Approval",
+          subtitle: `${waiting} ${waiting === 1 ? "estimate" : "estimates"} sent`,
+          onClick: () => onFilter("QUOTED"),
+        },
+        {
+          icon: MessageCircle,
+          title: "WhatsApp messages",
+          subtitle: "What your customers get",
+          onClick: onShowMessages,
+        },
+      ],
+    },
+    {
+      title: "Business",
+      rows: [
+        {
+          icon: BarChart3,
+          title: "Overview",
+          subtitle: "Money and open orders",
+          onClick: () => onOpen("owner"),
+        },
+        {
+          icon: IdCard,
+          title: "Team Members",
+          subtitle: "Who works in your shop",
+          onClick: () => onOpen("owner-team"),
+        },
+        {
+          icon: Palette,
+          title: "Branding",
+          subtitle: "Your logo and color",
+          onClick: () => onOpen("owner-branding"),
+        },
+      ],
+    },
+  ];
+
+  return (
+    <div className="grid grid-cols-1 items-start gap-4 @min-[820px]/app:grid-cols-2">
+      {groups.map((group) => (
+        <section
+          key={group.title}
+          aria-label={group.title}
+          className="overflow-hidden rounded-[12px] border border-[#E2E8F0]"
+        >
+          <h3 className="bg-[#F8FAFC] px-3.5 py-2 text-[12px] font-semibold text-[#475569]">
+            {group.title}
+          </h3>
+          <ul>
+            {group.rows.map(({ icon: RowIcon, title, subtitle, onClick }) => (
+              <li key={title} className="border-t border-[#E2E8F0]">
+                <button
+                  type="button"
+                  onClick={onClick}
+                  className="flex min-h-[56px] w-full items-center gap-3 px-3.5 py-2 text-left hover:bg-[#F8FAFC]"
+                >
+                  <RowIcon className="h-5 w-5 shrink-0 text-(--brand)" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[13.5px] font-semibold">
+                      {title}
+                    </span>
+                    <span className="block truncate text-[12.5px] text-[#475569]">
+                      {subtitle}
+                    </span>
+                  </span>
+                  <ChevronRight className="h-4 w-4 shrink-0 text-[#64748B]" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+}
+
 /* -------------------------------------------------------------------------- */
 /* Small parts                                                                */
 /* -------------------------------------------------------------------------- */
@@ -905,11 +1045,11 @@ function PhoneTab({
       type="button"
       onClick={onClick}
       aria-current={active ? "page" : undefined}
-      className={`flex min-h-[44px] flex-col items-center justify-end gap-0.5 text-[11px] font-semibold ${
-        active ? "text-(--brand)" : "text-[#475569]"
+      className={`flex min-h-[46px] flex-col items-center justify-end gap-[3px] text-[11px] ${
+        active ? "font-bold text-(--brand)" : "font-medium text-[#475569]"
       }`}
     >
-      <TabIcon className="h-5 w-5" />
+      <TabIcon className="h-[22px] w-[22px]" />
       {label}
     </button>
   );

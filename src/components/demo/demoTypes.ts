@@ -7,6 +7,7 @@ export type StaffSection =
   | "dashboard"
   | "orders"
   | "customers"
+  | "more"
   | "owner"
   | "owner-team"
   | "owner-customers"
